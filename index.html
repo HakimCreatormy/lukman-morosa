@@ -251,6 +251,25 @@ main{padding-top:max(14px,env(safe-area-inset-top))}
 .v3wrap{position:relative;height:min(62vh,560px);background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(148,163,184,.22),transparent 70%);display:grid;place-items:center}
 .v3wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .v3btn{margin-bottom:14px}
+.v3btn+.v3btn{margin-left:8px}
+
+#spin{z-index:33}
+.spwrap{position:relative;height:min(62vh,560px,max(300px,80vw));background:#fff;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spwrap.drag{cursor:grabbing}
+.spwrap img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.spwrap .note{position:absolute;color:#334155}
+.sphint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:#0b0c2acc;color:#fff;font-size:13px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.spwrap.used .sphint{opacity:0}
+.sprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sprow input[type=range]{flex:1 1 200px;min-height:44px;padding:0;border:0;background:none}
+.spinbox{grid-column:1/-1;border:1px solid rgba(226,232,240,.22);border-radius:14px;padding:12px 14px}
+.spinbox h4{margin:0 0 4px;font-size:15px}
+.spinbox .uprow{margin-top:10px}
+.spinbox details{margin-top:12px}
+.spinbox summary{cursor:pointer;color:var(--ice);min-height:32px}
+.spinbox ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;line-height:1.45}
+.spstrip{display:flex;gap:3px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.spstrip img{flex:none;width:52px;height:40px;object-fit:cover;border-radius:5px;background:#fff}
 
 .lbls{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;z-index:2;max-width:85%}
 .lbls.big{position:static;margin:0 0 10px;max-width:none;justify-content:flex-start}
@@ -307,6 +326,7 @@ body.show .fhead,body.show .qcost{display:none}
 <div class="ov" id="edit" role="dialog" aria-modal="true" aria-label="Edit sofa"></div>
 <div class="ov" id="ask" role="dialog" aria-modal="true" aria-label="Confirm"></div>
 <div class="ov" id="v3d" role="dialog" aria-modal="true" aria-label="3D view"></div>
+<div class="ov" id="spin" role="dialog" aria-modal="true" aria-label="360 view"></div>
 <div class="ov" id="picker" role="dialog" aria-modal="true" aria-label="Pick colours from photo" style="z-index:31"></div>
 <div class="ov" id="studio" role="dialog" aria-modal="true" aria-label="Photo studio"></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button class="btn ghost" id="undo" type="button">Undo</button></div>
@@ -444,14 +464,15 @@ function openDetail(id){const s=sofas.find(x=>x.id===id);if(!s)return;openId=id;
  <label>Qty<input id="oq" type="number" min="1" value="1"></label><label>Date<input id="od" type="date" value="${today()}"></label>
  <button class="btn main" type="submit">Add order</button></form></div>${costSec(s)}</div>`;
  $('#detail').classList.add('on');document.body.style.overflow='hidden'}
-function closeAll(){if(V)close3D();for(const o of document.querySelectorAll('.ov'))o.classList.remove('on');document.body.style.overflow='';openId=null;openMid=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function closeAll(){if(V)close3D();if(Sp)closeSpin();for(const o of document.querySelectorAll('.ov'))o.classList.remove('on');document.body.style.overflow='';openId=null;openMid=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 
 /* ---------- edit form ---------- */
 const F=[['name','Model name','text',1],['code','Model code','text'],['category','Category','cat'],['status','Status','stat'],['seats','Seats','number'],['price','Price (RM)','number'],['promo','Promo price (RM)','number'],['w','Width (cm)','number'],['d','Depth (cm)','number'],['h','Height (cm)','number'],['seatH','Seat height (cm)','number'],['material','Upholstery material','text'],['frame','Frame','text'],['foam','Foam / density','text'],['legs','Legs','text'],['lead','Lead time (days)','number'],['colours','Other colours (comma separated)','text'],['color','Drawing colour','color'],['shape','3D shape','shape'],['desc','Description','area'],['_cost','Cost (only you see this)','head'],['fabricM','Fabric needed (metres)','number'],['costFoam','Foam (RM)','number'],['costFrame','Frame / wood (RM)','number'],['costLegs','Legs and accessories (RM)','number'],['costLabour','Labour (RM)','number'],['costOther','Other costs (RM)','number']];
-function openEdit(s){editing=s||null;pendingImg=s?s.img||'':'';const v=s||{category:'3-seater',status:'Active',seats:3,color:'#6b7cc4'};
+function openEdit(s){editing=s||null;pendingImg=s?s.img||'':'';pendingSpin=undefined;const v=s||{category:'3-seater',status:'Active',seats:3,color:'#6b7cc4'};
  $('#edit').innerHTML=`<div class="sheet" style="max-width:820px"><div class="shead"><h2>${s?'Edit '+esc(s.name):'New sofa'}</h2><button class="close" type="button" data-a="xedit" aria-label="Close">×</button></div>
  <form id="sform"><div class="form">
  <label class="full">Photo<div class="uprow"><div class="thumb" id="thumb">${imgSrc(v)?`<img src="${esc(imgSrc(v))}" alt="">`:'No photo'}</div><input id="f-img" type="file" accept="image/*"><button class="btn" type="button" data-a="recut" id="recut"${imgSrc(v)?"":" hidden"}>Remove background</button><button class="btn ghost" type="button" data-a="noimg">Remove photo</button></div><span id="upmsg"></span></label>
+ <div class="full spinbox" id="spinbox">${spinBoxHTML()}</div>
  ${F.map(([k,l,t,r])=>{const val=esc(v[k]??'');const id='f-'+k;
   if(t==='cat')return `<label>${l}<select id="${id}">${CATS.map(c=>`<option${c===v[k]?' selected':''}>${c}</option>`).join('')}</select></label>`;
   if(t==='stat')return `<label>${l}<select id="${id}">${STAT.map(c=>`<option${c===v[k]?' selected':''}>${c}</option>`).join('')}</select></label>`;
@@ -552,7 +573,7 @@ async function studioKeep(){const f=St.file;$('#studio').classList.remove('on');
 /* ---------- storage ---------- */
 const idb=(()=>{let p=null;const open=()=>p||(p=new Promise((ok,no)=>{const r=indexedDB.open('lukman-morosa',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
  const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)})};
- return {get:k=>tx('readonly',o=>o.get(k)),set:(k,v)=>tx('readwrite',o=>o.put(v,k))}})();
+ return {get:k=>tx('readonly',o=>o.get(k)),set:(k,v)=>tx('readwrite',o=>o.put(v,k)),del:k=>tx('readwrite',o=>o.delete(k))}})();
 async function keep(k,v){try{await idb.set(k,v)}catch(e){toast('Phone storage is full')}}
 async function loadKeep(k,d){try{return (await idb.get(k))??d}catch(e){return d}}
 async function saveLocal(){try{await idb.set('sofas',sofas)}catch(e){try{localStorage.setItem('lm-sofas',JSON.stringify(sofas))}catch(_){toast('Phone storage is full')}}}
@@ -561,7 +582,8 @@ async function put(s){const i=sofas.findIndex(x=>x.id===s.id);if(i<0)sofas.push(
  refresh();try{const {id,...rest}=s;await db.doc('sofas/'+id).set(rest)}catch(e){toast('Not saved: '+(e?.message||'error'))}}
 async function del(id){const s=sofas.find(x=>x.id===id);lastDeleted=s;sofas=sofas.filter(x=>x.id!==id);
  if(local)saveLocal();else{try{await db.doc('sofas/'+id).delete()}catch(e){toast('Not removed: '+(e?.message||'error'));return}}
- refresh();toast(`${s.name} removed`,true)}
+ refresh();toast(`${s.name} removed`,true);
+ if(s.spin)setTimeout(()=>{if(!sofas.some(x=>x.id===id))spinDrop(id,s.spin.parts).catch(()=>{})},9000)}
 function refresh(){renderList();if(openId&&$('#detail').classList.contains('on')){const y=$('#detail').scrollTop;if(sofas.some(s=>s.id===openId)){openDetail(openId);$('#detail').scrollTop=y}else closeAll()}}
 let tt;function toast(m,undo){$('#tmsg').textContent=m;$('#undo').style.display=undo?'':'none';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
 
@@ -653,11 +675,11 @@ function openShop(){const v=shop||{};
  $('#ask').classList.remove('on');$('#edit').classList.add('on');document.body.style.overflow='hidden'}
 
 function chooseHTML(s){const ms=sofaMats(s);
- if(!ms.length)return `<h3>Material and colour</h3><button class="btn v3btn" type="button" data-a="v3d">View in 3D</button><p class="note">No materials linked yet. Tap Edit and tick the materials this sofa comes in.</p>`;
+ if(!ms.length)return `<h3>Material and colour</h3><button class="btn v3btn" type="button" data-a="v3d">View in 3D</button>${spinBtn(s)}<p class="note">No materials linked yet. Tap Edit and tick the materials this sofa comes in.</p>`;
  const m=sel&&sel.sid===s.id?matOf(sel.mid):null,c=m?(m.colors||[])[sel.ci]:null;
  const msg=`Salam${shop.name?' '+shop.name:''}, saya berminat dengan sofa ${s.name}${s.code?' ('+s.code+')':''}.`+(m?`\nMaterial: ${m.name}${c?' · '+c.n:''}`:'')+(s.w?`\nSaiz: ${s.w}×${s.d}×${s.h} cm`:'')+(promoOk(s)?`\nHarga promosi: ${rm(s.promo)}`:'')+`\nBoleh saya dapatkan harga dan tempoh siap?`;
  const wa=waNum(shop.wa);
- return `<h3>Material and colour</h3><button class="btn main v3btn" type="button" data-a="v3d">View in 3D</button>${ms.map(mm=>`<div class="mpick"><div class="mhead"><b>${esc(mm.name)}</b><span>${esc(mm.type||'')}${(mm.feats||[]).length?' · '+esc(mm.feats.slice(0,3).join(', ')):''}</span><button class="linkbtn" type="button" data-mid="${esc(mm.id)}">About this material</button></div>
+ return `<h3>Material and colour</h3><button class="btn main v3btn" type="button" data-a="v3d">View in 3D</button>${spinBtn(s)}${ms.map(mm=>`<div class="mpick"><div class="mhead"><b>${esc(mm.name)}</b><span>${esc(mm.type||'')}${(mm.feats||[]).length?' · '+esc(mm.feats.slice(0,3).join(', ')):''}</span><button class="linkbtn" type="button" data-mid="${esc(mm.id)}">About this material</button></div>
  <div class="pick">${(mm.colors||[]).map((cc,i)=>`<button type="button" class="sw" data-pick="${esc(mm.id)}|${i}" aria-pressed="${!!(m&&m.id===mm.id&&sel.ci===i)}" aria-label="${esc(mm.name+' '+cc.n)}"><span style="background:${cbg(cc,mm.type)}"></span><i>${esc(cc.n)}</i></button>`).join('')}</div></div>`).join('')}
  <p class="chosen">${m?`Chosen: <b>${esc(m.name)}${c?' · '+esc(c.n):''}</b>`:'Tap a colour to choose it.'}</p>
  ${wa.length>=10?`<a class="btn main wa" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Ask on WhatsApp</a><p class="note">Opens WhatsApp with the sofa, material and colour filled in.</p>`:`<p class="note warn">Add your WhatsApp number in Shop settings to show the Ask on WhatsApp button.</p>`}`}
@@ -830,6 +852,100 @@ document.addEventListener('change',async e=>{if(e.target.id!=='m-scan'||!e.targe
   rows.insertAdjacentHTML('beforeend',crow({n:nameOf(hex),h:hex,img:c.toDataURL('image/jpeg',.8)}));toast('Fabric scanned. Check the colour name, then Save material.')}
  catch(err){toast('That photo could not be read')}});
 
+/* ---------- 360 spin view from photos ---------- */
+// The photos are too big to sit inside the sofa record (Firestore allows 1 MB a record),
+// so they are packed into a few records named settings/spin_<sofa id>_<n>. On a device-only
+// catalog they go in this device's storage under spin:<sofa id>. The sofa keeps only {n,parts,at}.
+const SPIN_MIN=24,SPIN_MAX=36,SPIN_PX=640,SPIN_PACK=850000;
+let pendingSpin,Sp=null;const spinCache=new Map();
+const spinDoc=(id,k)=>db.doc(`settings/spin_${id}_${k}`);
+async function spinLoad(s){if(!s?.spin)return null;const key=s.id+'|'+s.spin.at,hit=spinCache.get(key);if(hit)return hit;let fr=[];
+ if(local)fr=(await loadKeep('spin:'+s.id,null))?.frames||[];
+ else{const ps=await Promise.all(Array.from({length:s.spin.parts||1},(_,k)=>spinDoc(s.id,k).get()));for(const p of ps){if(!p.exists)throw new Error('360 photos are missing');fr.push(...(p.data().frames||[]))}}
+ if(!fr.length)throw new Error('360 photos are missing');spinCache.set(key,fr);return fr}
+async function spinSave(id,frames,oldParts){const at=Date.now();
+ if(local){await idb.set('spin:'+id,{frames});spinCache.set(id+'|'+at,frames);return {n:frames.length,parts:1,at}}
+ const packs=[[]];let size=0;for(const f of frames){if(size+f.length>SPIN_PACK&&packs[packs.length-1].length){packs.push([]);size=0}packs[packs.length-1].push(f);size+=f.length}
+ for(let k=0;k<packs.length;k++)await spinDoc(id,k).set({sofa:id,part:k,frames:packs[k]});
+ for(let k=packs.length;k<oldParts;k++)await spinDoc(id,k).delete();
+ spinCache.set(id+'|'+at,frames);return {n:frames.length,parts:packs.length,at}}
+async function spinDrop(id,parts){if(local){await idb.del('spin:'+id);return}for(let k=0;k<(parts||0);k++)await spinDoc(id,k).delete()}
+function spinBtn(s){return s.spin?`<button class="btn v3btn" type="button" data-a="spin">360° photos</button>`:''}
+
+/* making the frames: same size for every photo, camera order, 24 to 36 of them */
+async function spinFrames(files,msg){files=[...files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+ files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})||a.lastModified-b.lastModified);
+ if(files.length<SPIN_MIN)throw new Error(`You chose ${files.length} photo${files.length===1?'':'s'}. Choose at least ${SPIN_MIN} so the sofa turns smoothly.`);
+ let note='';if(files.length>SPIN_MAX){const n=files.length;files=Array.from({length:SPIN_MAX},(_,i)=>files[Math.floor(i*n/SPIN_MAX)]);note=`You chose ${n} photos, so ${SPIN_MAX} evenly spaced ones are used.`}
+ let W=0,H=0;const out=[];
+ for(let i=0;i<files.length;i++){msg(`Preparing photo ${i+1} of ${files.length}…`);const url=URL.createObjectURL(files[i]);
+  try{const im=await loadImg(url);if(!W){const k=Math.min(1,SPIN_PX/Math.max(im.naturalWidth,im.naturalHeight));W=Math.round(im.naturalWidth*k);H=Math.round(im.naturalHeight*k)}
+   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+   const k=Math.max(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*k,dh=im.naturalHeight*k;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+   out.push(c.toDataURL('image/jpeg',.72))}
+  catch(e){throw new Error(`Photo ${files[i].name} could not be read. Try JPEG photos.`)}
+  finally{URL.revokeObjectURL(url)}}
+ return {frames:out,note}}
+
+/* the box in the edit form, with the capture steps */
+const SPIN_STEPS=`<ol>
+ <li><b>Make space.</b> Put the sofa where you can walk all the way round it, ideally in front of a plain wall or sheet. Switch on all the lights and avoid strong sun or hard shadows.</li>
+ <li><b>Mark a circle.</b> Stand 2 to 3 metres from the sofa so the whole sofa fits on screen with a little space round it. Put small tape marks on the floor in a circle round the sofa: 36 marks (one every 10°) for the smoothest turn, or 24 marks (one every 15°). Easy way: mark front, back and both sides first, then split each quarter into 9 (or 6) equal steps.</li>
+ <li><b>Fix the phone.</b> Hold the phone sideways (landscape), at the same height every time, about chest height. Do not zoom. Tap and hold on the sofa to lock focus and brightness.</li>
+ <li><b>Take one photo on each mark.</b> Start at the front. Keep the sofa in the middle of the screen. Step to the next mark, always walking the same way round, and take the next photo. Stop when you are back at the front (do not take the front twice).</li>
+ <li><b>Do not move anything</b> between photos: no cushions, no throws, no people in the picture.</li>
+ <li><b>Choose all the photos here at once.</b> They are put in the order the camera took them. If the sofa turns the wrong way in the preview, tap Reverse direction.</li>
+</ol><p class="note">Small chair? Put it on a turntable, keep the phone still on a stand, and turn the chair one step per photo instead.</p>`;
+function spinBoxHTML(msg){const fr=pendingSpin?.frames,had=editing?.spin,gone=pendingSpin===null,n=fr?fr.length:gone?0:had?had.n:0;
+ const state=fr?`${n} photos ready. They are saved when you tap Save sofa.`:gone?'The 360 photos will be removed when you tap Save sofa.':had?`${n} photos saved.`:'No 360 photos yet.';
+ return `<h4>360° photos</h4><p class="note" style="margin:0">Customers drag to turn the real sofa. Take ${SPIN_MIN} to ${SPIN_MAX} photos while walking round it.</p>
+ <p class="note${fr?' ok':''}" id="spmsg" aria-live="polite">${esc(msg||state)}</p>
+ ${fr?`<div class="spstrip">${fr.map((f,i)=>`<img src="${f}" alt="Photo ${i+1}">`).join('')}</div>`:''}
+ <div class="uprow"><label class="btn${n?'':' main'}">${n?'Replace photos':`Choose ${SPIN_MIN} to ${SPIN_MAX} photos`}<input id="f-spin" type="file" accept="image/*" multiple hidden></label>
+ ${n?`<button class="btn" type="button" data-a="spprev">Preview</button><button class="btn" type="button" data-a="sprev">Reverse direction</button><button class="btn ghost" type="button" data-a="spdel">Remove 360 photos</button>`:''}</div>
+ <details${n?'':' open'}><summary>How to take the photos</summary>${SPIN_STEPS}</details>`}
+function spinBox(msg){const b=$('#spinbox');if(b)b.innerHTML=spinBoxHTML(msg)}
+async function spinCurrent(){if(pendingSpin)return pendingSpin.frames;if(pendingSpin===null||!editing?.spin)return null;return spinLoad(editing)}
+document.addEventListener('change',async e=>{if(e.target.id!=='f-spin'||!e.target.files.length)return;const files=[...e.target.files];e.target.value='';
+ const m=t=>{const p=$('#spmsg');if(p){p.textContent=t;p.className='note'}};
+ try{const r=await spinFrames(files,m);pendingSpin={frames:r.frames};spinBox(`${r.frames.length} photos ready. ${r.note?r.note+' ':''}They are saved when you tap Save sofa.`)}
+ catch(err){m(err?.message||'The photos could not be read');const p=$('#spmsg');if(p)p.className='note warn'}});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a=spin],[data-a=spinx],[data-a=spprev],[data-a=sprev],[data-a=spdel],[data-a=spplay]');if(!t)return;const a=t.dataset.a;
+ if(a==='spinx')return closeSpin();
+ if(a==='spplay'){if(Sp){Sp.play=!Sp.play;spinTick()}return}
+ if(a==='spin'){const s=sofas.find(x=>x.id===openId);if(s)openSpin(s.name,()=>spinLoad(s));return}
+ if(a==='spdel'){pendingSpin=null;spinBox();return}
+ try{if(a==='spprev')openSpin(editing?.name||$('#f-name')?.value||'',spinCurrent);
+  if(a==='sprev'){const f=await spinCurrent();if(f){pendingSpin={frames:[f[0],...f.slice(1).reverse()]};spinBox('Direction reversed. Tap Preview to check, then Save sofa.')}}}
+ catch(err){spinBox(err?.message||'The 360 photos could not load')}});
+
+/* the viewer */
+async function openSpin(name,get){if(Sp)closeSpin();
+ $('#spin').innerHTML=`<div class="sheet" style="max-width:980px"><div class="shead"><div><span class="code">360° view</span><h2>${esc(name)}</h2></div><button class="close" type="button" data-a="spinx" aria-label="Close">×</button></div>
+ <div class="spwrap" id="spwrap" tabindex="0" aria-label="Sofa photo. Drag or use the arrow keys to turn it."><p class="note" id="spload">Loading 360 photos…</p></div>
+ <div class="stw"><div class="sprow"><button class="btn" type="button" data-a="spplay" id="spplay">Pause</button><label class="rng" style="flex:1">Turn<input type="range" id="sprng" min="0" max="0" value="0" disabled></label></div>
+ <p class="note">Drag left or right on the photo to turn the sofa. Real photos of the sofa; colours can look a little different on screen.</p></div></div>`;
+ $('#spin').classList.add('on');document.body.style.overflow='hidden';
+ const S=Sp={i:0,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,timer:0,imgs:[]};
+ let fr;try{fr=await get()}catch(err){if(Sp===S)$('#spload').textContent=err?.message||'The 360 photos could not load. Check the internet connection.';return}
+ if(Sp!==S)return;if(!fr?.length){$('#spload').textContent='No 360 photos for this sofa.';return}
+ S.imgs=fr.map(src=>{const i=new Image();i.src=src;return i});
+ try{await Promise.all(S.imgs.slice(0,1).map(i=>i.decode()))}catch(e){}
+ if(Sp!==S)return;const wrap=$('#spwrap'),img=new Image();img.alt=name+' photo';img.draggable=false;wrap.innerHTML='';wrap.append(img);
+ wrap.insertAdjacentHTML('beforeend','<span class="sphint">⟷ Drag to turn</span>');S.img=img;
+ const r=$('#sprng');r.max=fr.length-1;r.disabled=false;spinShow(0);spinTick();
+ let x0=null,i0=0;
+ wrap.addEventListener('pointerdown',e=>{x0=e.clientX;i0=S.i;S.play=false;spinTick();wrap.classList.add('drag','used');wrap.setPointerCapture(e.pointerId)});
+ wrap.addEventListener('pointermove',e=>{if(x0===null)return;const per=Math.max(5,wrap.clientWidth/S.imgs.length);spinShow(i0-Math.round((e.clientX-x0)/per))});
+ const up=()=>{x0=null;wrap.classList.remove('drag')};wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+ wrap.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();S.play=false;spinTick();wrap.classList.add('used');spinShow(S.i+(e.key==='ArrowRight'?-1:1))}});
+ r.addEventListener('input',()=>{S.play=false;spinTick();wrap.classList.add('used');spinShow(+r.value)})}
+function spinShow(i){if(!Sp?.img)return;const n=Sp.imgs.length;Sp.i=(i%n+n)%n;Sp.img.src=Sp.imgs[Sp.i].src;const r=$('#sprng');if(r)r.value=Sp.i}
+function spinTick(){if(!Sp)return;clearInterval(Sp.timer);const b=$('#spplay');if(b)b.textContent=Sp.play?'Pause':'Play';
+ if(Sp.play)Sp.timer=setInterval(()=>{if(Sp?.img)spinShow(Sp.i+1)},Math.max(60,3600/Math.max(1,Sp.imgs.length)))}
+function closeSpin(){if(Sp){clearInterval(Sp.timer);Sp=null}$('#spin').classList.remove('on');$('#spin').innerHTML='';
+ if(!document.querySelector('#detail.on,#edit.on'))document.body.style.overflow=''}
+
 /* ---------- labels, promo price ---------- */
 const LABELS=['New','Best seller','Promo','In stock','Ready in 14 days'];
 const SHAPES=['Modern','Rounded arms','Track arms','Wing chair'];
@@ -938,7 +1054,19 @@ const MS={'Sofas':'Sofa','Materials':'Material','Slide':'Slaid','All':'Semua','S
  'Photo studio':'Studio gambar','Erase':'Padam','Restore':'Pulihkan','Brush':'Berus','Undo':'Undur','Auto remove':'Buang automatik','Remove by colour':'Buang ikut warna','Colour tolerance':'Toleransi warna','Keep background':'Kekalkan background','Use this photo':'Guna gambar ini',
  'Tap each colour':'Tekan setiap warna','Square size':'Saiz kotak','Add colours':'Tambah warna','The catalog is empty':'Katalog kosong','No materials yet':'Belum ada material','Load example sofas':'Muat contoh sofa','Load example materials':'Muat contoh material','+ Add material':'+ Tambah material','+ Add sofa':'+ Tambah sofa',
  'Prototype':'Prototaip','Cost and margin':'Kos dan untung','Only you see this. Customers never see it.':'Hanya anda nampak. Pelanggan tak nampak.','Fabric needed (metres)':'Kain diperlukan (meter)','Wastage (%)':'Pembaziran (%)','Total cost':'Jumlah kos','Profit':'Untung','Foam':'Span','Frame / wood':'Rangka / kayu','Legs and accessories':'Kaki dan aksesori','Labour':'Upah','Other costs':'Kos lain','Cost (only you see this)':'Kos (hanya anda nampak)','Foam (RM)':'Span (RM)','Frame / wood (RM)':'Rangka / kayu (RM)','Legs and accessories (RM)':'Kaki dan aksesori (RM)','Labour (RM)':'Upah (RM)','Other costs (RM)':'Kos lain (RM)','Cost settings (only you see this)':'Tetapan kos (hanya anda nampak)','Fabric wastage (%)':'Pembaziran kain (%)','Target margin (%)':'Sasaran margin (%)','Average margin':'Purata margin','Models under 15% margin':'Model margin bawah 15%','Discontinued':'Dihentikan','Active':'Aktif','Language':'Bahasa'};
-const MSR=[[/^(\d+) of (\d+)$/,'$1 daripada $2'],[/^Quotation (\S+) saved$/,'Sebut harga $1 disimpan'],[/^Quotation copied$/,'Sebut harga disalin'],[/^Quotation deleted$/,'Sebut harga dipadam'],[/^Saved on this device only\. Last backup: (.+)\.$/,'Disimpan dalam peranti ini sahaja. Backup terakhir: $1.'],[/^Back up now$/,'Backup sekarang'],[/^(\d+) colours$/,'$1 warna'],[/^Used on (\d+) sofas?$/,'Digunakan pada $1 sofa'],[/^(\d+) ordered$/,'$1 dijual'],[/^Width (.+) cm$/,'Lebar $1 cm'],[/^Depth (.+) cm$/,'Dalam $1 cm'],[/^H (.+) cm$/,'T $1 cm'],[/^Seat (.+) cm$/,'Duduk $1 cm'],[/^Edit (.+)$/,'Edit $1'],[/^Add (\d+) colours?$/,'Tambah $1 warna']];
+Object.assign(MS,{'360° photos':'Gambar 360°','360° view':'Paparan 360°','No 360 photos yet.':'Belum ada gambar 360.','Replace photos':'Tukar gambar','Preview':'Pratonton','Reverse direction':'Terbalikkan arah','Remove 360 photos':'Buang gambar 360','How to take the photos':'Cara ambil gambar','Pause':'Jeda','Play':'Main','Turn':'Pusing','⟷ Drag to turn':'⟷ Seret untuk pusing','Loading 360 photos…':'Memuatkan gambar 360…',
+ 'Drag left or right on the photo to turn the sofa. Real photos of the sofa; colours can look a little different on screen.':'Seret ke kiri atau kanan pada gambar untuk pusing sofa. Ini gambar sebenar sofa; warna di skrin mungkin berbeza sedikit.',
+ 'The 360 photos will be removed when you tap Save sofa.':'Gambar 360 akan dibuang bila anda tekan Simpan sofa.','Direction reversed. Tap Preview to check, then Save sofa.':'Arah diterbalikkan. Tekan Pratonton untuk semak, kemudian Simpan sofa.',
+ 'Saving 360 photos…':'Menyimpan gambar 360…','Removing 360 photos…':'Membuang gambar 360…','360 photos saved':'Gambar 360 disimpan','No 360 photos for this sofa.':'Tiada gambar 360 untuk sofa ini.',
+ 'Make space.':'Sediakan ruang.','Mark a circle.':'Tanda bulatan.','Fix the phone.':'Tetapkan phone.','Take one photo on each mark.':'Ambil satu gambar pada setiap tanda.','Do not move anything':'Jangan alihkan apa-apa','Choose all the photos here at once.':'Pilih semua gambar di sini sekali gus.',
+ 'Put the sofa where you can walk all the way round it, ideally in front of a plain wall or sheet. Switch on all the lights and avoid strong sun or hard shadows.':'Letak sofa di tempat yang anda boleh jalan keliling, sebaiknya depan dinding atau kain kosong. Buka semua lampu dan elakkan cahaya matahari terus atau bayang yang kuat.',
+ 'Hold the phone sideways (landscape), at the same height every time, about chest height. Do not zoom. Tap and hold on the sofa to lock focus and brightness.':'Pegang phone melintang (landscape), pada ketinggian yang sama setiap kali, lebih kurang paras dada. Jangan zoom. Tekan lama pada sofa untuk kunci fokus dan kecerahan.',
+ 'between photos: no cushions, no throws, no people in the picture.':'antara gambar: kusyen, kain hiasan dan orang tidak boleh berubah atau masuk dalam gambar.',
+ 'They are put in the order the camera took them. If the sofa turns the wrong way in the preview, tap Reverse direction.':'Gambar disusun ikut urutan kamera ambil. Kalau sofa berpusing arah salah dalam pratonton, tekan Terbalikkan arah.',
+ 'Stand 2 to 3 metres from the sofa so the whole sofa fits on screen with a little space round it. Put small tape marks on the floor in a circle round the sofa: 36 marks (one every 10°) for the smoothest turn, or 24 marks (one every 15°). Easy way: mark front, back and both sides first, then split each quarter into 9 (or 6) equal steps.':'Berdiri 2 hingga 3 meter dari sofa supaya seluruh sofa muat dalam skrin dengan sedikit ruang di keliling. Letak tanda pita kecil di lantai dalam bulatan keliling sofa: 36 tanda (setiap 10°) untuk pusingan paling lancar, atau 24 tanda (setiap 15°). Cara mudah: tanda depan, belakang dan kedua-dua sisi dahulu, kemudian bahagi setiap suku kepada 9 (atau 6) langkah sama.',
+ 'Start at the front. Keep the sofa in the middle of the screen. Step to the next mark, always walking the same way round, and take the next photo. Stop when you are back at the front (do not take the front twice).':'Mula di depan. Pastikan sofa di tengah skrin. Pergi ke tanda seterusnya, sentiasa jalan ke arah yang sama, dan ambil gambar seterusnya. Berhenti bila sampai semula di depan (jangan ambil gambar depan dua kali).',
+ 'Small chair? Put it on a turntable, keep the phone still on a stand, and turn the chair one step per photo instead.':'Kerusi kecil? Letak atas meja pusing, letak phone atas tripod, dan pusing kerusi satu langkah bagi setiap gambar.'});
+const MSR=[[/^(\d+) of (\d+)$/,'$1 daripada $2'],[/^Quotation (\S+) saved$/,'Sebut harga $1 disimpan'],[/^Quotation copied$/,'Sebut harga disalin'],[/^Quotation deleted$/,'Sebut harga dipadam'],[/^Saved on this device only\. Last backup: (.+)\.$/,'Disimpan dalam peranti ini sahaja. Backup terakhir: $1.'],[/^Back up now$/,'Backup sekarang'],[/^(\d+) colours$/,'$1 warna'],[/^Used on (\d+) sofas?$/,'Digunakan pada $1 sofa'],[/^(\d+) ordered$/,'$1 dijual'],[/^Width (.+) cm$/,'Lebar $1 cm'],[/^Depth (.+) cm$/,'Dalam $1 cm'],[/^H (.+) cm$/,'T $1 cm'],[/^Seat (.+) cm$/,'Duduk $1 cm'],[/^Edit (.+)$/,'Edit $1'],[/^Add (\d+) colours?$/,'Tambah $1 warna'],[/^Choose (\d+) to (\d+) photos$/,'Pilih $1 hingga $2 gambar'],[/^(\d+) photos saved\.$/,'$1 gambar disimpan.'],[/^(\d+) photos ready\. (.*)They are saved when you tap Save sofa\.$/,'$1 gambar sedia. $2Gambar disimpan bila anda tekan Simpan sofa.'],[/^Preparing photo (\d+) of (\d+)…$/,'Menyediakan gambar $1 daripada $2…'],[/^Customers drag to turn the real sofa\. Take (\d+) to (\d+) photos while walking round it\.$/,'Pelanggan boleh seret untuk pusing sofa sebenar. Ambil $1 hingga $2 gambar sambil berjalan keliling sofa.'],[/^You chose (\d+) photos?\. Choose at least (\d+) so the sofa turns smoothly\.$/,'Anda pilih $1 gambar. Pilih sekurang-kurangnya $2 supaya sofa berpusing dengan lancar.']];
 const orig=new WeakMap();
 function trText(t){const k=t.trim();if(!k)return null;if(MS[k])return t.replace(k,MS[k]);for(const [r,v] of MSR)if(r.test(k))return t.replace(k,k.replace(r,v));return null}
 function trNode(root){if(lang!=='ms')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&!n.parentNode.closest?.('.ndt')?1:2});
@@ -1045,10 +1173,14 @@ document.addEventListener('change',e=>{
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='sform'){const o={...(editing||{id:uid(),created:Date.now(),orders:[]})};
   for(const [k,,t] of F){if(t==='head')continue;const v=$('#f-'+k).value.trim();o[k]=t==='number'?(v===''?'':Number(v)):v}
-  o.mats=[...document.querySelectorAll('#sform [name=mat]:checked')].map(x=>x.value);o.labels=[...document.querySelectorAll('#sform [name=lbl]:checked')].map(x=>x.value);o.img=pendingImg;$('#edit').classList.remove('on');put(o);openDetail(o.id)}
+  o.mats=[...document.querySelectorAll('#sform [name=mat]:checked')].map(x=>x.value);o.labels=[...document.querySelectorAll('#sform [name=lbl]:checked')].map(x=>x.value);o.img=pendingImg;$('#edit').classList.remove('on');
+  (async()=>{if(pendingSpin!==undefined){const old=editing?.spin?.parts||0;toast(pendingSpin?'Saving 360 photos…':'Removing 360 photos…');
+   try{if(pendingSpin){o.spin=await spinSave(o.id,pendingSpin.frames,old);toast('360 photos saved')}else{delete o.spin;await spinDrop(o.id,old)}}
+   catch(err){toast('360 photos not saved: '+(err?.message||'error'))}pendingSpin=undefined}
+   put(o);openDetail(o.id)})()}
  if(e.target.id==='oform'){const s=sofas.find(x=>x.id===openId);
   put({...s,orders:[...(s.orders||[]),{id:uid(),customer:$('#oc').value.trim(),colour:$('#ocol').value,qty:Number($('#oq').value)||1,date:$('#od').value||today(),status:'New',at:Date.now()}]})}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#v3d').classList.contains('on'))close3D();else if($('#picker').classList.contains('on')){$('#picker').classList.remove('on');Pk=null}else if($('#studio').classList.contains('on')){if(St&&!St.busy)studioKeep()}else if($('#ask').classList.contains('on')){if(!$('#login'))$('#ask').classList.remove('on')}else if($('#edit').classList.contains('on'))($('#edit [data-a=xedit]')||$('#edit [data-a=mx]')||$('#edit [data-a=qx]'))?.click();else closeAll()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#spin').classList.contains('on'))closeSpin();else if($('#v3d').classList.contains('on'))close3D();else if($('#picker').classList.contains('on')){$('#picker').classList.remove('on');Pk=null}else if($('#studio').classList.contains('on')){if(St&&!St.busy)studioKeep()}else if($('#ask').classList.contains('on')){if(!$('#login'))$('#ask').classList.remove('on')}else if($('#edit').classList.contains('on'))($('#edit [data-a=xedit]')||$('#edit [data-a=mx]')||$('#edit [data-a=qx]'))?.click();else closeAll()}
  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!document.querySelector('.ov.on')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){hold=Date.now();slide(e.key==='ArrowRight'?1:-1)}});
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#sofa-(.+)$/);if(m)openDetail(m[1])});
 
@@ -1071,14 +1203,16 @@ $('#menuBtn').onclick=()=>{$('#ask').innerHTML=`<div class="confirm"><h2>Menu</h
  ${!local?'<button class="btn danger" type="button" data-a="signout">Sign out</button>':''}</div>
  <div class="ffoot" style="padding:0;margin-top:16px"><button class="btn ghost" type="button" data-a="no">Close</button></div></div>`;$('#ask').classList.add('on')};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;
- if(a==='backup'){const b=new Blob([JSON.stringify({app:'lukman-morosa',version:3,saved:new Date().toString(),sofas,materials,shop,quotes},null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='lukman-morosa-backup-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}
+ if(a==='backup')(async()=>{const spins={};for(const x of sofas)if(x.spin){try{const f=await spinLoad(x);if(f)spins[x.id]=f}catch(_){}}
+  const b=new Blob([JSON.stringify({app:'lukman-morosa',version:4,saved:new Date().toString(),sofas,materials,shop,quotes,spins},null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='lukman-morosa-backup-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)})();
  if(a==='install'){$('#ask').classList.remove('on');ib.onclick()}
  if(a==='signout'){auth?.signOut();$('#ask').classList.remove('on')}});
 document.addEventListener('change',async e=>{if(!/^restore2?$/.test(e.target.id)||!e.target.files[0])return;
  try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.sofas))throw new Error('not a Lukman Morosa backup');
   for(const x of d.materials||[])if(x&&x.id&&x.name)await putM(x);if(d.shop&&typeof d.shop==='object')await putShop(d.shop);
   for(const x of d.quotes||[])if(x&&x.id&&x.no)await putQ(x);
-  for(const x of d.sofas)if(x&&x.id&&x.name)await put(x);$('#ask').classList.remove('on');toast(d.sofas.length+' sofas restored')}
+  for(const x of d.sofas)if(x&&x.id&&x.name){const f=d.spins?.[x.id];
+   if(x.spin){try{if(Array.isArray(f)&&f.length)x.spin=await spinSave(x.id,f,0);else delete x.spin}catch(_){delete x.spin}}await put(x)}$('#ask').classList.remove('on');toast(d.sofas.length+' sofas restored')}
  catch(err){toast('Restore failed: '+err.message)}});
 
 /* ---------- boot ---------- */
@@ -1114,7 +1248,8 @@ async function autoImport(){if(importTried||local||!db)return;importTried=true;
   const merge=(a,b,have)=>{const o=new Map();for(const x of [...(a||[]),...(b||[])])if(x&&x.id)o.set(x.id,x);return [...o.values()].filter(x=>!have.some(y=>y.id===x.id))};
   const S=merge(d.sofas,ls,sofas),M=merge(d.materials,lm,materials),Q=merge(d.quotes,lq,quotes),sh=lsh&&Object.keys(lsh).length?lsh:d.shop;
   if(S.length||M.length||Q.length){toast('Moving your saved catalog online…');
-   for(const x of M)await putM(x);for(const x of Q)await putQ(x);for(const x of S)await put(x);
+   for(const x of M)await putM(x);for(const x of Q)await putQ(x);
+   for(const x of S){if(x.spin){const f=(await loadKeep('spin:'+x.id,null))?.frames||d.spins?.[x.id];try{if(f?.length)x.spin=await spinSave(x.id,f,0);else delete x.spin}catch(_){delete x.spin}}await put(x)}
    if(sh&&Object.keys(sh).length&&!Object.keys(shop||{}).length)await putShop(sh)}
   await db.doc('settings/migrated').set({at:Date.now(),sofas:S.length,materials:M.length,quotes:Q.length});
   if(S.length||M.length||Q.length)toast(`Moved online: ${S.length} sofa, ${M.length} material, ${Q.length} quotation`)}

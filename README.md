@@ -88,6 +88,7 @@ Firebase percuma untuk penggunaan kecil (plan Spark). Kunci `apiKey` dalam fail 
 
 - **Customer view**: sorok butang Edit/Remove, order, harga material dan pembekal. Tekan **Exit customer view** (bawah kanan) untuk keluar.
 - **Quotations**: senarai sebut harga. Buat baru dari halaman sofa, **Make quotation**. Boleh hantar terus ke WhatsApp customer atau kongsi sebagai gambar.
+- **Gambar 360°**: dalam Edit sofa, pilih 24 hingga 36 gambar yang diambil sambil berjalan keliling sofa. Langkah ambil gambar ada dalam app (**Cara ambil gambar**). Pelanggan tekan **360° photos** dan seret untuk pusing sofa sebenar. Gambar 360 juga masuk dalam backup.
 - **Statistics**: jumlah model, unit, sofa paling laris, warna paling popular, sebut harga bulan ini.
 - **Bahasa Melayu / English**: tukar bahasa app.
 - Kalau data simpan dalam phone sahaja, app akan ingatkan untuk backup setiap 7 hari.
