@@ -92,11 +92,24 @@ Firebase percuma untuk penggunaan kecil (plan Spark). Kunci `apiKey` dalam fail 
 - **Bahasa Melayu / English**: tukar bahasa app.
 - Kalau data simpan dalam phone sahaja, app akan ingatkan untuk backup setiap 7 hari.
 
-## Morosa Designer (folder `designer/`)
+## Morosa Designer v3 (folder `designer/`)
+
+Studio reka bentuk sofa, dibina semula dari awal (v3). Ia tidak menyentuh katalog, dan butang Designer/Catalog terus berfungsi.
+
+- Link: `https://NAMA-ANDA.github.io/lukman-morosa/designer/` (boleh di-install dan berfungsi tanpa internet selepas lawatan pertama).
+- Semua data disimpan dalam peranti (IndexedDB) dengan nombor skema dan migrasi, jadi naik taraf tidak memadam apa-apa. Muat turun sandaran dari **Settings** setiap minggu.
+- Kali pertama dibuka, reka bentuk, revisi, foto, nota dan kadar kos dari Designer lama dibawa masuk secara automatik. Data lama tidak diubah.
+- Versi dan senarai perubahan: `designer/version.js`. Setiap naik taraf: naikkan `VERSION` di situ dan dalam `designer/sw.js`.
+
+Struktur: `core/` (data, unit, storan, undo), `ui/` (halaman), `help/` (bantuan), `i18n/` (EN/BM), `css/`.
+
+## Morosa Designer lama, v2 (folder `designer/v2/`)
+
+Versi lama kekal di `.../designer/v2/` tanpa perubahan fungsi, untuk rujukan sehingga semua cirinya ada dalam v3.
 
 App kedua, khas untuk reka bentuk sofa: bentuk dan ukuran, lukisan depan/sisi/atas dengan dimensi, paparan 3D, semakan ergonomik, spesifikasi, senarai potongan rangka dan foam, anggaran kain, kos dan nota pengetahuan. Ia tidak menyentuh katalog.
 
-- Link: `https://NAMA-ANDA.github.io/lukman-morosa/designer/` (boleh di-install sendiri seperti katalog).
+- Link: `https://NAMA-ANDA.github.io/lukman-morosa/designer/v2/`.
 - Guna login yang sama dengan katalog, dan baca material serta sofa dari katalog.
 - Untuk simpan reka bentuk online, dalam Firestore **Rules** tambah `'designs'` dalam senarai, kemudian **Publish**:
 
