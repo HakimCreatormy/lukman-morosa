@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morosa Designer</title>
+<title>Morosa Designer (old v2)</title>
 <meta name="description" content="Sofa design studio: shape, specify, engineer and cost sofa designs">
 <meta name="theme-color" content="#070818">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,7 +21,7 @@
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#07081880,#070818e6 40%),url(../bg.webp) center bottom/cover no-repeat,var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#07081880,#070818e6 40%),url(../../bg.webp) center bottom/cover no-repeat,var(--bg)}
 h1,h2,h3,h4{margin:0;line-height:1.1}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -187,9 +187,10 @@ table.t tr.tot td{font-weight:700;border-top:1px solid var(--line)}
 <div class="wrap">
  <div class="top">
   <a class="brand" href="#/"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="30" width="52" height="16" rx="4" fill="#b49cff"/><rect x="12" y="16" width="40" height="18" rx="5" fill="#8fe6dc"/><rect x="4" y="24" width="10" height="24" rx="4" fill="#7b5cd6"/><rect x="50" y="24" width="10" height="24" rx="4" fill="#7b5cd6"/><path d="M12 46v8M52 46v8" stroke="#ffd59a" stroke-width="4" stroke-linecap="round"/></svg>
-   <span><b>MOROSA DESIGNER</b><small>Sofa design studio</small></span></a>
+   <span><b>MOROSA DESIGNER</b><small>Old version 2 (kept for reference)</small></span></a>
   <nav class="nav" aria-label="Sections"><a href="#/" data-nav="designs">Designs</a><a href="#/know" data-nav="know">Knowledge</a><a href="#/rates" data-nav="rates">Rates</a></nav>
-  <a class="btn switchbtn" href="../" title="Switch to the sofa catalog">▦ Catalog</a>
+  <a class="btn" href="../" title="Open the new Morosa Designer v3">Open v3</a>
+  <a class="btn switchbtn" href="../../" title="Switch to the sofa catalog">▦ Catalog</a>
   <button class="btn ghost" id="menuBtn" type="button">Menu</button>
  </div>
  <div id="sync"></div>
@@ -198,7 +199,7 @@ table.t tr.tot td{font-weight:700;border-top:1px solid var(--line)}
 <button class="btn main fab" id="fab" type="button" aria-label="New design" hidden>+</button>
 <div class="ov" id="ov" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="../firebase-config.js"></script>
+<script src="../../firebase-config.js"></script>
 <script src="engine.js"></script>
 <script src="knowledge.js"></script>
 <script src="draw.js"></script>

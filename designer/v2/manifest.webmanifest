@@ -1,6 +1,6 @@
 {
-  "name": "Morosa Designer",
-  "short_name": "Designer",
+  "name": "Morosa Designer (old v2)",
+  "short_name": "Designer v2",
   "description": "Sofa design studio: shape, specify, engineer and cost sofa designs",
   "start_url": "./",
   "scope": "./",

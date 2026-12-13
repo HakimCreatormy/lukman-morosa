@@ -486,7 +486,7 @@ $('#menuBtn').addEventListener('click', () => dialog(`<h2>Menu</h2>
   <div style="display:grid;gap:10px;margin-top:12px">
    <button class="btn" type="button" data-a="backup">Download backup</button>
    <label class="btn" style="cursor:pointer">Restore from backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
-   <a class="btn" href="../">Open the catalog app</a>
+   <a class="btn" href="../../">Open the catalog app</a>
    ${auth && !auth.currentUser ? '<button class="btn main" type="button" data-a="signin">Sign in to sync</button>' : ''}
    ${auth && auth.currentUser ? '<button class="btn danger" type="button" data-a="signout">Sign out</button>' : ''}</div>
   <div class="foot"><button class="btn ghost" type="button" data-close>Close</button></div>`));

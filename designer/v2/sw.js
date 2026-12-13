@@ -1,6 +1,6 @@
 // Morosa Designer service worker: lets the app install and open without internet.
-const VERSION = 'designer-v2';
-const SHELL = ['./', 'index.html', 'app.js', 'engine.js', 'draw.js', 'knowledge.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../firebase-config.js', '../bg.webp'];
+const VERSION = 'designer-legacy-v2';
+const SHELL = ['./', 'index.html', 'app.js', 'engine.js', 'draw.js', 'knowledge.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../../firebase-config.js', '../../bg.webp'];
 const CDN = ['cdnjs.cloudflare.com', 'www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('designer-') && k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('designer-legacy-') && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
