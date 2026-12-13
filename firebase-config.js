@@ -1,14 +1,10 @@
-// Lukman Morosa: online sync settings.
-// Leave this as null to keep the catalog on each phone only.
-// To share one catalog between phones, follow README.md step 3 and paste
-// your Firebase web app config here, for example:
-//
-// window.FIREBASE_CONFIG = {
-//   apiKey: "AIza...",
-//   authDomain: "lukman-morosa.firebaseapp.com",
-//   projectId: "lukman-morosa",
-//   storageBucket: "lukman-morosa.appspot.com",
-//   messagingSenderId: "123456789",
-//   appId: "1:123456789:web:abc123"
-// };
-window.FIREBASE_CONFIG = null;
+// Lukman Morosa: online sync settings (Firebase).
+// Set to null to keep the catalog on each phone only.
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAl5DnPAlJLs5sN5NOpObA4Oj9IiE12IO8",
+  authDomain: "lukman-morosa.firebaseapp.com",
+  projectId: "lukman-morosa",
+  storageBucket: "lukman-morosa.firebasestorage.app",
+  messagingSenderId: "693929190327",
+  appId: "1:693929190327:web:414b8c3b2063e5e9947e32"
+};
