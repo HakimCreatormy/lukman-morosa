@@ -113,6 +113,7 @@ main{padding-bottom:80px}
 .empty h2{font-family:"Exo 2",sans-serif;font-size:26px;margin:14px 0 6px}
 .empty p{color:var(--dim);margin:0 auto 18px;max-width:46ch}
 .empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty>svg{display:block;width:min(300px,80%);height:auto;margin:0 auto}
 
 /* overlays */
 .ov{position:fixed;inset:0;z-index:20;background:#04040fcc;display:none;overflow-y:auto;padding:max(12px,3vw)}
@@ -367,7 +368,7 @@ function renderList(){
  renderStats();
  if(!loaded){$('#list').innerHTML='';return}
  if(tab==='mats'){renderMats();return}
- if(!sofas.length){$('#list').innerHTML=`<div class="empty">${sofaSVG({name:'',seats:3,color:'#3a4590'})}<h2>The catalog is empty</h2><p>Add your first sofa model with its size, materials and price, or load four example models to see how the catalog works.</p><div class="row"><button class="btn main" type="button" data-a="add">+ Add sofa</button><button class="btn" type="button" data-a="seed">Load example sofas</button></div></div>`;return}
+ if(!sofas.length){$('#list').innerHTML=`<div class="empty">${sofaSVG({name:'',seats:3,color:'#3a4590'})}<h2>The catalog is empty</h2><p>Add your first sofa model with its size, materials and price, or load four example models to see how the catalog works.</p><div class="row"><button class="btn main" type="button" data-a="add">+ Add sofa</button><button class="btn" type="button" data-a="seed">Load example sofas</button></div><div class="row" style="margin-top:10px"><label class="btn">Restore from backup<input type="file" id="restore2" accept="application/json,.json" hidden></label></div></div>`;return}
  const t=q.toLowerCase();
  const list=sofas.filter(s=>(!showMode||s.status!=='Discontinued')&&(cat==='All'||s.category===cat)&&(!t||[s.name,s.code,s.material,s.frame,s.category,s.colours,sofaMats(s).map(m=>m.name+' '+(m.colors||[]).map(c=>c.n).join(' ')).join(' ')].join(' ').toLowerCase().includes(t)));
  if(!list.length){$('#list').innerHTML=`<div class="empty"><h2>No sofa matches</h2><p>Try another word or category.</p></div>`;return}
@@ -399,7 +400,7 @@ function layout(){const st=$('#stage');if(!st)return;const n=shown.length,W=st.c
  const s=shown[cur];if(!s)return;curId=s.id;
  st.style.setProperty('--glow',/^#[0-9a-f]{6}$/i.test(s.color||'')?s.color:'#7b5cd6');
  $('#bignum').textContent=String(cur+1).padStart(2,'0');
- if(lastName!==s.id){lastName=s.id;const h=$('#sname'),l=$('#sline');h.textContent=s.name;l.textContent=[s.category,s.w?`${s.w}×${s.d}×${s.h} cm`:'',rm(salePrice(s))].filter(Boolean).join(' · ');
+ if(lastName!==s.id){lastName=s.id;const h=$('#sname'),l=$('#sline');h.textContent=s.name;l.textContent=[s.category,s.w?`${s.w}×${s.d}×${s.h} cm`:'',salePrice(s)?rm(salePrice(s)):''].filter(Boolean).join(' · ');
   for(const e of [h,l]){e.classList.remove('rise');void e.offsetWidth;e.classList.add('rise')}}
  $('#count').textContent=`${cur+1} of ${n}`}
 function go(i){const n=shown.length;if(!n)return;cur=(i%n+n)%n;layout()}
@@ -1026,7 +1027,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.data
  if(a==='backup'){const b=new Blob([JSON.stringify({app:'lukman-morosa',version:3,saved:new Date().toString(),sofas,materials,shop,quotes},null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='lukman-morosa-backup-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}
  if(a==='install'){$('#ask').classList.remove('on');ib.onclick()}
  if(a==='signout'){auth?.signOut();$('#ask').classList.remove('on')}});
-document.addEventListener('change',async e=>{if(e.target.id!=='restore'||!e.target.files[0])return;
+document.addEventListener('change',async e=>{if(!/^restore2?$/.test(e.target.id)||!e.target.files[0])return;
  try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.sofas))throw new Error('not a Lukman Morosa backup');
   for(const x of d.materials||[])if(x&&x.id&&x.name)await putM(x);if(d.shop&&typeof d.shop==='object')await putShop(d.shop);
   for(const x of d.quotes||[])if(x&&x.id&&x.no)await putQ(x);
