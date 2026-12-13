@@ -1056,6 +1056,22 @@ function showLogin(msg){$('#ask').innerHTML=`<div class="confirm"><h2>Sign in</h
  <p class="note warn" id="lmsg">${esc(msg||'')}</p><button class="btn main" type="submit">Sign in</button></form></div>`;$('#ask').classList.add('on');$('#lem').focus()}
 document.addEventListener('submit',async e=>{if(e.target.id!=='login')return;e.preventDefault();$('#lmsg').textContent='Signing in…';
  try{await auth.signInWithEmailAndPassword($('#lem').value.trim(),$('#lpw').value)}catch(err){$('#lmsg').textContent=err.code==='auth/network-request-failed'?'No internet connection.':'Wrong email or password.'}});
+
+/* ---------- move old data online on first login ---------- */
+let importTried=false;
+async function autoImport(){if(importTried||local||!db)return;importTried=true;
+ try{const done=await db.doc('settings/migrated').get();if(done.exists)return;
+  let d={};try{const r=await fetch('migrate.json',{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}
+  let ls=[];try{ls=(await idb.get('sofas'))||JSON.parse(localStorage.getItem('lm-sofas')||'[]')}catch(e){}
+  const lm=await loadKeep('materials',[]),lq=await loadKeep('quotes',[]),lsh=await loadKeep('shop',null);
+  const merge=(a,b,have)=>{const o=new Map();for(const x of [...(a||[]),...(b||[])])if(x&&x.id)o.set(x.id,x);return [...o.values()].filter(x=>!have.some(y=>y.id===x.id))};
+  const S=merge(d.sofas,ls,sofas),M=merge(d.materials,lm,materials),Q=merge(d.quotes,lq,quotes),sh=lsh&&Object.keys(lsh).length?lsh:d.shop;
+  if(S.length||M.length||Q.length){toast('Moving your saved catalog online…');
+   for(const x of M)await putM(x);for(const x of Q)await putQ(x);for(const x of S)await put(x);
+   if(sh&&Object.keys(sh).length&&!Object.keys(shop||{}).length)await putShop(sh)}
+  await db.doc('settings/migrated').set({at:Date.now(),sofas:S.length,materials:M.length,quotes:Q.length});
+  if(S.length||M.length||Q.length)toast(`Moved online: ${S.length} sofa, ${M.length} material, ${Q.length} quotation`)}
+ catch(e){importTried=false;toast('Could not move data online: '+(e?.message||'error'))}}
 let unsub=null,extra=[];
 (async()=>{
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1066,7 +1082,7 @@ let unsub=null,extra=[];
  firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
  try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
  auth.onAuthStateChanged(u=>{
-  if(unsub){unsub();unsub=null}for(const f of extra)f();extra=[];
+  if(unsub){unsub();unsub=null}for(const f of extra)f();extra=[];importTried=false;
   if(!u){clearTimeout(timer);loaded=false;sofas=[];renderList();$('#mode').textContent='';showLogin();return}
   if($('#login'))$('#ask').classList.remove('on');
   $('#mode').textContent='Loading catalog…';$('#mode').className='note';
@@ -1076,7 +1092,7 @@ let unsub=null,extra=[];
   unsub=db.collection('sofas').onSnapshot({includeMetadataChanges:false},snap=>{
    clearTimeout(timer);loaded=true;$('#mode').textContent=snap.metadata.fromCache?'Offline: showing the last saved catalog.':'';
    sofas=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));
-   if(!openId)afterLoad();else refresh()},
+   if(!openId)afterLoad();else refresh();if(!snap.metadata.fromCache)setTimeout(autoImport,800)},
    err=>{clearTimeout(timer);$('#mode').textContent='Could not load the catalog: '+(err?.message||'error');$('#mode').className='note warn'})})
 })();
 }
