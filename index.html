@@ -1089,10 +1089,10 @@ let unsub=null,extra=[];
   extra.push(db.collection('materials').onSnapshot(sn=>{materials=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));renderAll()},()=>{}));
   extra.push(db.collection('quotes').onSnapshot(sn=>{quotes=sn.docs.map(d=>({...d.data(),id:d.id}))},()=>{}));
   extra.push(db.doc('settings/shop').onSnapshot(sn=>{shop=sn.exists?{...sn.data()}:{};if(openId)renderAll()},()=>{}));
-  unsub=db.collection('sofas').onSnapshot({includeMetadataChanges:false},snap=>{
+  unsub=db.collection('sofas').onSnapshot({includeMetadataChanges:true},snap=>{
    clearTimeout(timer);loaded=true;$('#mode').textContent=snap.metadata.fromCache?'Offline: showing the last saved catalog.':'';
    sofas=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));
-   if(!openId)afterLoad();else refresh();if(!snap.metadata.fromCache)setTimeout(autoImport,800)},
+   if(!openId)afterLoad();else refresh();setTimeout(autoImport,800)},
    err=>{clearTimeout(timer);$('#mode').textContent='Could not load the catalog: '+(err?.message||'error');$('#mode').className='note warn'})})
 })();
 }
