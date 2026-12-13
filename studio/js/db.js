@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: db.js
+   Morosa Studio: db.js
    IndexedDB storage, data migrations, in-memory store, backup / restore,
    CSV export, and the one-way import from the Lukman Morosa catalog app.
 
@@ -13,7 +13,7 @@
 (function (G) {
   'use strict';
   const MD = G.MD;
-  const DB_NAME = 'morosa-designer';
+  const DB_NAME = 'morosa-studio';
   const DB_VERSION = 1; // IndexedDB structure version (stores / indexes), separate from SCHEMA_VERSION
   const STORES = ['models', 'media', 'notes', 'calcs', 'meta'];
 
@@ -218,7 +218,7 @@
   /* ---------- full backup ---------- */
   MD.backup = {
     async build() {
-      const out = { app: 'morosa-designer', appVersion: MD.APP_VERSION, schemaVersion: MD.SCHEMA_VERSION, exportedAt: new Date().toISOString(), prefs: MD.prefs.dump(), stores: {} };
+      const out = { app: 'morosa-studio', appVersion: MD.APP_VERSION, schemaVersion: MD.SCHEMA_VERSION, exportedAt: new Date().toISOString(), prefs: MD.prefs.dump(), stores: {} };
       for (const s of ['models', 'notes', 'calcs', 'meta']) out.stores[s] = await MD.db.all(s);
       out.stores.meta = out.stores.meta.filter((x) => !String(x.k).startsWith('snapshot_'));
       out.stores.media = [];
@@ -227,7 +227,7 @@
     },
     async download() {
       const data = await this.build();
-      await MD.saveFile(JSON.stringify(data), `morosa-designer-backup-${MD.today()}.json`, 'application/json');
+      await MD.saveFile(JSON.stringify(data), `morosa-studio-backup-${MD.today()}.json`, 'application/json');
       MD.prefs.set('lastBackup', Date.now());
       return data;
     },
@@ -236,7 +236,7 @@
       let d;
       try { d = JSON.parse(text); } catch (e) { throw new Error(MD.t('backup.badFile')); }
       if (d && d.app === 'lukman-morosa' && Array.isArray(d.sofas)) return { catalog: d };
-      if (!d || d.app !== 'morosa-designer' || !d.stores) throw new Error(MD.t('backup.badFile'));
+      if (!d || d.app !== 'morosa-studio' || !d.stores) throw new Error(MD.t('backup.badFile'));
       if ((d.schemaVersion || 0) > MD.SCHEMA_VERSION) throw new Error(MD.t('backup.newer'));
       return { backup: d };
     },

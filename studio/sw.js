@@ -1,6 +1,6 @@
-// Morosa Designer service worker: the app opens with no internet.
+// Morosa Studio service worker: the app opens with no internet.
 // Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'designer-1.0.0';
+const VERSION = 'studio-1.0.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'data/defaults.js', 'data/spec-schema.js', 'data/changelog.js',
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('designer-') && k !== VERSION).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('studio-') && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 // Own files: network first so updates show, saved copy when offline.

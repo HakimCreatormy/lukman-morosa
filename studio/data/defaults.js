@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: DEFAULT DATA (edit freely, no logic here)
+   Morosa Studio: DEFAULT DATA (edit freely, no logic here)
 
    Everything in this file is a STARTING POINT only.
    - `standards` is copied into "My Standards" the first time the app runs.

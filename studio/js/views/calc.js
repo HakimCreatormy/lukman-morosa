@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: Calculations
+   Morosa Studio: Calculations
    Foam (volume / weight / cost), fabric yield (nesting estimate),
    cost → price (margin / markup), unit converter. Saved calculations can
    be linked to a model and reopened.

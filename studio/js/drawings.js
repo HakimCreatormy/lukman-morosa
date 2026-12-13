@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: drawings.js
+   Morosa Studio: drawings.js
    Schematic SVG drawings generated from the dimensions:
    side profile, front view, A/B profile overlay, fabric layout.
    Schematic only (not to a cutting standard). Units: cm.

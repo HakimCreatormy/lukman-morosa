@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: app.js (start-up)
+   Morosa Studio: app.js (start-up)
    Order: preferences → storage + migrations → load data → first-run
    catalog import → routes → render → offline service worker.
    ========================================================================= */

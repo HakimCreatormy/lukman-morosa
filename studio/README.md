@@ -1,8 +1,8 @@
-# Morosa Designer
+# Morosa Studio
 
 App kerja reka bentuk sofa: spec, engineering, costing dan nota pengetahuan reka bentuk.
-Ia duduk di sebelah app katalog Lukman Morosa dalam folder sendiri (`designer/`).
-App katalog **tidak diubah**.
+Ia duduk di sebelah app katalog Lukman Morosa dan app `designer/` dalam folder sendiri (`studio/`).
+Ia guna database, cache dan setting sendiri, jadi ia tidak mengganggu app lain dalam laman yang sama.
 
 - Versi: dipaparkan di halaman Utama (tekan nombor versi untuk "Apa yang baru").
 - Bahasa: BM (default) / EN di **Lagi → Paparan → Bahasa**. Istilah teknikal kekal dalam English.
@@ -13,7 +13,7 @@ App katalog **tidak diubah**.
 Selepas GitHub Pages dihidupkan untuk repository ini (lihat README utama):
 
 ```
-https://NAMA-ANDA.github.io/lukman-morosa/designer/
+https://NAMA-ANDA.github.io/lukman-morosa/studio/
 ```
 
 - **Telefon:** buka link dalam Chrome (Android) atau Safari (iPhone), kemudian *Add to Home Screen*.
@@ -47,10 +47,10 @@ jadi semak dahulu sebelum bergantung padanya. Import boleh diulang di **Lagi →
 ## Struktur fail
 
 ```
-designer/
+studio/
   index.html              Shell app (satu halaman)
   manifest.webmanifest    Install PWA
-  sw.js                   Cache offline (hanya cache "designer-*")
+  sw.js                   Cache offline (hanya cache "studio-*")
   css/app.css             Rupa, tema cerah/gelap, print CSS (tech pack)
   data/                   DATA SAHAJA: mudah diubah, tiada logik
     defaults.js             Senarai default, standard kosong, julat typical
@@ -110,7 +110,7 @@ Naikkan juga `MD.APP_VERSION`, `VERSION` dalam `sw.js`, dan tambah entri dalam `
 ## Test
 
 ```bash
-node --test designer/tests/engine.test.js
+node --test studio/tests/engine.test.js
 ```
 
 ```bash
@@ -118,7 +118,7 @@ python3 -m http.server 8123
 ```
 
 ```bash
-node designer/tests/e2e.js http://127.0.0.1:8123/designer/
+node studio/tests/e2e.js http://127.0.0.1:8123/studio/
 ```
 
 (Test e2e perlukan Playwright + Chromium.)

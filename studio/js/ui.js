@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: ui.js
+   Morosa Studio: ui.js
    Shared building blocks: form fields from the spec schema, read-mode
    values, status chips, model cards, empty states, photo + sketch block
    (works for models and notes), datalists.

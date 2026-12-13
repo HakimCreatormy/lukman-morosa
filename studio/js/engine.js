@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: engine.js
+   Morosa Studio: engine.js
    Pure design logic: model shape, foam volume / weight / cost, costing,
    fabric yield (shelf nesting), design checks, completeness, revision diff,
    side-profile geometry, unit conversion. No DOM. Unit-tested in tests/.

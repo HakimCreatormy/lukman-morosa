@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: MODEL SPEC SCHEMA (edit freely, no logic here)
+   Morosa Studio: MODEL SPEC SCHEMA (edit freely, no logic here)
 
    Defines the spec sections and fields of a model. The editor, read view,
    compare view, CSV export and print tech pack are all built from this list,

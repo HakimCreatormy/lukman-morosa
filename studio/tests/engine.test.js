@@ -1,5 +1,5 @@
 /* Unit tests for the design engine, migrations and language packs.
-   Run:  node --test designer/tests/   (Node 18+) */
+   Run:  node --test studio/tests/   (Node 18+) */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');

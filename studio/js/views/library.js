@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: Model Library (B), list
+   Morosa Studio: Model Library (B), list
    Search, filter by status / category, sort, pick two to compare.
    ========================================================================= */
 (function (G) {

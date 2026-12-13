@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: My Standards
+   Morosa Studio: My Standards
    Your numbers. Every default in the app comes from here and everything
    here is editable. Saved automatically as you type.
    ========================================================================= */

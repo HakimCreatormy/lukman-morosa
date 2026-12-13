@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: print-ready tech pack (A4, via the browser's
+   Morosa Studio: print-ready tech pack (A4, via the browser's
    Print → Save as PDF). Layout lives in css/app.css, section 7.
    ========================================================================= */
 (function (G) {
@@ -60,7 +60,7 @@
         ${m.brief ? `<p style="margin:0 0 6pt">${esc(m.brief)}</p>` : ''}
         ${pics.length ? `<div class="tp-imgs">${pics.slice(0, 3).join('')}</div>` : ''}
         <div class="tp-cols">${secs.join('')}</div>
-        <div class="tp-foot"><span>Morosa Designer v${MD.APP_VERSION}</span><span>${esc(t('print.printed'))} ${esc(MD.fmtDateTime(Date.now()))}</span></div></div>`;
+        <div class="tp-foot"><span>Morosa Studio v${MD.APP_VERSION}</span><span>${esc(t('print.printed'))} ${esc(MD.fmtDateTime(Date.now()))}</span></div></div>`;
       const host = MD.$('#print');
       host.innerHTML = html;
       await Promise.all(MD.$$('img', host).map((i) => (i.decode ? i.decode().catch(() => {}) : null)));

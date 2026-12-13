@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: Dashboard (A)
+   Morosa Studio: Dashboard (A)
    Models by status, in development, recently edited, quick add, pinned.
    ========================================================================= */
 (function (G) {
@@ -25,7 +25,7 @@
         ${MD.state.newer ? `<div class="banner err">${MD.icon('alert')}<span class="grow">${esc(t('db.newer'))}</span></div>` : ''}
         ${overdue ? `<div class="banner">${MD.icon('shield')}<span class="grow">${esc(last ? t('home.backupAgo', { d: ago }) : t('home.backupNever'))}</span>
           <button class="btn pri sm" data-act="backupNow">${MD.icon('download')}${esc(t('set.export'))}</button></div>` : ''}
-        <div class="hero"><div><h1>Morosa Designer</h1><p class="dim">${esc(new Date().toLocaleDateString(MD.locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</p></div>
+        <div class="hero"><div><h1>Morosa Studio</h1><p class="dim">${esc(new Date().toLocaleDateString(MD.locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</p></div>
           <a class="chip ver" href="#/whatsnew">v${MD.APP_VERSION}</a></div>
         <div class="quick">
           <button class="btn big pri" data-act="newModel">${MD.icon('sofa')}${esc(t('home.newModel'))}</button>

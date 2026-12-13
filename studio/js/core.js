@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: core.js
+   Morosa Studio: core.js
    Namespace, helpers, language system, light preferences, icons,
    toast / modal / confirm, hash router. No sofa logic in here.
    Safe to load in Node (tests): nothing touches the DOM at load time.
@@ -273,7 +273,7 @@
     MD.params = params;
     let out;
     try { out = (await view.render(params)) || {}; } catch (e) { console.error(e); out = { title: MD.t('ui.error'), html: `<div class="empty">${MD.icon('alert')}<h3>${MD.t('ui.error')}</h3><p>${MD.esc(e.message)}</p></div>` }; }
-    MD.$('#title').textContent = out.title || 'Morosa Designer';
+    MD.$('#title').textContent = out.title || 'Morosa Studio';
     const back = MD.$('#back');
     back.hidden = !out.back;
     back.dataset.href = out.back || '';
@@ -284,7 +284,7 @@
     MD.$$('.nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === sec));
     if (lastHash !== hash) G.scrollTo(0, 0);
     lastHash = hash;
-    document.title = (out.title ? out.title + ' · ' : '') + 'Morosa Designer';
+    document.title = (out.title ? out.title + ' · ' : '') + 'Morosa Studio';
     MD.hydrate(main);
     if (view.mount) await view.mount(main, params);
   }

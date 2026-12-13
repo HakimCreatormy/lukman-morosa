@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: pek bahasa, Bahasa Melayu (default).
+   Morosa Studio: pek bahasa, Bahasa Melayu (default).
    Istilah teknikal kekal dalam English (frame, foam, density, cushion…).
    Kunci yang tiada di sini akan guna English.
    ========================================================================= */
@@ -187,9 +187,9 @@ MD.i18n.register('ms', {
     'print.photos': 'Sertakan gambar', 'print.cost': 'Sertakan kos', 'print.history': 'Sertakan revision history', 'print.techPack': 'Tech pack', 'print.printed': 'Dicetak',
 
     /* storan */
-    'db.blocked': 'Tutup tab Morosa Designer yang lain untuk siapkan kemas kini.', 'db.reload': 'Versi baru dibuka di tab lain. Reload tab ini.',
+    'db.blocked': 'Tutup tab Morosa Studio yang lain untuk siapkan kemas kini.', 'db.reload': 'Versi baru dibuka di tab lain. Reload tab ini.',
     'db.full': 'Storan peranti penuh. Padam gambar besar atau kosongkan ruang.', 'db.fail': 'Storan tidak dapat dibuka',
-    'db.newer': 'Data ini disimpan oleh versi Morosa Designer yang lebih baru. Kemas kini app sebelum edit.', 'db.migrated': 'Data dinaik taraf dari skema {a} ke {b}. Salinan keselamatan disimpan.',
-    'backup.badFile': 'Ini bukan fail backup Morosa Designer.', 'backup.newer': 'Backup ini dari versi lebih baru. Kemas kini app dahulu.'
+    'db.newer': 'Data ini disimpan oleh versi Morosa Studio yang lebih baru. Kemas kini app sebelum edit.', 'db.migrated': 'Data dinaik taraf dari skema {a} ke {b}. Salinan keselamatan disimpan.',
+    'backup.badFile': 'Ini bukan fail backup Morosa Studio.', 'backup.newer': 'Backup ini dari versi lebih baru. Kemas kini app dahulu.'
   }
 });

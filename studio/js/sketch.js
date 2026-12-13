@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: sketch.js
+   Morosa Studio: sketch.js
    Touch-friendly sketch editor. Pen (pressure-aware), straight line,
    marker, eraser; 3 sizes, 5 inks; undo / redo; grid; trace over a photo.
    Strokes are kept as vectors so a sketch can be re-opened and edited.

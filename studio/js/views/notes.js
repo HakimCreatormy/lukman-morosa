@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: Knowledge notes
+   Morosa Studio: Knowledge notes
    Your design knowledge: lessons, supplier facts, references, ideas.
    Category, tags, link to a model, pin to Dashboard, photos & sketches.
    Body supports: "# heading", "- bullet", **bold**.

@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: language pack, English.
+   Morosa Studio: language pack, English.
    To add a language: copy this file to lang/<code>.js, change the code,
    name and locale, translate the right-hand side, then add one
    <script src="lang/<code>.js"> line in index.html. Missing keys fall back
@@ -189,9 +189,9 @@ MD.i18n.register('en', {
     'print.photos': 'Include photo', 'print.cost': 'Include costing', 'print.history': 'Include revision history', 'print.techPack': 'Tech pack', 'print.printed': 'Printed',
 
     /* storage */
-    'db.blocked': 'Close other Morosa Designer tabs to finish the update.', 'db.reload': 'A newer version is open in another tab. Reload this one.',
+    'db.blocked': 'Close other Morosa Studio tabs to finish the update.', 'db.reload': 'A newer version is open in another tab. Reload this one.',
     'db.full': 'Device storage is full. Delete large photos or free up space.', 'db.fail': 'Storage could not be opened',
-    'db.newer': 'This data was saved by a newer version of Morosa Designer. Update the app before editing.', 'db.migrated': 'Data upgraded from schema {a} to {b}. A safety copy was kept.',
-    'backup.badFile': 'This is not a Morosa Designer backup file.', 'backup.newer': 'This backup is from a newer version. Update the app first.'
+    'db.newer': 'This data was saved by a newer version of Morosa Studio. Update the app before editing.', 'db.migrated': 'Data upgraded from schema {a} to {b}. A safety copy was kept.',
+    'backup.badFile': 'This is not a Morosa Studio backup file.', 'backup.newer': 'This backup is from a newer version. Update the app first.'
   }
 });

@@ -1,14 +1,14 @@
 /* End-to-end smoke test in a real browser (Playwright + Chromium).
    Serve the repository root, then run:
      python3 -m http.server 8123 &
-     node designer/tests/e2e.js http://127.0.0.1:8123/designer/ [screenshot-dir]
+     node studio/tests/e2e.js http://127.0.0.1:8123/studio/ [screenshot-dir]
    Exits non-zero on the first failure. */
 'use strict';
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const BASE = process.argv[2] || 'http://127.0.0.1:8123/designer/';
+const BASE = process.argv[2] || 'http://127.0.0.1:8123/studio/';
 const SHOTS = process.argv[3] || '';
 const errors = [];
 let step = '';
@@ -191,7 +191,7 @@ const ok = (cond, msg) => { if (!cond) throw new Error(`[${step}] ${msg}`); cons
     const file = path.join(require('os').tmpdir(), 'md-backup-test.json');
     await dl.saveAs(file);
     const backup = JSON.parse(fs.readFileSync(file, 'utf8'));
-    ok(backup.app === 'morosa-designer' && backup.stores.models.length === counts.m, 'backup file holds all models');
+    ok(backup.app === 'morosa-studio' && backup.stores.models.length === counts.m, 'backup file holds all models');
     await page.evaluate(async () => { await MD.store.deleteModel(MD.store.models[0].id); });
     const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.click('button[data-act=importAll]')]);
     await fc.setFiles(file);

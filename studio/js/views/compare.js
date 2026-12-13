@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: Compare two models side by side (B)
+   Morosa Studio: Compare two models side by side (B)
    Profile overlay, every spec field, derived figures (foam, cost),
    numeric deltas, "differences only" filter. Printable.
    ========================================================================= */

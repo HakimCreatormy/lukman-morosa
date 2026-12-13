@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: More / Settings
+   Morosa Studio: More / Settings
    My Standards link, language, theme, text size, backup / import,
    CSV export, import from the catalog app, storage info, What's new.
    ========================================================================= */

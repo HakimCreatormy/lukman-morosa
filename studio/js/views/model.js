@@ -1,5 +1,5 @@
 /* =========================================================================
-   Morosa Designer: Model page (B)
+   Morosa Studio: Model page (B)
    Overview (drawings, key dims, completeness, design checks), every spec
    section with its own Edit → Save (each save = one revision with "why"),
    cushions & foam, hardware, costing, photos & sketches, linked notes,
