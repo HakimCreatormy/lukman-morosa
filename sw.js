@@ -1,5 +1,5 @@
 // Lukman Morosa service worker: lets the app install and open without internet.
-const VERSION = 'morosa-v14';
+const VERSION = 'morosa-v15';
 const SHELL = ['./', 'index.html', 'firebase-config.js', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'bg.webp'];
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];

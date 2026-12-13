@@ -211,6 +211,7 @@ input,select,textarea{background:rgba(15,23,42,.55);border-color:rgba(226,232,24
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:15;width:60px;height:60px;padding:0;justify-content:center;font-size:30px;font-weight:500;line-height:1}
 main{padding-top:max(14px,env(safe-area-inset-top))}
 .iconbtn{flex:none;min-height:44px;padding:0 16px}
+.switchbtn{text-decoration:none;color:var(--ink);border-color:var(--ice)}
 
 .tabs{flex:none}
 .mtiles{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}
@@ -258,7 +259,7 @@ main{padding-top:max(14px,env(safe-area-inset-top))}
 .lbls.big .lb{font-size:12px;padding:7px 11px}
 .lb-0{border-color:var(--ice);color:var(--ice)}.lb-1{border-color:var(--gold);color:var(--gold)}.lb-2{background:#e2457a;border-color:#ff8fb1}.lb-3{border-color:#7dffa8;color:#7dffa8}.lb-4{border-color:var(--hot);color:var(--hot)}
 s.was{opacity:.55;font-weight:400;font-size:.75em;margin-right:4px}.promo{color:#ff9cbc}
-body.show [data-a=edit],body.show [data-a=del],body.show [data-a=medit],body.show [data-a=mdel],body.show #addBtn,body.show #menuBtn,body.show .admsec,body.show [data-a=seed],body.show [data-a=mseed],body.show [data-a=mnew],body.show [data-a=add],body.show [data-a=quote],body.show #mode{display:none!important}
+body.show [data-a=edit],body.show [data-a=del],body.show [data-a=medit],body.show [data-a=mdel],body.show #addBtn,body.show #menuBtn,body.show #toDesigner,body.show .admsec,body.show [data-a=seed],body.show [data-a=mseed],body.show [data-a=mnew],body.show [data-a=add],body.show [data-a=quote],body.show #mode{display:none!important}
 .exitshow{position:fixed;right:14px;bottom:14px;z-index:30;display:none;font-size:13px}
 body.show .exitshow{display:inline-flex}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 22px;align-items:start}
@@ -294,6 +295,7 @@ body.show .fhead,body.show .qcost{display:none}
 <main class="wrap">
  <div class="bar">
   <button class="btn iconbtn" id="menuBtn" type="button">Menu</button>
+  <a class="btn iconbtn switchbtn" id="toDesigner" href="designer/" title="Switch to Morosa Designer">✎ Designer</a>
   <div class="views tabs" role="group" aria-label="Section"><button type="button" data-tab="sofas" aria-pressed="true">Sofas</button><button type="button" data-tab="mats" aria-pressed="false">Materials</button></div>
   <input class="search" id="q" type="search" placeholder="Search model, code, material…" aria-label="Search sofas">
   <div class="views" id="viewSw" role="group" aria-label="View"><button type="button" data-v="slide">Slide</button><button type="button" data-v="grid">Grid</button></div>

@@ -91,3 +91,18 @@ Firebase percuma untuk penggunaan kecil (plan Spark). Kunci `apiKey` dalam fail 
 - **Statistics**: jumlah model, unit, sofa paling laris, warna paling popular, sebut harga bulan ini.
 - **Bahasa Melayu / English**: tukar bahasa app.
 - Kalau data simpan dalam phone sahaja, app akan ingatkan untuk backup setiap 7 hari.
+
+## Morosa Designer (folder `designer/`)
+
+App kedua, khas untuk reka bentuk sofa: bentuk dan ukuran, lukisan depan/sisi/atas dengan dimensi, paparan 3D, semakan ergonomik, spesifikasi, senarai potongan rangka dan foam, anggaran kain, kos dan nota pengetahuan. Ia tidak menyentuh katalog.
+
+- Link: `https://NAMA-ANDA.github.io/lukman-morosa/designer/` (boleh di-install sendiri seperti katalog).
+- Guna login yang sama dengan katalog, dan baca material serta sofa dari katalog.
+- Untuk simpan reka bentuk online, dalam Firestore **Rules** tambah `'designs'` dalam senarai, kemudian **Publish**:
+
+  ```
+  && section in ['sofas', 'materials', 'settings', 'quotes', 'designs'];
+  ```
+
+  Tanpa langkah ini, reka bentuk disimpan dalam peranti itu sahaja (guna **Menu → Download backup**).
+- Harga bahan (kayu, foam, kain, upah) diisi di halaman **Rates**. Semua kiraan adalah anggaran untuk perancangan; semak dengan prototaip pertama.
