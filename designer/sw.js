@@ -1,5 +1,5 @@
 // Morosa Designer service worker: lets the app install and open without internet.
-const VERSION = 'designer-v1';
+const VERSION = 'designer-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'engine.js', 'draw.js', 'knowledge.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../firebase-config.js', '../bg.webp'];
 const CDN = ['cdnjs.cloudflare.com', 'www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
