@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lukman Morosa</title>
+<meta name="description" content="Lukman Morosa sofa catalog and production orders">
+<meta name="theme-color" content="#060816">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Morosa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070818;--bg2:#0d0f2e;--panel:#141438;--line:#3a3a78;--ink:#f1efff;--dim:#b8b4dc;--ice:#8fe6dc;--hot:#b49cff;--gold:#ffd59a;--ok:#7ee0b5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#07081840,#07081800 30%,#07081866),url(bg.webp) center bottom/cover no-repeat,var(--bg)}
+h1,h2,h3{margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+header{position:relative;overflow:hidden;padding-top:28px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none}
+h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(28px,5vw,48px);letter-spacing:.02em}
+.sub{color:var(--dim);margin:6px 0 0;font-size:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#16163fcc;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ice)}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#140a30}
+.btn.main:hover{background:#c8b6ff}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:#ff6a4d88;color:#ffb3a3;background:transparent}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 18px}
+.stat{padding:12px 16px;border-left:2px solid var(--line)}
+.stat b{display:block;font-family:Orbitron,sans-serif;text-shadow:0 2px 12px #0008;font-size:clamp(22px,3vw,30px);font-weight:600}
+.stat span{color:var(--dim);font-size:14px}
+.stat.hl{border-color:var(--gold)}.stat.hl b{color:var(--gold)}
+
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0 8px}
+.search{flex:1 1 240px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#0c1030cc;padding:0 18px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#06122a;font-weight:600}
+
+.note{color:var(--dim);font-size:14px;margin:4px 0 0}
+.note.warn{color:#ffc2b3}
+
+main{padding-bottom:80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:14px}
+.card{position:relative;text-align:left;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#1a1850a8,#0b0c2ad9);padding:0;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ice)}
+.pic{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(ellipse 70% 30% at 50% 82%,#7b5cd640,transparent 70%)}
+.pic img{width:88%;height:88%;object-fit:contain}
+.pic svg{width:86%;height:auto}
+.tag{position:absolute;top:12px;left:12px;font-size:13px;padding:3px 10px;border-radius:999px;background:#060816cc;border:1px solid var(--line);color:var(--dim)}
+.tag.p{color:var(--ice);border-color:#9fd8ff66}.tag.x{color:#ffb3a3;border-color:#ff6a4d66}
+.cbody{padding:14px 18px 18px}
+.cbody h3{font-family:"Exo 2",sans-serif;font-weight:700;font-size:21px}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:14px;margin-top:6px;flex-wrap:wrap}
+.price{color:var(--ink);font-weight:600}
+.dots{display:flex;gap:5px;margin-top:10px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid #fff4}
+
+@property --glow{syntax:'<color>';inherits:true;initial-value:#7b5cd6}
+.stage{--glow:#7b5cd6;position:relative;overflow:hidden;margin-top:14px;height:clamp(440px,64vh,620px);border-radius:28px;border:1px solid var(--line);touch-action:pan-y;user-select:none;
+ background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--glow) 60%,transparent) 0,color-mix(in srgb,var(--glow) 18%,transparent) 30%,transparent 62%),repeating-radial-gradient(circle at 50% 42%,#ffffff0a 0 1.5px,transparent 1.5px 56px),#08081e8c;transition:--glow .9s}
+.bignum{position:absolute;right:3%;top:3%;font:800 clamp(90px,17vw,210px)/1 Orbitron,sans-serif;color:transparent;-webkit-text-stroke:1.5px #ffffff38;pointer-events:none}
+.fan{position:absolute;inset:0}
+.fi{position:absolute;left:50%;top:40%;width:clamp(230px,40%,420px);aspect-ratio:3/2;margin:0;padding:0;border:0;background:none;display:grid;place-items:center;
+ transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s;will-change:transform}
+.fi svg,.fi img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fi.c{cursor:zoom-in}
+.cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 70px;pointer-events:none}
+.sname{font:800 clamp(30px,6.4vw,64px)/1.05 Orbitron,sans-serif;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.sline{color:var(--dim);margin:8px 0 0;font-size:15px}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.plus{position:absolute;left:50%;top:calc(40% + clamp(80px,14vw,150px));transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff14;font-size:22px;line-height:1;z-index:20}
+.arrow{position:absolute;bottom:6%;z-index:20;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#151b4dcc;font-size:22px;line-height:1}
+.arrow.l{left:16px}.arrow.r{right:16px}
+.arrow:hover{border-color:var(--ice)}
+.speck{position:absolute;border-radius:50%;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18px,-26px) rotate(40deg)}}
+.count{color:var(--dim);font-size:14px;text-align:center;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.fi,.stage{transition:none}.rise,.speck{animation:none}}
+.lbl{background:#f3f4fa;color:#0b0d1f;border:3px solid #0b0d1f;border-radius:6px;padding:12px 14px;max-width:440px;font-size:15px}
+.lbl h4{margin:0;font:800 26px/1 Orbitron,sans-serif;border-bottom:8px solid #0b0d1f;padding-bottom:6px}
+.lbl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #0b0d1f;padding:5px 0}
+.lbl div:last-child{border-bottom:0}
+.lbl dt{font-weight:700}.lbl dd{margin:0;text-align:right}
+.sec{position:relative;overflow:hidden}
+.sec .num{position:absolute;right:16px;top:4px;font:800 clamp(70px,12vw,130px)/1 Orbitron,sans-serif;color:transparent;-webkit-text-stroke:1.5px #ffffff26;pointer-events:none}
+.sec h3{position:relative;font-family:Orbitron,sans-serif;font-size:clamp(22px,3.4vw,30px);text-transform:uppercase}
+.sheet{background:radial-gradient(ellipse 60% 40% at 30% 10%,color-mix(in srgb,var(--glow,#7b5cd6) 30%,transparent),transparent 70%),var(--bg2)}
+.dpic>*{animation:fly .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes fly{from{transform:translateX(40%) rotate(-28deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dpic>*{animation:none}}
+.views{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.views button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--dim);font-size:14px}
+.views button[aria-pressed=true]{background:var(--ice);color:#06122a;font-weight:600}
+.empty{text-align:center;padding:60px 16px;border:1px dashed var(--line);border-radius:22px;margin-top:14px}
+.empty h2{font-family:"Exo 2",sans-serif;font-size:26px;margin:14px 0 6px}
+.empty p{color:var(--dim);margin:0 auto 18px;max-width:46ch}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;background:#04040fcc;display:none;overflow-y:auto;padding:max(12px,3vw)}
+.ov.on{display:block}
+.sheet{max-width:1100px;margin:0 auto;background:#0d0f2ef2;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shead h2{font-family:"Exo 2",sans-serif;font-size:clamp(24px,3.6vw,36px);font-weight:700}
+.shead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.dtop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+@media(max-width:760px){.dtop{grid-template-columns:minmax(0,1fr)}}
+.dpic{background:radial-gradient(ellipse 70% 25% at 50% 85%,#7b5cd655,transparent 70%),#08081e;display:grid;place-items:center;min-height:280px;padding:16px}
+.dpic img{max-width:100%;max-height:420px;object-fit:contain}
+.dpic svg{width:100%;max-width:520px}
+.dinfo{padding:20px}
+.code{color:var(--ice);font-size:14px}
+.desc{color:var(--dim);margin:8px 0 16px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.specs div{border-top:1px solid var(--line);padding-top:8px}
+.specs dt{color:var(--dim);font-size:13px}
+.specs dd{margin:0;font-weight:500}
+.big{font-family:Orbitron,sans-serif;font-size:26px;font-weight:600;color:var(--hot)}
+.sec{padding:20px;border-top:1px solid var(--line)}
+.sec h3{font-family:"Exo 2",sans-serif;font-size:22px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.dim svg{width:100%;max-width:460px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.btrack{height:12px;border-radius:6px;background:#1b2160;overflow:hidden}
+.bfill{height:100%;border-radius:6px;background:var(--ice)}
+.brow.top1 .bfill{background:var(--hot)}
+.brow b{text-align:right}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #2a317066;vertical-align:middle}
+td select{background:#0c1030;border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 6px;font-size:14px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--dim)}
+.oform{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px;align-items:end}
+
+/* form */
+.form{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+label{display:grid;gap:5px;font-size:14px;color:var(--dim)}
+label.full{grid-column:1/-1}
+input,select,textarea{background:#080b22;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;font-size:16px;color:var(--ink)}
+input[type=color]{padding:4px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.ffoot{display:flex;justify-content:flex-end;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+.uprow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.thumb{width:90px;height:68px;border-radius:10px;border:1px solid var(--line);background:#080b22;display:grid;place-items:center;overflow:hidden;color:var(--dim);font-size:12px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+.confirm{max-width:440px;margin:18vh auto 0;padding:24px;background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.confirm h2{font-family:"Exo 2",sans-serif;font-size:24px;margin-bottom:8px}
+.confirm p{color:var(--dim)}
+.chk{display:grid;place-items:center;background:repeating-conic-gradient(#1b2160 0 25%,#10153f 0 50%) 0 0/22px 22px;border-radius:14px;padding:8px;min-height:240px}
+#scv{max-width:100%;max-height:56vh;touch-action:none;cursor:crosshair}
+.stw{padding:16px 20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.rng{display:flex;align-items:center;gap:8px}
+.rng input{min-height:44px;padding:0;width:130px;border:0;background:none}
+#studio{z-index:30}
+.thumb{background:repeating-conic-gradient(#1b2160 0 25%,#10153f 0 50%) 0 0/14px 14px}
+.thumb img{object-fit:contain}
+button:disabled{opacity:.5;cursor:wait}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:#1b2160;border:1px solid var(--ice);border-radius:999px;padding:8px 10px 8px 18px;display:none;align-items:center;gap:12px;max-width:calc(100% - 32px)}
+.toast.on{display:flex}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* platinum glass */
+.btn.main,.chip[aria-pressed=true],.views button[aria-pressed=true]{background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(203,213,225,.85) 55%,rgba(148,163,184,.9) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#090d16;font-weight:700;border:1px solid rgba(255,255,255,.9);border-radius:9999px;box-shadow:inset 0 1px 1px #fff,0 4px 18px rgba(226,232,240,.25)}
+.btn.main:hover{background:linear-gradient(135deg,#fff 0%,rgba(226,232,240,.95) 55%,rgba(170,184,204,.95) 100%)}
+.btn:not(.main):not(.danger),.search,.chip,.views,.arrow,.plus,.close,.x,td select{background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(15,23,42,.48) 100%);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#f1f5f9;border:1px solid rgba(226,232,240,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 20px rgba(0,0,0,.45)}
+.btn:not(.main),.search,.chip,.views,.arrow,.plus,.close,.x{border-radius:9999px}
+.chip[aria-pressed=true]{border-color:rgba(255,255,255,.9)}
+.views{padding:3px;gap:3px}.views button{border-radius:9999px;min-height:40px}
+.views button[aria-pressed=false]{color:#f1f5f9}
+.search::placeholder{color:#cbd5e1b3}
+.btn.danger{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(60,15,20,.5));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:9999px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.stat,.card,.stage,.empty{background:linear-gradient(160deg,rgba(255,255,255,.08) 0%,rgba(11,15,26,.52) 100%);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(226,232,240,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}
+.stat{border-radius:16px;padding:16px 20px;border-left:1px solid rgba(226,232,240,.22)}
+.stat.hl{border-color:rgba(226,232,240,.22)}.stat.hl b{color:var(--ink)}
+.card{border-radius:16px}.card:hover{border-color:rgba(255,255,255,.6)}
+.stage{border-radius:20px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--glow) 45%,transparent) 0,transparent 55%),linear-gradient(160deg,rgba(255,255,255,.08) 0%,rgba(11,15,26,.52) 100%)}
+.pic{background:radial-gradient(ellipse 70% 30% at 50% 82%,rgba(226,232,240,.14),transparent 70%)}
+.sheet,.confirm{background:linear-gradient(160deg,rgba(40,44,70,.82) 0%,rgba(9,12,24,.92) 100%);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(226,232,240,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.5)}
+.ov{background:rgba(4,6,14,.6)}
+input,select,textarea{background:rgba(15,23,42,.55);border-color:rgba(226,232,240,.28)}
+.tag{background:rgba(11,15,26,.6);border-color:rgba(226,232,240,.3)}
+.btrack{background:rgba(148,163,184,.18)}.bfill{background:#64748b}.brow.top1 .bfill{background:linear-gradient(90deg,#cbd5e1,#fff)}
+@media(prefers-reduced-transparency:reduce){.stat,.card,.stage,.sheet,.confirm{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0d1020}}
+
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:15;width:60px;height:60px;padding:0;justify-content:center;font-size:30px;font-weight:500;line-height:1}
+main{padding-top:max(14px,env(safe-area-inset-top))}
+.iconbtn{flex:none;min-height:44px;padding:0 16px}
+
+.tabs{flex:none}
+.mtiles{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}
+.mtiles span{display:block;min-height:40px}
+.mtiles.big{width:min(320px,80%);aspect-ratio:1;height:auto;border-radius:18px;overflow:hidden;margin:0 auto;box-shadow:0 10px 30px #0008}
+.mpic{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid}
+.mpic img{width:100%;height:100%;object-fit:cover}
+.feats{display:flex;flex-wrap:wrap;gap:6px}.feats span{font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid rgba(226,232,240,.3);background:rgba(255,255,255,.06)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
+.ctile{display:grid;gap:6px}.ctile span{aspect-ratio:1;border-radius:14px;box-shadow:inset 0 1px 0 #fff3,0 6px 16px #0007}.ctile b{font-weight:500}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 64px 44px;gap:8px;margin-bottom:8px;align-items:center}
+.crow .x{width:44px;height:44px}
+.fs{border:1px solid rgba(226,232,240,.22);border-radius:14px;padding:12px 14px;margin:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.fs legend{color:var(--dim);font-size:14px;padding:0 6px}
+#crows{width:100%}
+.tick{display:flex;align-items:center;gap:8px;color:var(--ink);min-height:40px}
+.tick input{width:20px;height:20px;min-height:0}
+.mpick{margin-bottom:16px}
+.mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}.mhead span{color:var(--dim);font-size:14px}
+.linkbtn{background:none;border:0;color:var(--ice);text-decoration:underline;padding:6px 0;font-size:14px;min-height:36px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.sw{background:none;border:0;padding:0;display:grid;justify-items:center;gap:4px;width:68px;color:var(--ink)}
+.sw span{width:56px;height:56px;border-radius:50%;border:2px solid rgba(226,232,240,.25);box-shadow:0 4px 12px #0007}
+.sw[aria-pressed=true] span{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 4px 12px #0007}
+.sw i{font-style:normal;font-size:13px;color:var(--dim);text-align:center}
+.chosen{margin:6px 0 12px}
+.wa{text-decoration:none;justify-content:center;width:100%;max-width:420px}
+.fit{margin-top:14px;max-width:420px}.note.ok{color:var(--ok)}
+
+.crow{grid-template-columns:44px minmax(0,1fr) 64px 44px}
+.cprev{width:44px;height:44px;border-radius:10px;border:1px solid rgba(226,232,240,.3)}
+.ptool{display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden}
+#pcv{max-width:100%;max-height:62vh;touch-action:none;cursor:crosshair}
+.prow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.prow span{width:34px;height:34px;border-radius:8px;border:1px solid #fff4}
+
+#v3d{z-index:32}
+.v3wrap{position:relative;height:min(62vh,560px);background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(148,163,184,.22),transparent 70%);display:grid;place-items:center}
+.v3wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.v3btn{margin-bottom:14px}
+
+.lbls{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;z-index:2;max-width:85%}
+.lbls.big{position:static;margin:0 0 10px;max-width:none;justify-content:flex-start}
+.lb{font:700 10px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:#0b0c2acc;border:1px solid #ffffff40;color:#fff}
+.lbls.big .lb{font-size:12px;padding:7px 11px}
+.lb-0{border-color:var(--ice);color:var(--ice)}.lb-1{border-color:var(--gold);color:var(--gold)}.lb-2{background:#e2457a;border-color:#ff8fb1}.lb-3{border-color:#7dffa8;color:#7dffa8}.lb-4{border-color:var(--hot);color:var(--hot)}
+s.was{opacity:.55;font-weight:400;font-size:.75em;margin-right:4px}.promo{color:#ff9cbc}
+body.show [data-a=edit],body.show [data-a=del],body.show [data-a=medit],body.show [data-a=mdel],body.show #addBtn,body.show #menuBtn,body.show .admsec,body.show [data-a=seed],body.show [data-a=mseed],body.show [data-a=mnew],body.show [data-a=add],body.show [data-a=quote],body.show #mode{display:none!important}
+.exitshow{position:fixed;right:14px;bottom:14px;z-index:30;display:none;font-size:13px}
+body.show .exitshow{display:inline-flex}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 22px;align-items:start}
+@media(max-width:760px){.qgrid{grid-template-columns:1fr;padding:0 14px}}
+.paper{background:#fff;color:#0b0f1a;border-radius:14px;padding:18px;font-size:13px;line-height:1.45}
+.paper .ph{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #0b0f1a;padding-bottom:10px}
+.paper .ph span,.paper .pg span,.paper small{display:block;color:#64748b;font-size:11px}
+.paper .pt{text-align:right;font-weight:800;letter-spacing:.06em}
+.paper .pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.paper table{width:100%;border-collapse:collapse}.paper th{text-align:left;font-size:11px;color:#64748b;border-bottom:1px solid #e2e8f0;padding:6px 4px;background:none}.paper td{padding:8px 4px;vertical-align:top;border-bottom:1px solid #e2e8f0;color:#0b0f1a}
+.paper th:not(:first-child),.paper td:not(:first-child){text-align:right;white-space:nowrap}
+.ptot{margin-left:auto;max-width:260px;margin-top:8px}.ptot div{display:flex;justify-content:space-between;padding:3px 0}.ptot .grand{font-weight:800;font-size:16px;border-top:2px solid #0b0f1a;margin-top:4px;padding-top:6px}
+.pn{color:#475569;margin-top:10px}
+.qlist{display:grid;gap:8px;max-height:60vh;overflow:auto}.qrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#ffffff0a;color:inherit;font:inherit;cursor:pointer}.qrow>b{grid-row:1/3;grid-column:2;align-self:center}
+.qrow span:nth-child(2){opacity:.7;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff0a}.stat b{display:block;font:700 clamp(17px,4vw,24px) Orbitron,sans-serif;overflow-wrap:anywhere}.stat span{font-size:12px;opacity:.7}
+.linkbtn{background:none;border:0;color:var(--ice);text-decoration:underline;padding:0;font:inherit;cursor:pointer}
+.qbtn{margin-top:12px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<button class="btn main fab" id="addBtn" type="button" aria-label="Add sofa">+</button>
+<main class="wrap">
+ <div class="bar">
+  <button class="btn iconbtn" id="menuBtn" type="button">Menu</button>
+  <div class="views tabs" role="group" aria-label="Section"><button type="button" data-tab="sofas" aria-pressed="true">Sofas</button><button type="button" data-tab="mats" aria-pressed="false">Materials</button></div>
+  <input class="search" id="q" type="search" placeholder="Search model, code, material…" aria-label="Search sofas">
+  <div class="views" id="viewSw" role="group" aria-label="View"><button type="button" data-v="slide">Slide</button><button type="button" data-v="grid">Grid</button></div>
+  <div class="chips" id="cats"></div>
+ </div>
+ <p class="note" id="mode">Connecting to the catalog…</p>
+ <div id="list"></div>
+</main>
+
+<div class="ov" id="detail" role="dialog" aria-modal="true" aria-label="Sofa details"></div>
+<div class="ov" id="edit" role="dialog" aria-modal="true" aria-label="Edit sofa"></div>
+<div class="ov" id="ask" role="dialog" aria-modal="true" aria-label="Confirm"></div>
+<div class="ov" id="v3d" role="dialog" aria-modal="true" aria-label="3D view"></div>
+<div class="ov" id="picker" role="dialog" aria-modal="true" aria-label="Pick colours from photo" style="z-index:31"></div>
+<div class="ov" id="studio" role="dialog" aria-modal="true" aria-label="Photo studio"></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button class="btn ghost" id="undo" type="button">Undo</button></div>
+
+<script src="firebase-config.js"></script>
+<script>
+{
+const CATS=['L-shape','3-seater','2-seater','1-seater','Sofa bed','Recliner','Modular'];
+const STAT=['Active','Prototype','Discontinued'];
+const OST=['New','Cutting','Sewing','Upholstery','QC','Ready','Delivered'];
+const SW={grey:'#8b8f9c',gray:'#8b8f9c',charcoal:'#3d4049',black:'#1b1b1f',white:'#f1f1f1',cream:'#efe4cc',beige:'#d8c3a0',brown:'#7a4f33',tan:'#b98a5e',navy:'#24315e',blue:'#3f6fc4',green:'#4d7a56',olive:'#77783e',red:'#b23a33',maroon:'#6e2330',pink:'#e0a3b0',mustard:'#d0a12d',yellow:'#e7c94a',orange:'#d9773a',teal:'#2f8a88',silver:'#b9bcc6'};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const rm=n=>'RM '+Number(n||0).toLocaleString('en-MY');
+const swatch=n=>{const k=String(n).trim().toLowerCase().split(' ').pop();return SW[k]||SW[String(n).trim().toLowerCase()]||'#6b7094'};
+const colours=s=>String(s.colours||'').split(',').map(x=>x.trim()).filter(Boolean);
+const imgSrc=s=>{const i=s.img||'';return i.startsWith('data:image/')?i:''};
+
+let view='slide';try{view=localStorage.getItem('lm-view')||'slide'}catch(e){}
+let sofas=[],cat='All',q='',db=null,assets=null,local=false,loaded=false,lastDeleted=null,openId=null,editing=null,pendingImg=null;
+
+/* ---------- drawing ---------- */
+function shade(hex,amt){let h=hex.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(v+amt*255)));return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function sofaSVG(s){
+ const c=/^#[0-9a-f]{6}$/i.test(s.color||'')?s.color:'#6b7cc4',dk=shade(c,-.18),dd=shade(c,-.3),lt=shade(c,.12);
+ const seats=Math.max(1,Math.min(4,Number(s.seats)||3)),L=s.category==='L-shape',W=L?250:120+seats*60,x0=(320-W)/2;
+ const cw=(W-56)/seats;let cush='',back='';
+ for(let i=0;i<seats;i++){const x=x0+28+i*cw;
+  back+=`<rect x="${x+2}" y="58" width="${cw-4}" height="58" rx="12" fill="${c}"/><rect x="${x+2}" y="58" width="${cw-4}" height="10" rx="5" fill="${lt}"/>`;
+  cush+=`<rect x="${x+2}" y="112" width="${cw-4}" height="30" rx="10" fill="${lt}"/><rect x="${x+2}" y="128" width="${cw-4}" height="14" rx="6" fill="${c}"/>`}
+ const chaise=L?`<rect x="${x0+W-36-cw}" y="150" width="${cw+36}" height="26" rx="8" fill="${dk}"/><rect x="${x0+W-36-cw}" y="140" width="${cw+36}" height="22" rx="9" fill="${lt}"/><rect x="${x0+W-36-cw}" y="153" width="${cw+36}" height="9" rx="4" fill="${c}"/>`:'';
+ return `<svg viewBox="0 0 320 210" role="img" aria-label="${esc(s.name)} sofa illustration">
+ <ellipse cx="160" cy="186" rx="${W/2+30}" ry="14" fill="none" stroke="#9fd8ff" stroke-opacity=".45" stroke-width="1.5"/>
+ <ellipse cx="160" cy="184" rx="${W/2+6}" ry="9" fill="#000" opacity=".45"/>
+ <rect x="${x0+20}" y="52" width="${W-40}" height="70" rx="16" fill="${dd}"/>
+ ${back}
+ <rect x="${x0+10}" y="132" width="${W-20}" height="34" rx="8" fill="${dk}"/>
+ ${cush}${chaise}
+ <rect x="${x0}" y="92" width="30" height="74" rx="12" fill="${dk}"/><rect x="${x0}" y="92" width="30" height="12" rx="6" fill="${c}"/>
+ <rect x="${x0+W-30}" y="92" width="30" height="74" rx="12" fill="${dk}"/><rect x="${x0+W-30}" y="92" width="30" height="12" rx="6" fill="${c}"/>
+ <rect x="${x0+16}" y="166" width="7" height="14" rx="2" fill="#c9cde0"/><rect x="${x0+W-23}" y="166" width="7" height="14" rx="2" fill="#c9cde0"/>
+ </svg>`}
+function pic(s){const src=imgSrc(s);return src?`<img src="${esc(src)}" alt="${esc(s.name)}" loading="lazy">`:sofaSVG(s)}
+function dimSVG(s){const w=+s.w||0,d=+s.d||0,h=+s.h||0;
+ return `<svg viewBox="0 0 460 200" role="img" aria-label="Dimensions ${w} by ${d} by ${h} cm" font-family="Inter,sans-serif" font-size="13">
+ <rect x="30" y="40" width="250" height="110" rx="12" fill="none" stroke="#9fd8ff" stroke-width="2"/>
+ <rect x="50" y="90" width="210" height="30" rx="6" fill="#9fd8ff22" stroke="#9fd8ff88"/>
+ <line x1="30" y1="172" x2="280" y2="172" stroke="#ffd59a"/><text x="155" y="192" text-anchor="middle" fill="#eef1ff">Width ${w} cm</text>
+ <line x1="12" y1="40" x2="12" y2="150" stroke="#ffd59a"/><text x="6" y="30" fill="#eef1ff">H ${h} cm</text>
+ <rect x="330" y="40" width="${Math.max(50,Math.min(110,d*.9))}" height="110" rx="12" fill="none" stroke="#9fd8ff" stroke-width="2"/>
+ <line x1="330" y1="172" x2="${330+Math.max(50,Math.min(110,d*.9))}" y2="172" stroke="#ffd59a"/><text x="335" y="192" fill="#eef1ff">Depth ${d} cm</text>
+ <text x="330" y="28" fill="#a5acd8">Side</text><text x="30" y="28" fill="#a5acd8" dx="40">Front</text>
+ ${s.seatH?`<text x="60" y="110" fill="#eef1ff">Seat ${esc(s.seatH)} cm</text>`:''}
+ </svg>`}
+
+/* ---------- list ---------- */
+function units(s){return (s.orders||[]).reduce((a,o)=>a+(+o.qty||0),0)}
+function renderStats(){
+ const act=sofas.filter(s=>s.status!=='Discontinued').length,u=sofas.reduce((a,s)=>a+units(s),0);
+ const open=sofas.reduce((a,s)=>a+(s.orders||[]).filter(o=>o.status!=='Delivered').reduce((b,o)=>b+(+o.qty||0),0),0);
+ const top=[...sofas].sort((a,b)=>units(b)-units(a))[0];
+ if(!$('#stats'))return;$('#stats').innerHTML=[[act,'Active models'],[u,'Units ordered'],[open,'Units in production',1],[top&&units(top)?top.name:'—','Best seller']]
+  .map(([v,l,h])=>`<div class="stat${h?' hl':''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('')}
+function renderCats(){const cur=tab==='mats'?mcat:cat;$('#cats').innerHTML=['All',...(tab==='mats'?MTYPES:CATS)].map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join('')}
+function renderList(){
+ renderStats();
+ if(!loaded){$('#list').innerHTML='';return}
+ if(tab==='mats'){renderMats();return}
+ if(!sofas.length){$('#list').innerHTML=`<div class="empty">${sofaSVG({name:'',seats:3,color:'#3a4590'})}<h2>The catalog is empty</h2><p>Add your first sofa model with its size, materials and price, or load four example models to see how the catalog works.</p><div class="row"><button class="btn main" type="button" data-a="add">+ Add sofa</button><button class="btn" type="button" data-a="seed">Load example sofas</button></div></div>`;return}
+ const t=q.toLowerCase();
+ const list=sofas.filter(s=>(!showMode||s.status!=='Discontinued')&&(cat==='All'||s.category===cat)&&(!t||[s.name,s.code,s.material,s.frame,s.category,s.colours,sofaMats(s).map(m=>m.name+' '+(m.colors||[]).map(c=>c.n).join(' ')).join(' ')].join(' ').toLowerCase().includes(t)));
+ if(!list.length){$('#list').innerHTML=`<div class="empty"><h2>No sofa matches</h2><p>Try another word or category.</p></div>`;return}
+ const cards=list.map(s=>`<button class="card" type="button" data-id="${esc(s.id)}">
+  <div class="pic">${pic(s)}${labelsHTML(s)}${s.status&&s.status!=='Active'?`<span class="tag ${s.status==='Prototype'?'p':'x'}">${esc(s.status)}</span>`:''}</div>
+  <div class="cbody"><h3>${esc(s.name)}</h3>
+  <div class="meta"><span>${esc(s.category)}${s.w?` · ${esc(s.w)}×${esc(s.d)}×${esc(s.h)} cm`:''}</span><span class="price">${priceHTML(s)}</span></div>
+  <div class="meta"><span>${esc(s.material||'')}</span><span>${units(s)} ordered</span></div>
+  <div class="dots">${sofaSw(s).slice(0,10).map(c=>`<span class="dot" title="${esc(c.n)}" style="background:${c.h}"></span>`).join('')}</div></div></button>`).join('');
+ if(view==='grid'){$('#list').innerHTML='<div class="grid">'+cards+'</div>';return}
+ shown=list;cur=Math.max(0,list.findIndex(x=>x.id===curId));
+ const sp=[[8,14,6,'#9fd8ff'],[86,20,4,'#ffd59a'],[16,70,10,'#ffffff30'],[78,62,7,'#9fd8ff88'],[60,10,3,'#fff'],[30,30,5,'#ffd59a99']];
+ $('#list').innerHTML=`<div class="stage" id="stage" aria-roledescription="carousel" aria-label="Sofa models">
+ ${sp.map(([x,y,r,c],i)=>`<span class="speck" style="left:${x}%;top:${y}%;width:${r}px;height:${r}px;background:${c};animation-delay:-${i*1.7}s"></span>`).join('')}
+ <span class="bignum" id="bignum"></span>
+ <div class="fan">${list.map((s,i)=>`<button class="fi" type="button" data-fi="${i}" aria-label="${esc(s.name)}">${pic(s)}</button>`).join('')}</div>
+ <button class="plus" type="button" data-a="open" aria-label="Open sofa details">+</button>
+ <div class="cap" aria-live="polite"><h2 class="sname" id="sname"></h2><p class="sline" id="sline"></p></div>
+ <button class="arrow l" type="button" data-a="prev" aria-label="Previous sofa">‹</button><button class="arrow r" type="button" data-a="next" aria-label="Next sofa">›</button>
+ </div><p class="count" id="count"></p>`;
+ lastName='';layout()}
+let shown=[],cur=0,curId=null,lastName='';
+function layout(){const st=$('#stage');if(!st)return;const n=shown.length,W=st.clientWidth,gap=W<600?W*.3:Math.min(W*.19,230);
+ st.querySelectorAll('.fi').forEach((el,i)=>{let o=i-cur;if(n>2){if(o>n/2)o-=n;if(o<-n/2)o+=n}
+  const prev=el.dataset.o===undefined?o:+el.dataset.o;el.style.transition=Math.abs(prev-o)>1?'none':'';el.dataset.o=o;
+  const a=Math.abs(o),sc=o?Math.max(.34,.6-a*.06):1;
+  el.style.transform=`translate(-50%,-50%) translate(${o*gap}px,${a*18}px) rotate(${o?o*6+(o%2?4:-3):0}deg) scale(${sc})`;
+  el.style.zIndex=10-a;el.style.opacity=a>3?0:a?.85:1;el.classList.toggle('c',!o);el.tabIndex=a>3?-1:0});
+ const s=shown[cur];if(!s)return;curId=s.id;
+ st.style.setProperty('--glow',/^#[0-9a-f]{6}$/i.test(s.color||'')?s.color:'#7b5cd6');
+ $('#bignum').textContent=String(cur+1).padStart(2,'0');
+ if(lastName!==s.id){lastName=s.id;const h=$('#sname'),l=$('#sline');h.textContent=s.name;l.textContent=[s.category,s.w?`${s.w}×${s.d}×${s.h} cm`:'',rm(salePrice(s))].filter(Boolean).join(' · ');
+  for(const e of [h,l]){e.classList.remove('rise');void e.offsetWidth;e.classList.add('rise')}}
+ $('#count').textContent=`${cur+1} of ${n}`}
+function go(i){const n=shown.length;if(!n)return;cur=(i%n+n)%n;layout()}
+function slide(d){if(view==='slide')go(cur+d)}
+function renderViews(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view))}
+new ResizeObserver(()=>layout()).observe(document.body);
+
+/* ---------- detail ---------- */
+function openDetail(id){const s=sofas.find(x=>x.id===id);if(!s)return;openId=id;openMid=null;
+ if(location.hash!=='#sofa-'+id)history.replaceState(null,'','#sofa-'+id);
+ const orders=[...(s.orders||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const by={};orders.forEach(o=>{by[o.colour||'Other']=(by[o.colour||'Other']||0)+(+o.qty||0)});
+ const tot=Object.values(by).reduce((a,b)=>a+b,0),rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ const spec=[['Category',s.category],['Seats',s.seats],['Size (W×D×H)',s.w?`${s.w}×${s.d}×${s.h} cm`:''],['Seat height',s.seatH?s.seatH+' cm':''],['Upholstery',s.material],['Frame',s.frame],['Foam',s.foam],['Legs',s.legs],['Lead time',s.lead?s.lead+' days':''],['Status',s.status]].filter(r=>r[1]);
+ const glow=/^#[0-9a-f]{6}$/i.test(s.color||'')?s.color:'#7b5cd6';
+ $('#detail').innerHTML=`<div class="sheet" style="--glow:${glow}">
+ <div class="shead"><div><span class="code">${esc(s.code||'')}</span><h2>${esc(s.name)}</h2></div>
+ <div class="acts"><button class="btn" type="button" data-a="edit">Edit</button><button class="btn danger" type="button" data-a="del">Remove</button><button class="close" type="button" data-a="close" aria-label="Close">×</button></div></div>
+ <div class="dtop"><div class="dpic">${pic(s)}</div>
+ <div class="dinfo">${labelsHTML(s,1)}<div class="big">${priceHTML(s)}</div>${s.desc?`<p class="desc">${esc(s.desc)}</p>`:'<p class="desc"></p>'}
+  <button class="btn main qbtn" type="button" data-a="quote">Make quotation</button>
+  ${colours(s).length?`<p class="note" style="margin-top:14px">Colours offered</p><div class="dots">${colours(s).map(n=>`<span class="dot" style="background:${swatch(n)};width:22px;height:22px" title="${esc(n)}"></span>`).join('')}</div><p class="note">${esc(colours(s).join(', '))}</p>`:''}
+ </div></div>
+ <div class="sec" id="choose">${chooseHTML(s)}</div>
+ <div class="sec two"><span class="num">01</span><div class="dim"><h3>Size</h3>${dimSVG(s)}${fitHTML(s)}</div>
+ <div><h3>Build</h3><dl class="lbl"><h4>Spec sheet</h4>${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>
+ <div class="sec"><span class="num">02</span><h3>What customers usually order</h3><div style="max-width:640px">${tot?rows.map(([k,v],i)=>`<div class="brow${i?'':' top1'}"><span>${esc(k)}</span><div class="btrack"><div class="bfill" style="width:${v/rows[0][1]*100}%"></div></div><b>${Math.round(v/tot*100)}%</b></div>`).join('')+`<p class="note">${tot} units from ${orders.length} orders</p>`:'<p class="note">No orders yet. Log the first one below.</p>'}</div></div>
+ <div class="sec admsec"><span class="num">03</span><h3>Customer orders</h3>
+ ${orders.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Customer</th><th>Colour</th><th>Qty</th><th>Stage</th><th></th></tr></thead><tbody>${orders.map(o=>`<tr><td>${esc(o.date)}</td><td>${esc(o.customer)}</td><td>${esc(o.colour)}</td><td>${esc(o.qty)}</td><td><select data-o="${esc(o.id)}" aria-label="Stage">${OST.map(x=>`<option${x===o.status?' selected':''}>${x}</option>`).join('')}</select></td><td><button class="x" type="button" data-rmo="${esc(o.id)}" aria-label="Delete order">×</button></td></tr>`).join('')}</tbody></table></div>`:''}
+ <form class="oform" id="oform"><label>Customer<input id="oc" required></label>
+ <label>Colour<select id="ocol">${[...sofaOpts(s),'Other'].map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
+ <label>Qty<input id="oq" type="number" min="1" value="1"></label><label>Date<input id="od" type="date" value="${today()}"></label>
+ <button class="btn main" type="submit">Add order</button></form></div></div>`;
+ $('#detail').classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(){if(V)close3D();for(const o of document.querySelectorAll('.ov'))o.classList.remove('on');document.body.style.overflow='';openId=null;openMid=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+
+/* ---------- edit form ---------- */
+const F=[['name','Model name','text',1],['code','Model code','text'],['category','Category','cat'],['status','Status','stat'],['seats','Seats','number'],['price','Price (RM)','number'],['promo','Promo price (RM)','number'],['w','Width (cm)','number'],['d','Depth (cm)','number'],['h','Height (cm)','number'],['seatH','Seat height (cm)','number'],['material','Upholstery material','text'],['frame','Frame','text'],['foam','Foam / density','text'],['legs','Legs','text'],['lead','Lead time (days)','number'],['colours','Other colours (comma separated)','text'],['color','Drawing colour','color'],['shape','3D shape','shape'],['desc','Description','area']];
+function openEdit(s){editing=s||null;pendingImg=s?s.img||'':'';const v=s||{category:'3-seater',status:'Active',seats:3,color:'#6b7cc4'};
+ $('#edit').innerHTML=`<div class="sheet" style="max-width:820px"><div class="shead"><h2>${s?'Edit '+esc(s.name):'New sofa'}</h2><button class="close" type="button" data-a="xedit" aria-label="Close">×</button></div>
+ <form id="sform"><div class="form">
+ <label class="full">Photo<div class="uprow"><div class="thumb" id="thumb">${imgSrc(v)?`<img src="${esc(imgSrc(v))}" alt="">`:'No photo'}</div><input id="f-img" type="file" accept="image/*"><button class="btn" type="button" data-a="recut" id="recut"${imgSrc(v)?"":" hidden"}>Remove background</button><button class="btn ghost" type="button" data-a="noimg">Remove photo</button></div><span id="upmsg"></span></label>
+ ${F.map(([k,l,t,r])=>{const val=esc(v[k]??'');const id='f-'+k;
+  if(t==='cat')return `<label>${l}<select id="${id}">${CATS.map(c=>`<option${c===v[k]?' selected':''}>${c}</option>`).join('')}</select></label>`;
+  if(t==='stat')return `<label>${l}<select id="${id}">${STAT.map(c=>`<option${c===v[k]?' selected':''}>${c}</option>`).join('')}</select></label>`;
+  if(t==='shape')return `<label>${l}<select id="${id}">${SHAPES.map(c=>`<option${c===(v[k]||'Modern')?' selected':''}>${c}</option>`).join('')}</select></label>`;
+  if(t==='area')return `<label class="full">${l}<textarea id="${id}">${val}</textarea></label>`;
+  return `<label${k==='colours'?' class="full"':''}>${l}<input id="${id}" type="${t}" value="${val}"${r?' required':''}${t==='number'?' min="0" step="any"':''}></label>`}).join('')}
+ <fieldset class="full fs"><legend>Materials this sofa comes in</legend>${materials.length?materials.map(m=>`<label class="tick"><input type="checkbox" name="mat" value="${esc(m.id)}"${(v.mats||[]).includes(m.id)?' checked':''}>${esc(m.name)}</label>`).join(''):'<span class="note">No materials yet. Add them in the Materials tab.</span>'}</fieldset>
+ <fieldset class="full fs"><legend>Labels</legend>${LABELS.map(x=>`<label class="tick"><input type="checkbox" name="lbl" value="${esc(x)}"${(v.labels||[]).includes(x)?' checked':''}>${esc(x)}</label>`).join('')}</fieldset>
+ </div><div class="ffoot"><button class="btn ghost" type="button" data-a="xedit">Cancel</button><button class="btn main" type="submit">Save sofa</button></div></form></div>`;
+ $('#edit').classList.add('on');document.body.style.overflow='hidden';$('#f-name').focus()}
+async function handleImg(file){openStudio(file,true)}
+function setThumb(){const src=imgSrc({img:pendingImg});$('#thumb').innerHTML=src?`<img src="${esc(src)}" alt="">`:'No photo';const r=$('#recut');if(r)r.hidden=!src}
+async function storeBlob(blob,max=800){let m=max,u='';for(let k=0;k<4;k++){u=await shrink(blob,m);if(u.length<650000)break;m=Math.round(m*.75)}return u}
+function shrink(file,max=800){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ if(file.type==='image/png'){const w=c.toDataURL('image/webp',.86);ok(w.startsWith('data:image/webp')?w:c.toDataURL('image/png'))}else ok(c.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=URL.createObjectURL(file)})}
+
+/* ---------- photo studio: background removal ---------- */
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/',MODEL='https://cdn.jsdelivr.net/npm/@rmbg/model-u2netp@0.0.1/u2netp.onnx';
+let ses=null,sesP=null,St=null,onModel=null;
+function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('library did not load'));document.head.appendChild(e)})}
+async function getSession(){if(ses)return ses;
+ if(!sesP)sesP=(async()=>{if(!window.ort)await loadScript(ORT+'ort.min.js');
+  ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
+  const r=await fetch(MODEL);if(!r.ok)throw new Error('model '+r.status);
+  const tot=+r.headers.get('content-length')||4574861,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onModel&&onModel(got,tot)}
+  const buf=new Uint8Array(got);let o=0;for(const x of parts){buf.set(x,o);o+=x.length}
+  ses=await ort.InferenceSession.create(buf,{executionProviders:['wasm']});return ses})();
+ try{return await sesP}catch(e){sesP=null;throw e}}
+async function aiMask(){const S=await getSession();if(!St)throw new Error('closed');const N=320,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(St.orig,0,0,N,N);
+ const d=x.getImageData(0,0,N,N).data,f=new Float32Array(3*N*N),mu=[.485,.456,.406],sd=[.229,.224,.225];let mx=1;
+ for(let i=0;i<d.length;i+=4)mx=Math.max(mx,d[i],d[i+1],d[i+2]);
+ for(let p=0;p<N*N;p++)for(let k=0;k<3;k++)f[k*N*N+p]=(d[p*4+k]/mx-mu[k])/sd[k];
+ const out=await S.run({[S.inputNames[0]]:new ort.Tensor('float32',f,[1,3,N,N])}),o=out[S.outputNames[0]].data;
+ let lo=Infinity,hi=-Infinity;for(const v of o){if(v<lo)lo=v;if(v>hi)hi=v}
+ const md=x.createImageData(N,N);for(let p=0;p<N*N;p++){const v=(o[p]-lo)/(hi-lo||1);md.data[p*4+3]=255*Math.min(1,Math.max(0,(v-.2)/.55))}
+ x.putImageData(md,0,0);St.mctx.clearRect(0,0,St.W,St.H);St.mctx.drawImage(c,0,0,St.W,St.H)}
+function colourMask(){const k=Math.min(1,500/Math.max(St.W,St.H)),W=Math.max(1,Math.round(St.W*k)),H=Math.max(1,Math.round(St.H*k)),c=document.createElement('canvas');c.width=W;c.height=H;
+ const x=c.getContext('2d');x.drawImage(St.orig,0,0,W,H);const im=x.getImageData(0,0,W,H),d=im.data,bg=new Uint8Array(W*H),q=new Int32Array(W*H);let qh=0,qt=0;
+ const tol=+($('#stol')?.value||28),t2=tol*tol*3,g2=t2*6;let br=0,bgc=0,bb=0,n=0;
+ const seed=p=>{if(!bg[p]){bg[p]=1;q[qt++]=p;br+=d[p*4];bgc+=d[p*4+1];bb+=d[p*4+2];n++}};
+ for(let i=0;i<W;i++){seed(i);seed((H-1)*W+i)}for(let j=0;j<H;j++){seed(j*W);seed(j*W+W-1)}
+ br/=n;bgc/=n;bb/=n;
+ while(qh<qt){const p=q[qh++],px=p%W,i=p*4;
+  for(const m of [px>0?p-1:-1,px<W-1?p+1:-1,p>=W?p-W:-1,p<W*(H-1)?p+W:-1]){if(m<0||bg[m])continue;const j=m*4,a=d[i]-d[j],b=d[i+1]-d[j+1],e=d[i+2]-d[j+2],ga=d[j]-br,gb=d[j+1]-bgc,ge=d[j+2]-bb;
+   if(a*a+b*b+e*e<t2&&ga*ga+gb*gb+ge*ge<g2){bg[m]=1;q[qt++]=m}}}
+ for(let p=0;p<W*H;p++){d[p*4]=d[p*4+1]=d[p*4+2]=0;d[p*4+3]=bg[p]?0:255}
+ x.putImageData(im,0,0);St.mctx.clearRect(0,0,St.W,St.H);St.mctx.filter='blur(1px)';St.mctx.drawImage(c,0,0,St.W,St.H);St.mctx.filter='none'}
+function sDraw(){const x=St.ctx;x.globalCompositeOperation='source-over';x.clearRect(0,0,St.W,St.H);x.drawImage(St.orig,0,0);
+ if(St.cut){x.globalCompositeOperation='destination-in';x.drawImage(St.mask,0,0);x.globalCompositeOperation='source-over'}}
+function sPush(){St.hist.push(St.mctx.getImageData(0,0,St.W,St.H));if(St.hist.length>15)St.hist.shift()}
+function sMsg(t){const m=$('#smsg');if(m)m.textContent=t}
+function sBusy(b){if(!St)return;St.busy=b;document.querySelectorAll('#studio [data-a]').forEach(e=>{if(e.dataset.a!=='stx')e.disabled=b})}
+async function runAI(){sBusy(true);sPush();sMsg('Finding the sofa…');
+ onModel=(g,t)=>sMsg(`Downloading the AI model once: ${(g/1048576).toFixed(1)} of ${(t/1048576).toFixed(1)} MB`);
+ try{await aiMask();if(!St)return;St.cut=true;sDraw();sMsg('Background removed. Use Erase or Restore to fix any part, then tap Use this photo.')}
+ catch(e){if(!St)return;St.hist.pop();sMsg('The AI could not start here, so the background was removed by colour instead. Works best on a plain wall or floor. Fix the rest with the brush.');runColour(true)}
+ finally{onModel=null;sBusy(false)}}
+function runColour(quiet){sPush();colourMask();St.cut=true;sDraw();if(!quiet)sMsg('Removed by colour from the photo edges. Adjust Colour tolerance and tap again, or fix with the brush.')}
+async function openStudio(src,isNew){
+ const url=typeof src==='string'?src:URL.createObjectURL(src),im=new Image();
+ try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url})}catch(e){$('#upmsg').textContent='That file is not a photo this app can open.';return}
+ const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.round(im.naturalWidth*k),H=Math.round(im.naturalHeight*k);
+ const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+ const orig=mk(),mask=mk();orig.getContext('2d').drawImage(im,0,0,W,H);const mctx=mask.getContext('2d',{willReadFrequently:true});mctx.fillRect(0,0,W,H);
+ $('#studio').innerHTML=`<div class="sheet" style="max-width:920px"><div class="shead"><h2>Photo studio</h2><button class="close" type="button" data-a="stx" aria-label="Close">×</button></div>
+ <div class="stw"><div class="chk"><canvas id="scv" width="${W}" height="${H}"></canvas></div><p class="note" id="smsg" aria-live="polite"></p>
+ <div class="tools"><div class="views" role="group" aria-label="Brush"><button type="button" data-tool="erase" aria-pressed="true">Erase</button><button type="button" data-tool="restore" aria-pressed="false">Restore</button></div>
+ <label class="rng">Brush<input type="range" id="sbr" min="4" max="140" value="36"></label>
+ <button class="btn" type="button" data-a="sundo">Undo</button><button class="btn" type="button" data-a="sai">Auto remove</button>
+ <button class="btn" type="button" data-a="scol">Remove by colour</button><label class="rng">Colour tolerance<input type="range" id="stol" min="5" max="80" value="28"></label></div></div>
+ <div class="ffoot"><button class="btn ghost" type="button" data-a="skeep">${isNew?'Keep background':'Cancel'}</button><button class="btn main" type="button" data-a="ssave">Use this photo</button></div></div>`;
+ const cv=$('#scv');St={W,H,orig,mask,mctx,ctx:cv.getContext('2d'),cv,file:isNew?src:null,cut:false,hist:[],tool:'erase',busy:false};
+ $('#studio').classList.add('on');sDraw();
+ let last=null;const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height,W/r.width]};
+ const dab=(a,b)=>{const x=St.mctx,[px,py,sc]=b,rad=(+$('#sbr').value)*sc/2;x.globalCompositeOperation=St.tool==='erase'?'destination-out':'source-over';x.strokeStyle='#000';x.lineCap='round';x.lineWidth=rad*2;
+  x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(px,py);x.stroke();x.globalCompositeOperation='source-over';St.cut=true;sDraw()};
+ cv.onpointerdown=e=>{if(St.busy)return;cv.setPointerCapture(e.pointerId);sPush();last=pt(e);dab(last,last)};
+ cv.onpointermove=e=>{if(!last)return;const p=pt(e);dab(last,p);last=p};
+ cv.onpointerup=cv.onpointercancel=()=>{last=null};
+ runAI()}
+async function studioSave(){if(St.busy)return;sBusy(true);sMsg('Saving photo…');
+ try{let x0=0,y0=0,x1=St.W,y1=St.H;
+  if(St.cut){const a=St.ctx.getImageData(0,0,St.W,St.H).data;x0=St.W;y0=St.H;x1=0;y1=0;
+   for(let y=0;y<St.H;y++)for(let x=0;x<St.W;x++)if(a[(y*St.W+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+   if(x1<=x0||y1<=y0)throw new Error('nothing left in the photo, tap Undo');
+   const pd=Math.round(Math.max(x1-x0,y1-y0)*.03);x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(St.W,x1+pd);y1=Math.min(St.H,y1+pd)}
+  const k=Math.min(1,1200/Math.max(x1-x0,y1-y0)),c=document.createElement('canvas');c.width=Math.round((x1-x0)*k);c.height=Math.round((y1-y0)*k);
+  c.getContext('2d').drawImage(St.cv,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,St.cut?'image/png':'image/jpeg',.85));
+  pendingImg=await storeBlob(blob,St.cut?800:900);setThumb();$('#studio').classList.remove('on');St=null}
+ catch(e){sMsg('Photo could not be saved: '+(e?.message||'error'));sBusy(false)}}
+async function studioKeep(){const f=St.file;$('#studio').classList.remove('on');St=null;if(!f)return;$('#upmsg').textContent='Uploading…';
+ try{pendingImg=await storeBlob(f);setThumb();$('#upmsg').textContent=''}catch(e){$('#upmsg').textContent='Photo could not be saved: '+(e?.message||'error')}}
+
+
+/* ---------- storage ---------- */
+const idb=(()=>{let p=null;const open=()=>p||(p=new Promise((ok,no)=>{const r=indexedDB.open('lukman-morosa',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+ const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)})};
+ return {get:k=>tx('readonly',o=>o.get(k)),set:(k,v)=>tx('readwrite',o=>o.put(v,k))}})();
+async function keep(k,v){try{await idb.set(k,v)}catch(e){toast('Phone storage is full')}}
+async function loadKeep(k,d){try{return (await idb.get(k))??d}catch(e){return d}}
+async function saveLocal(){try{await idb.set('sofas',sofas)}catch(e){try{localStorage.setItem('lm-sofas',JSON.stringify(sofas))}catch(_){toast('Phone storage is full')}}}
+async function put(s){const i=sofas.findIndex(x=>x.id===s.id);if(i<0)sofas.push(s);else sofas[i]=s;
+ if(local){saveLocal();refresh();return}
+ refresh();try{const {id,...rest}=s;await db.doc('sofas/'+id).set(rest)}catch(e){toast('Not saved: '+(e?.message||'error'))}}
+async function del(id){const s=sofas.find(x=>x.id===id);lastDeleted=s;sofas=sofas.filter(x=>x.id!==id);
+ if(local)saveLocal();else{try{await db.doc('sofas/'+id).delete()}catch(e){toast('Not removed: '+(e?.message||'error'));return}}
+ refresh();toast(`${s.name} removed`,true)}
+function refresh(){renderList();if(openId&&$('#detail').classList.contains('on')){const y=$('#detail').scrollTop;if(sofas.some(s=>s.id===openId)){openDetail(openId);$('#detail').scrollTop=y}else closeAll()}}
+let tt;function toast(m,undo){$('#tmsg').textContent=m;$('#undo').style.display=undo?'':'none';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
+
+const SAMPLE=[
+ {name:'Orion L',code:'LM-L01',category:'L-shape',status:'Active',seats:3,price:4290,w:290,d:170,h:85,seatH:44,material:'Velvet fabric',frame:'Meranti wood',foam:'32D high density',legs:'Black metal 12 cm',lead:21,colours:'Charcoal, Navy, Olive, Cream',color:'#3d4a7a',desc:'Example model. Deep-seat L-shape with reversible chaise.',orders:[{customer:'Example: Kedai Perabot Jaya',colour:'Charcoal',qty:4,date:'2026-11-20',status:'Upholstery'},{customer:'Example: Homemart',colour:'Navy',qty:2,date:'2026-11-28',status:'Cutting'},{customer:'Example: Walk-in',colour:'Charcoal',qty:1,date:'2026-12-03',status:'New'}]},
+ {name:'Nova 3',code:'LM-3S02',category:'3-seater',status:'Active',seats:3,price:2390,w:210,d:92,h:82,seatH:45,material:'Linen look fabric',frame:'Rubberwood',foam:'28D',legs:'Oak tapered 15 cm',lead:14,colours:'Grey, Beige, Teal',color:'#8b8f9c',desc:'Example model. Clean-line three-seater, best for apartments.',orders:[{customer:'Example: Hotel Seri',colour:'Grey',qty:10,date:'2026-10-15',status:'Delivered'},{customer:'Example: Homemart',colour:'Beige',qty:3,date:'2026-12-01',status:'Sewing'}]},
+ {name:'Luna 2',code:'LM-2S03',category:'2-seater',status:'Prototype',seats:2,price:1690,w:160,d:88,h:80,seatH:44,material:'PU leather',frame:'Meranti wood',foam:'30D',legs:'Chrome 10 cm',lead:12,colours:'Brown, Black, Tan',color:'#7a4f33',desc:'Example model. Compact two-seater in PU leather.',orders:[]},
+ {name:'Comet Bed',code:'LM-SB04',category:'Sofa bed',status:'Active',seats:3,price:1990,w:200,d:95,h:84,seatH:43,material:'Polyester fabric',frame:'Steel + plywood',foam:'25D',legs:'Plastic 6 cm',lead:10,colours:'Grey, Mustard, Navy',color:'#d0a12d',desc:'Example model. Click-clack sofa bed for small rooms.',orders:[{customer:'Example: Online order',colour:'Mustard',qty:5,date:'2026-11-30',status:'QC'},{customer:'Example: Online order',colour:'Grey',qty:2,date:'2026-12-05',status:'New'}]}];
+
+/* ---------- materials, colour choice, shop settings ---------- */
+const MTYPES=['Fabric','Velvet','Linen','Chenille','Boucle','PU leather','Genuine leather','Foam','Wood','Legs','Other'];
+const FEATS=['Easy to clean','Pet friendly','Kid friendly','Water resistant','Stain resistant','Soft touch','Breathable','Heavy duty'];
+let materials=[],shop={},tab='sofas',mcat='All',openMid=null,pendingM='',sel=null;
+const okHex=h=>/^#[0-9a-f]{6}$/i.test(h||'')?h:'#6b7094';
+function tex(h,type){h=okHex(h);const l=shade(h,.14),d=shade(h,-.16),t=String(type||'').toLowerCase();
+ if(/velvet|chenille/.test(t))return `radial-gradient(130% 90% at 25% 15%,${l},${h} 45%,${d})`;
+ if(/leather/.test(t))return `linear-gradient(135deg,${l} 0%,${h} 38%,${d} 100%)`;
+ if(/wood/.test(t))return `repeating-linear-gradient(100deg,${h} 0 7px,${l} 9px,${h} 14px)`;
+ if(/boucle/.test(t))return `radial-gradient(circle at 30% 30%,#ffffff22 0 2px,transparent 3px) 0 0/9px 9px,radial-gradient(circle at 70% 60%,#00000022 0 2px,transparent 3px) 0 0/11px 11px,${h}`;
+ return `repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0000001f 0 1px,transparent 1px 3px),${h}`}
+const cbg=(c,type)=>c&&typeof c.img==='string'&&c.img.startsWith('data:image/')?`url('${c.img}') center/cover`:tex(c?.h,type);
+const matOf=id=>materials.find(m=>m.id===id);
+const sofaMats=s=>(s.mats||[]).map(matOf).filter(Boolean);
+function sofaSw(s){const out=[];for(const m of sofaMats(s))for(const c of m.colors||[])out.push({n:c.n,h:okHex(c.h)});
+ for(const n of colours(s))out.push({n,h:swatch(n)});return out}
+function sofaOpts(s){const o=[];for(const m of sofaMats(s))for(const c of m.colors||[])o.push(m.name+' · '+c.n);return [...o,...colours(s)]}
+function waNum(n){let d=String(n||'').replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d}
+function renderAll(){if(openMid&&$('#detail').classList.contains('on')){const y=$('#detail').scrollTop;renderList();if(matOf(openMid)){openMat(openMid);$('#detail').scrollTop=y}else closeAll()}else refresh()}
+async function putM(m){const i=materials.findIndex(x=>x.id===m.id);if(i<0)materials.push(m);else materials[i]=m;renderAll();
+ if(local){keep('materials',materials);return}try{const {id,...r}=m;await db.doc('materials/'+id).set(r)}catch(e){toast('Not saved: '+(e?.message||'error'))}}
+async function delM(id){const m=matOf(id);materials=materials.filter(x=>x.id!==id);closeAll();renderAll();
+ if(local)keep('materials',materials);else{try{await db.doc('materials/'+id).delete()}catch(e){toast('Not removed: '+(e?.message||'error'));return}}toast(m.name+' removed')}
+async function putShop(o){shop=o;renderAll();if(local){keep('shop',shop);return}try{await db.doc('settings/shop').set(o)}catch(e){toast('Not saved: '+(e?.message||'error'))}}
+
+function renderTabs(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+ const v=$('#viewSw');if(v)v.hidden=tab==='mats';$('#q').placeholder=tab==='mats'?'Search material, colour, supplier…':'Search model, code, material…'}
+function mcard(m){const cs=(m.colors||[]).slice(0,4),src=imgSrc(m),used=sofas.filter(s=>(s.mats||[]).includes(m.id)).length;
+ const sw=src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<div class="mtiles">${(cs.length?cs:[{h:'#6b7094'}]).map(c=>`<span style="background:${cbg(c,m.type)}"></span>`).join('')}</div>`;
+ return `<button class="card mcard" type="button" data-mid="${esc(m.id)}"><div class="mpic">${sw}<span class="tag">${esc(m.type||'')}</span></div>
+ <div class="cbody"><h3>${esc(m.name)}</h3><div class="meta"><span>${(m.colors||[]).length} colours</span><span>Used on ${used} sofa${used===1?'':'s'}</span></div>
+ <div class="dots">${(m.colors||[]).slice(0,10).map(c=>`<span class="dot" title="${esc(c.n)}" style="background:${okHex(c.h)}"></span>`).join('')}</div></div></button>`}
+function renderMats(){const t=q.toLowerCase();
+ if(!materials.length){$('#list').innerHTML=`<div class="empty"><div class="mtiles big">${['#3d4049','#d8c3a0','#7a4f33','#24315e'].map((h,i)=>`<span style="background:${tex(h,['Velvet','Linen','PU leather','Fabric'][i])}"></span>`).join('')}</div><h2>No materials yet</h2><p>Add the fabrics, leathers and other materials you use, with their colours. Then link them to each sofa so customers can choose.</p><div class="row"><button class="btn main" type="button" data-a="mnew">+ Add material</button><button class="btn" type="button" data-a="mseed">Load example materials</button></div></div>`;return}
+ const list=materials.filter(m=>(mcat==='All'||m.type===mcat)&&(!t||[m.name,m.code,m.type,m.supplier,(m.colors||[]).map(c=>c.n).join(' ')].join(' ').toLowerCase().includes(t)));
+ $('#list').innerHTML=list.length?'<div class="grid">'+list.map(mcard).join('')+'</div>':`<div class="empty"><h2>No material matches</h2><p>Try another word or type.</p></div>`}
+
+function openMat(id){const m=matOf(id);if(!m)return;openMid=id;openId=null;
+ const src=imgSrc(m),used=sofas.filter(s=>(s.mats||[]).includes(m.id));
+ const spec=[['Type',m.type],['Code',m.code],['Supplier',m.supplier],['Price per metre',m.price?rm(m.price):''],['Care',m.care]].filter(r=>r[1]&&!(showMode&&(r[0]==='Supplier'||r[0]==='Price per metre')));
+ $('#detail').innerHTML=`<div class="sheet" style="--glow:${okHex((m.colors||[])[0]?.h)}">
+ <div class="shead"><div><span class="code">${esc(m.type||'')}${m.code?' · '+esc(m.code):''}</span><h2>${esc(m.name)}</h2></div>
+ <div class="acts"><button class="btn" type="button" data-a="medit">Edit</button><button class="btn danger" type="button" data-a="mdel">Remove</button><button class="close" type="button" data-a="close" aria-label="Close">×</button></div></div>
+ <div class="dtop"><div class="dpic">${src?`<img src="${esc(src)}" alt="${esc(m.name)}">`:`<div class="mtiles big">${(m.colors||[{h:'#6b7094'}]).slice(0,4).map(c=>`<span style="background:${cbg(c,m.type)}"></span>`).join('')}</div>`}</div>
+ <div class="dinfo">${m.desc?`<p class="desc">${esc(m.desc)}</p>`:''}
+ ${(m.feats||[]).length?`<div class="feats">${m.feats.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+ ${spec.length?`<dl class="lbl" style="margin-top:14px"><h4>Material</h4>${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}</div></div>
+ <div class="sec"><span class="num">01</span><h3>Colours</h3><div class="cgrid">${(m.colors||[]).map(c=>`<div class="ctile"><span style="background:${cbg(c,m.type)}"></span><b>${esc(c.n)}</b></div>`).join('')||'<p class="note">No colours added yet.</p>'}</div></div>
+ <div class="sec"><span class="num">02</span><h3>Used on</h3>${used.length?`<div class="grid">${used.map(s=>`<button class="card" type="button" data-id="${esc(s.id)}"><div class="pic">${pic(s)}</div><div class="cbody"><h3>${esc(s.name)}</h3></div></button>`).join('')}</div>`:'<p class="note">Not linked to any sofa yet. Edit a sofa and tick this material.</p>'}</div></div>`;
+ $('#detail').classList.add('on');document.body.style.overflow='hidden'}
+
+function crow(c){return `<div class="crow" data-img="${esc(c?.img||'')}"><span class="cprev" style="background:${cbg(c||{h:'#6b7094'})}"></span><input class="cn" aria-label="Colour name" placeholder="Colour name" value="${esc(c?.n||'')}"><input class="ch" type="color" aria-label="Colour" value="${okHex(c?.h)}"><button class="x" type="button" data-a="crm" aria-label="Remove colour">×</button></div>`}
+function openMEdit(m){editing=null;pendingM=m?m.img||'':'';const v=m||{type:'Fabric',colors:[]};
+ $('#edit').innerHTML=`<div class="sheet" style="max-width:820px"><div class="shead"><h2>${m?'Edit '+esc(m.name):'New material'}</h2><button class="close" type="button" data-a="mx" aria-label="Close">×</button></div>
+ <form id="mform" data-id="${esc(m?.id||'')}"><div class="form">
+ <label class="full">Photo of the material<div class="uprow"><div class="thumb" id="mthumb">${imgSrc(v)?`<img src="${esc(imgSrc(v))}" alt="">`:'No photo'}</div><input id="m-img" type="file" accept="image/*"><button class="btn ghost" type="button" data-a="mnoimg">Remove photo</button></div><span id="mupmsg"></span></label>
+ <label>Name<input id="m-name" required value="${esc(v.name||'')}"></label>
+ <label>Type<select id="m-type">${MTYPES.map(t=>`<option${t===v.type?' selected':''}>${t}</option>`).join('')}</select></label>
+ <label>Code<input id="m-code" value="${esc(v.code||'')}"></label>
+ <label>Supplier<input id="m-supplier" value="${esc(v.supplier||'')}"></label>
+ <label>Price per metre (RM)<input id="m-price" type="number" min="0" step="any" value="${esc(v.price??'')}"></label>
+ <label>Care<input id="m-care" placeholder="Wipe with damp cloth" value="${esc(v.care||'')}"></label>
+ <label class="full">Description for customers<textarea id="m-desc" placeholder="How it feels, how long it lasts, who it suits">${esc(v.desc||'')}</textarea></label>
+ <fieldset class="full fs"><legend>Good for</legend>${FEATS.map(f=>`<label class="tick"><input type="checkbox" name="feat" value="${esc(f)}"${(v.feats||[]).includes(f)?' checked':''}>${esc(f)}</label>`).join('')}</fieldset>
+ <fieldset class="full fs"><legend>Colours</legend><div id="crows">${(v.colors||[]).map(crow).join('')||crow()}</div><button class="btn" type="button" data-a="cadd">+ Add colour</button><label class="btn" style="color:var(--ink);font-size:16px">Scan one fabric (camera)<input id="m-scan" type="file" accept="image/*" capture="environment" hidden></label><label class="btn" style="color:var(--ink);font-size:16px">Pick colours from a photo<input id="m-pick" type="file" accept="image/*" hidden></label><p class="note" style="width:100%;margin:0">Take one photo of the sample book, then tap each colour.</p></fieldset>
+ </div><div class="ffoot"><button class="btn ghost" type="button" data-a="mx">Cancel</button><button class="btn main" type="submit">Save material</button></div></form></div>`;
+ $('#detail').classList.remove('on');$('#edit').classList.add('on');document.body.style.overflow='hidden';$('#m-name').focus()}
+function openShop(){const v=shop||{};
+ $('#edit').innerHTML=`<div class="sheet" style="max-width:640px"><div class="shead"><h2>Shop settings</h2><button class="close" type="button" data-a="mx" aria-label="Close">×</button></div>
+ <form id="shopform"><div class="form">
+ <label class="full">Shop name<input id="sh-name" value="${esc(v.name||'')}" placeholder="Lukman Morosa"></label>
+ <label>WhatsApp number<input id="sh-wa" type="tel" inputmode="tel" value="${esc(v.wa||'')}" placeholder="0123456789"></label>
+ <label>Phone<input id="sh-phone" type="tel" value="${esc(v.phone||'')}"></label>
+ <label class="full">Address<textarea id="sh-addr">${esc(v.addr||'')}</textarea></label>
+ <label class="full">Opening hours<input id="sh-hours" value="${esc(v.hours||'')}" placeholder="Mon to Sat, 9am to 6pm"></label>
+ </div><div class="ffoot"><button class="btn ghost" type="button" data-a="mx">Cancel</button><button class="btn main" type="submit">Save</button></div></form></div>`;
+ $('#ask').classList.remove('on');$('#edit').classList.add('on');document.body.style.overflow='hidden'}
+
+function chooseHTML(s){const ms=sofaMats(s);
+ if(!ms.length)return `<h3>Material and colour</h3><button class="btn v3btn" type="button" data-a="v3d">View in 3D</button><p class="note">No materials linked yet. Tap Edit and tick the materials this sofa comes in.</p>`;
+ const m=sel&&sel.sid===s.id?matOf(sel.mid):null,c=m?(m.colors||[])[sel.ci]:null;
+ const msg=`Salam${shop.name?' '+shop.name:''}, saya berminat dengan sofa ${s.name}${s.code?' ('+s.code+')':''}.`+(m?`\nMaterial: ${m.name}${c?' · '+c.n:''}`:'')+(s.w?`\nSaiz: ${s.w}×${s.d}×${s.h} cm`:'')+(promoOk(s)?`\nHarga promosi: ${rm(s.promo)}`:'')+`\nBoleh saya dapatkan harga dan tempoh siap?`;
+ const wa=waNum(shop.wa);
+ return `<h3>Material and colour</h3><button class="btn main v3btn" type="button" data-a="v3d">View in 3D</button>${ms.map(mm=>`<div class="mpick"><div class="mhead"><b>${esc(mm.name)}</b><span>${esc(mm.type||'')}${(mm.feats||[]).length?' · '+esc(mm.feats.slice(0,3).join(', ')):''}</span><button class="linkbtn" type="button" data-mid="${esc(mm.id)}">About this material</button></div>
+ <div class="pick">${(mm.colors||[]).map((cc,i)=>`<button type="button" class="sw" data-pick="${esc(mm.id)}|${i}" aria-pressed="${!!(m&&m.id===mm.id&&sel.ci===i)}" aria-label="${esc(mm.name+' '+cc.n)}"><span style="background:${cbg(cc,mm.type)}"></span><i>${esc(cc.n)}</i></button>`).join('')}</div></div>`).join('')}
+ <p class="chosen">${m?`Chosen: <b>${esc(m.name)}${c?' · '+esc(c.n):''}</b>`:'Tap a colour to choose it.'}</p>
+ ${wa.length>=10?`<a class="btn main wa" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Ask on WhatsApp</a><p class="note">Opens WhatsApp with the sofa, material and colour filled in.</p>`:`<p class="note warn">Add your WhatsApp number in Shop settings to show the Ask on WhatsApp button.</p>`}`}
+function fitHTML(s){return s.w?`<div class="fit"><label>Wall space at home (cm)<input id="fitw" type="number" min="0" inputmode="numeric" placeholder="e.g. 300"></label><p id="fitr" class="note">Checks the sofa width plus 10 cm on each side.</p></div>`:''}
+
+const SAMPLE_M=[
+ {name:'Velvet Luxe',type:'Velvet',code:'MT-V01',supplier:'Example supplier',price:38,care:'Vacuum gently, spot clean',desc:'Example material. Soft velvet with a rich sheen.',feats:['Soft touch'],colors:[{n:'Charcoal',h:'#3d4049'},{n:'Navy',h:'#24315e'},{n:'Olive',h:'#77783e'},{n:'Cream',h:'#efe4cc'},{n:'Emerald',h:'#1f5a4a'}],k:/velvet/i},
+ {name:'Linen Look',type:'Linen',code:'MT-L02',supplier:'Example supplier',price:26,care:'Spot clean with mild soap',desc:'Example material. Natural texture, cool and breathable.',feats:['Breathable'],colors:[{n:'Grey',h:'#8b8f9c'},{n:'Beige',h:'#d8c3a0'},{n:'Teal',h:'#2f8a88'},{n:'Sand',h:'#cbb491'}],k:/linen/i},
+ {name:'PU Leather',type:'PU leather',code:'MT-P03',supplier:'Example supplier',price:30,care:'Wipe with damp cloth',desc:'Example material. Smooth leather look that wipes clean.',feats:['Easy to clean','Water resistant'],colors:[{n:'Brown',h:'#7a4f33'},{n:'Black',h:'#1b1b1f'},{n:'Tan',h:'#b98a5e'}],k:/leather/i},
+ {name:'Easy-Clean Fabric',type:'Fabric',code:'MT-F04',supplier:'Example supplier',price:22,care:'Water and a soft cloth',desc:'Example material. Tough everyday fabric for homes with children and pets.',feats:['Easy to clean','Pet friendly','Kid friendly','Stain resistant'],colors:[{n:'Grey',h:'#8b8f9c'},{n:'Mustard',h:'#d0a12d'},{n:'Navy',h:'#24315e'}],k:/polyester|fabric/i}];
+
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-mid],[data-pick],[data-a]');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;renderTabs();renderCats();renderList();return}
+ if(t.dataset.mid){openMat(t.dataset.mid);$('#detail').scrollTop=0;return}
+ if(t.dataset.pick){const [mid,ci]=t.dataset.pick.split('|');const s=sofas.find(x=>x.id===openId);if(!s)return;sel={sid:s.id,mid,ci:+ci};
+  $('#choose').innerHTML=chooseHTML(s);const c=(matOf(mid)?.colors||[])[+ci];if(c&&!imgSrc(s)){const p=$('#detail .dpic');if(p)p.innerHTML=sofaSVG({...s,color:okHex(c.h)})}return}
+ const a=t.dataset.a,m=matOf(openMid);
+ if(a==='mnew')openMEdit();
+ else if(a==='medit'&&m)openMEdit(m);
+ else if(a==='mx'){$('#edit').classList.remove('on');if(openMid&&matOf(openMid))openMat(openMid);else closeAll()}
+ else if(a==='mdel'&&m){$('#ask').innerHTML=`<div class="confirm"><h2>Remove ${esc(m.name)}?</h2><p>It is removed from the material list and from every sofa that uses it.</p><div class="ffoot" style="padding:0"><button class="btn ghost" type="button" data-a="no">Keep</button><button class="btn main" type="button" data-a="myes">Remove</button></div></div>`;$('#ask').classList.add('on')}
+ else if(a==='myes'){$('#ask').classList.remove('on');delM(openMid)}
+ else if(a==='cadd'){$('#crows').insertAdjacentHTML('beforeend',crow());$('#crows .crow:last-child .cn').focus()}
+ else if(a==='crm'){t.closest('.crow').remove()}
+ else if(a==='mnoimg'){pendingM='';$('#mthumb').textContent='No photo'}
+ else if(a==='shop'){$('#ask').classList.remove('on');openShop()}
+ else if(a==='mseed'){for(const x of SAMPLE_M){const {k,...r}=x,id=uid();await putM({...r,id,created:Date.now()});
+  for(const s of sofas)if(!(s.mats||[]).length&&k.test(s.material||''))await put({...s,mats:[id]})}}
+});
+document.addEventListener('input',e=>{
+ if(e.target.classList?.contains('cn')){const r=e.target.parentNode,h=SW[e.target.value.trim().toLowerCase().split(' ').pop()];if(h&&!r.dataset.img){r.querySelector('.ch').value=h;r.querySelector('.cprev').style.background=h}}
+ if(e.target.classList?.contains('ch')){const r=e.target.parentNode;if(!r.dataset.img)r.querySelector('.cprev').style.background=e.target.value}
+ if(e.target.id==='fitw'){const s=sofas.find(x=>x.id===openId),w=+e.target.value,r=$('#fitr');if(!s||!r)return;
+  if(!w){r.textContent='Checks the sofa width plus 10 cm on each side.';r.className='note';return}
+  const need=(+s.w||0)+20;r.textContent=w>=need?`Fits. ${w-(+s.w)} cm of space left beside the sofa.`:w>=+s.w?`Very tight: only ${w-(+s.w)} cm spare. We suggest at least ${need} cm.`:`Too big: the sofa is ${s.w} cm wide, ${(+s.w)-w} cm more than the space.`;r.className='note '+(w>=need?'ok':'warn')}});
+document.addEventListener('change',async e=>{if(e.target.id!=='m-img'||!e.target.files[0])return;const f=e.target.files[0];e.target.value='';$('#mupmsg').textContent='Saving photo…';
+ try{pendingM=await storeBlob(f,900);$('#mthumb').innerHTML=`<img src="${esc(imgSrc({img:pendingM}))}" alt="">`;$('#mupmsg').textContent=''}catch(err){$('#mupmsg').textContent='Photo could not be saved: '+(err?.message||'error')}});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='mform'){e.preventDefault();const old=matOf(e.target.dataset.id);
+  const m={...(old||{id:uid(),created:Date.now()}),name:$('#m-name').value.trim(),type:$('#m-type').value,code:$('#m-code').value.trim(),supplier:$('#m-supplier').value.trim(),
+   price:$('#m-price').value===''?'':Number($('#m-price').value),care:$('#m-care').value.trim(),desc:$('#m-desc').value.trim(),
+   feats:[...document.querySelectorAll('#mform [name=feat]:checked')].map(x=>x.value),
+   colors:[...document.querySelectorAll('#crows .crow')].map(r=>({n:r.querySelector('.cn').value.trim(),h:okHex(r.querySelector('.ch').value),...(r.dataset.img?{img:r.dataset.img}:{})})).filter(c=>c.n),img:pendingM};
+  $('#edit').classList.remove('on');putM(m);openMat(m.id)}
+ if(e.target.id==='shopform'){e.preventDefault();putShop({name:$('#sh-name').value.trim(),wa:$('#sh-wa').value.trim(),phone:$('#sh-phone').value.trim(),addr:$('#sh-addr').value.trim(),hours:$('#sh-hours').value.trim()});$('#edit').classList.remove('on');closeAll();toast('Shop settings saved')}});
+
+
+/* ---------- pick colours from a photo of a sample book ---------- */
+const CNAMES=[['Black','#1b1b1f'],['Charcoal','#3d4049'],['Dark grey','#5a5d66'],['Grey','#8b8f9c'],['Light grey','#c2c5cc'],['Silver','#b9bcc6'],['White','#f1f1f1'],['Off white','#e8e4da'],['Cream','#efe4cc'],['Beige','#d8c3a0'],['Sand','#cbb491'],['Taupe','#8f8172'],['Mocha','#7a6152'],['Brown','#7a4f33'],['Chocolate','#4e3327'],['Tan','#b98a5e'],['Camel','#c19a6b'],['Rust','#a5502a'],['Terracotta','#c0673f'],['Orange','#d9773a'],['Mustard','#d0a12d'],['Gold','#c9a43b'],['Yellow','#e7c94a'],['Olive','#77783e'],['Sage','#8e9a74'],['Moss','#5e6b3d'],['Forest green','#3b4a2f'],['Emerald','#1f5a4a'],['Teal','#2f8a88'],['Sky blue','#8fb3d9'],['Blue','#3f6fc4'],['Denim','#4a6a8f'],['Navy','#24315e'],['Pink','#e0a3b0'],['Blush','#d9a9a0'],['Red','#b23a33'],['Maroon','#6e2330'],['Purple','#6b4a8a'],['Lavender','#b3a2cf']];
+function nameOf(hex){const v=parseInt(hex.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;let best='Colour',bd=1e9;
+ for(const [n,h] of CNAMES){const w=parseInt(h.slice(1),16),dr=r-(w>>16),dg=g-(w>>8&255),db=b-(w&255),d=2*dr*dr+4*dg*dg+3*db*db;if(d<bd){bd=d;best=n}}return best}
+let Pk=null;
+async function openPicker(file){const im=new Image();try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=URL.createObjectURL(file)})}catch(e){toast('That file is not a photo this app can open');return}
+ const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.round(im.naturalWidth*k),H=Math.round(im.naturalHeight*k);
+ const src=document.createElement('canvas');src.width=W;src.height=H;const sx=src.getContext('2d',{willReadFrequently:true});sx.drawImage(im,0,0,W,H);
+ $('#picker').innerHTML=`<div class="sheet" style="max-width:760px"><div class="shead"><h2>Tap each colour</h2><button class="close" type="button" data-a="px" aria-label="Close">×</button></div>
+ <div class="stw"><div class="ptool"><canvas id="pcv" width="${W}" height="${H}"></canvas></div>
+ <p class="note">Tap the middle of each fabric, one by one. A square of real fabric is cut out for each colour.</p>
+ <div class="tools"><label class="rng">Square size<input type="range" id="psz" min="3" max="25" value="6"></label><button class="btn" type="button" data-a="pundo">Undo</button></div>
+ <div class="prow" id="prow"></div></div>
+ <div class="ffoot"><button class="btn ghost" type="button" data-a="px">Cancel</button><button class="btn main" type="button" data-a="pok" id="pok" disabled>Add colours</button></div></div>`;
+ const cv=$('#pcv');Pk={W,H,src,sx,cv,ctx:cv.getContext('2d'),pts:[]};pDraw();$('#picker').classList.add('on');
+ cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,sz=Math.round(Math.min(W,H)*(+$('#psz').value)/100);
+  const x0=Math.max(0,Math.min(W-sz,Math.round(x-sz/2))),y0=Math.max(0,Math.min(H-sz,Math.round(y-sz/2))),d=Pk.sx.getImageData(x0,y0,sz,sz).data;
+  let R=0,G=0,B=0,n=0;for(let i=0;i<d.length;i+=4){R+=d[i];G+=d[i+1];B+=d[i+2];n++}
+  const hex='#'+[R,G,B].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join(''),c=document.createElement('canvas');c.width=c.height=220;c.getContext('2d').drawImage(Pk.src,x0,y0,sz,sz,0,0,220,220);
+  Pk.pts.push({x0,y0,sz,h:hex,img:c.toDataURL('image/jpeg',.78)});pDraw()}}
+function pDraw(){const {ctx,src,pts}=Pk;ctx.drawImage(src,0,0);ctx.lineWidth=Math.max(3,Pk.W/300);ctx.font=`700 ${Math.max(18,Pk.W/35)}px Inter,sans-serif`;ctx.textBaseline='top';
+ pts.forEach((p,i)=>{ctx.strokeStyle='#fff';ctx.strokeRect(p.x0,p.y0,p.sz,p.sz);ctx.fillStyle='#000a';ctx.fillRect(p.x0,p.y0,ctx.measureText(i+1).width+12,Math.max(22,Pk.W/30));ctx.fillStyle='#fff';ctx.fillText(i+1,p.x0+6,p.y0+2)});
+ $('#prow').innerHTML=pts.map(p=>`<span style="background:url('${p.img}') center/cover"></span>`).join('');const b=$('#pok');b.disabled=!pts.length;b.textContent=pts.length?`Add ${pts.length} colour${pts.length>1?'s':''}`:'Add colours'}
+document.addEventListener('change',e=>{if(e.target.id==='m-pick'&&e.target.files[0]){openPicker(e.target.files[0]);e.target.value=''}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a||!Pk&&a!=='px')return;
+ if(a==='px'){$('#picker').classList.remove('on');Pk=null}
+ else if(a==='pundo'){Pk.pts.pop();pDraw()}
+ else if(a==='pok'){const rows=$('#crows');for(const r of [...rows.querySelectorAll('.crow')])if(!r.querySelector('.cn').value.trim())r.remove();
+  const used={};for(const p of Pk.pts){let n=nameOf(p.h);used[n]=(used[n]||0)+1;if(used[n]>1)n+=' '+used[n];rows.insertAdjacentHTML('beforeend',crow({n,h:p.h,img:p.img}))}
+  $('#picker').classList.remove('on');toast(`${Pk.pts.length} colours added. Check the names, then Save material.`);Pk=null}});
+
+/* ---------- 3D sofa viewer with scanned fabric ---------- */
+const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+let V=null;
+function seamless(img,N=256){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+ const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,N,N);
+ const a=x.getImageData(0,0,N,N),o=x.createImageData(N,N),h=N/2;
+ for(let y=0;y<N;y++)for(let i=0;i<N;i++){const dx=Math.abs(i-h+.5)/h,dy=Math.abs(y-h+.5)/h,w=Math.max(0,1-Math.max(dx,dy)**3);
+  const p=(y*N+i)*4,q=(((y+h)%N)*N+(i+h)%N)*4;for(let k=0;k<3;k++)o.data[p+k]=a.data[p+k]*w+a.data[q+k]*(1-w);o.data[p+3]=255}
+ x.putImageData(o,0,0);return c}
+function plainFabric(hex,N=128){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle=okHex(hex);x.fillRect(0,0,N,N);
+ const d=x.getImageData(0,0,N,N);for(let p=0;p<d.data.length;p+=4){const n=(Math.random()-.5)*22+((p/4%N)%2?6:-6);for(let k=0;k<3;k++)d.data[p+k]=Math.max(0,Math.min(255,d.data[p+k]+n))}
+ x.putImageData(d,0,0);return c}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+function rbox(T,w,h,d,r,tile){r=Math.min(r,w/2-.001,h/2-.001,d/2-.001);const g=new T.BoxGeometry(w,h,d,8,8,8),pos=g.attributes.position,v=new T.Vector3(),c=new T.Vector3(),hw=w/2-r,hh=h/2-r,hd=d/2-r;
+ for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);c.set(Math.max(-hw,Math.min(hw,v.x)),Math.max(-hh,Math.min(hh,v.y)),Math.max(-hd,Math.min(hd,v.z)));v.sub(c);if(v.lengthSq()>0)v.setLength(r);v.add(c);pos.setXYZ(i,v.x,v.y,v.z)}
+ g.computeVertexNormals();const nr=g.attributes.normal,uv=g.attributes.uv;
+ for(let i=0;i<pos.count;i++){const nx=Math.abs(nr.getX(i)),ny=Math.abs(nr.getY(i)),nz=Math.abs(nr.getZ(i)),x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+  if(nx>=ny&&nx>=nz)uv.setXY(i,z,y);else if(ny>=nz)uv.setXY(i,x,z);else uv.setXY(i,x,y)}
+ return g}
+function buildSofa(T,s,fab,wood){const g=new T.Group(),cm=v=>(+v||0)/100,seats=Math.max(1,Math.min(5,+s.seats||3));
+ const W=cm(s.w)||.8+.6*seats,D=cm(s.d)||.9,H=cm(s.h)||.85,SH=cm(s.seatH)||.45,sh=SHAPES.includes(s.shape)?s.shape:'Modern',leg=sh==='Wing chair'?.15:.1,arm=sh==='Track arms'?Math.min(.12,W*.08):sh==='Rounded arms'?Math.min(.24,W*.14):Math.min(.2,W*.12),top=SH-.15,back=.2,iw=W-2*arm;
+ const add=(geo,m,x,y,z,rx=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.x=rx;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ add(rbox(T,W-.02,top-leg,D,.03),fab,0,leg+(top-leg)/2,0);
+ for(const sx of [-1,1]){const x=sx*(W/2-arm/2);
+  if(sh==='Track arms'){const ah=Math.max(.3,H*.8-leg);add(rbox(T,arm,ah,D,.015),fab,x,leg+ah/2,0)}
+  else if(sh==='Rounded arms'){const ah=Math.max(.3,H*.7-leg);add(rbox(T,arm,ah,D,arm/2),fab,x,leg+ah/2,0)}
+  else{const ah=Math.max(.3,H*.72-leg);add(rbox(T,arm,ah,D,.06),fab,x,leg+ah/2,0)}
+  if(sh==='Wing chair'){const wt=H+.08,wh=wt-SH,wd=Math.min(D*.55,.5);add(rbox(T,arm,wh,wd,.07),fab,x,wt-wh/2,-D/2+wd/2)}}
+ {const bh=(sh==='Wing chair'?H+.08:H)-top-.02;add(rbox(T,iw,bh,back,sh==='Track arms'?.02:.05),fab,0,top+.01+bh/2,-D/2+back/2)}
+ const cw=iw/seats,cd=D-back-.02;
+ for(let i=0;i<seats;i++){const x=-iw/2+cw*(i+.5);
+  add(rbox(T,cw-.012,.16,cd,.07),fab,x,top+.08,(back+.02)/2);
+  add(rbox(T,cw-.03,Math.max(.25,H-SH-.04),.17,.08),fab,x,SH+Math.max(.25,H-SH-.04)/2+.01,-D/2+back+.07,-.12)}
+ if(s.category==='L-shape'){const lx=iw/2-cw/2,ld=.75;add(rbox(T,cw+arm,top-leg,ld,.03),fab,lx+arm/2,leg+(top-leg)/2,D/2+ld/2-.02);add(rbox(T,cw-.012,.16,ld,.07),fab,lx,top+.08,D/2+ld/2-.02)}
+ const lg=new T.CylinderGeometry(.018,.012,leg,12),zf=s.category==='L-shape'?D/2+.7:D/2-.06;
+ for(const [x,z] of [[-W/2+.06,-D/2+.06],[W/2-.06,-D/2+.06],[-W/2+.06,D/2-.06],[W/2-.06,zf]])add(lg,wood,x,leg/2,z);
+ const box=new T.Box3().setFromObject(g),ctr=box.getCenter(new T.Vector3());g.children.forEach(c=>{c.position.x-=ctr.x;c.position.z-=ctr.z});
+ return {g,size:box.getSize(new T.Vector3())}}
+async function texFor(T,c){let cv;try{cv=c&&typeof c.img==='string'&&c.img.startsWith('data:image/')?seamless(await loadImg(c.img)):plainFabric(c?.h||'#6b7094')}catch(e){cv=plainFabric(c?.h)}
+ const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
+function v3opts(s){const o=[];for(const m of sofaMats(s))(m.colors||[]).forEach((c,i)=>o.push({mid:m.id,ci:i,m,c}));return o}
+async function open3D(s){const opts=v3opts(s);
+ $('#v3d').innerHTML=`<div class="sheet" style="max-width:980px"><div class="shead"><div><span class="code">3D view</span><h2>${esc(s.name)}</h2></div><button class="close" type="button" data-a="v3x" aria-label="Close">×</button></div>
+ <div class="v3wrap" id="v3wrap"><p class="note" id="v3msg">Loading 3D…</p></div>
+ <div class="stw"><p class="chosen" id="v3name"></p>
+ ${opts.length?`<div class="pick">${opts.map(o=>`<button type="button" class="sw" data-v3="${esc(o.mid)}|${o.ci}" aria-label="${esc(o.m.name+' '+o.c.n)}"><span style="background:${cbg(o.c,o.m.type)}"></span><i>${esc(o.c.n)}</i></button>`).join('')}</div>`:'<p class="note">Link a material to this sofa to try its fabrics here.</p>'}
+ <div class="tools"><label class="rng">Pattern size<input type="range" id="v3tile" min="4" max="40" value="12"></label></div>
+ <p class="note">Drag to turn the sofa, pinch or scroll to zoom. Fabric texture comes from the scanned photo; colours on screen can differ a little from the real fabric.</p></div></div>`;
+ $('#v3d').classList.add('on');document.body.style.overflow='hidden';
+ let T=window.THREE;if(!T){try{await loadScript(THREE_URL);T=window.THREE}catch(e){}}
+ if(!T){$('#v3msg').textContent='The 3D view could not load. Check the internet connection.';return}
+ const wrap=$('#v3wrap');if(!wrap)return;wrap.innerHTML='';
+ let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){wrap.innerHTML='<p class="note">This device cannot show 3D.</p>';return}
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ wrap.appendChild(R.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.05,50);
+ sc.add(new T.HemisphereLight(0xffffff,0x3a3a5a,.75));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(2.5,4,3);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.radius=4;
+ Object.assign(dl.shadow.camera,{left:-3,right:3,top:3,bottom:-3});sc.add(dl);const fl=new T.DirectionalLight(0xbfc8ff,.35);fl.position.set(-3,2,-2);sc.add(fl);
+ const floor=new T.Mesh(new T.CircleGeometry(3,64),new T.ShadowMaterial({opacity:.45}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+ const ring=new T.Mesh(new T.RingGeometry(1.9,1.93,96),new T.MeshBasicMaterial({color:0xcbd5e1,transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=.002;sc.add(ring);
+ const fab=new T.MeshStandardMaterial({roughness:.92,metalness:0,color:0xffffff}),wood=new T.MeshStandardMaterial({color:0x2b1d14,roughness:.5});
+ const {g,size}=buildSofa(T,s,fab,wood);sc.add(g);ring.scale.setScalar(Math.max(size.x,size.z)/3.2+.2);
+ V={T,R,sc,cam,g,fab,dist:Math.max(size.x,size.z)*1.9+.8,ry:-.5,rx:.32,spin:true,raf:0,wrap,s};
+ const fit=()=>{const w=wrap.clientWidth,h=wrap.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();V.dist*=Math.max(1,.85/Math.max(.4,cam.aspect));V.ro=new ResizeObserver(fit);V.ro.observe(wrap);
+ const ptr=new Map();let last=null,pd=0;
+ R.domElement.addEventListener('pointerdown',e=>{R.domElement.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);V.spin=false;last=[e.clientX,e.clientY];pd=0});
+ R.domElement.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)V.dist=Math.max(1.2,Math.min(9,V.dist*pd/d));pd=d;return}
+  V.ry+=(e.clientX-last[0])*.01;V.rx=Math.max(.05,Math.min(1.2,V.rx+(e.clientY-last[1])*.006));last=[e.clientX,e.clientY]});
+ const up=e=>{ptr.delete(e.pointerId);pd=0;if(ptr.size===1)last=[...ptr.values()][0]};R.domElement.addEventListener('pointerup',up);R.domElement.addEventListener('pointercancel',up);
+ R.domElement.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(1.2,Math.min(9,V.dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const loop=()=>{if(!V)return;if(V.spin&&!still)V.ry+=.004;const y=.45;cam.position.set(Math.sin(V.ry)*Math.cos(V.rx)*V.dist,y+Math.sin(V.rx)*V.dist,Math.cos(V.ry)*Math.cos(V.rx)*V.dist);cam.lookAt(0,y*.8,0);R.render(sc,cam);V.raf=requestAnimationFrame(loop)};loop();
+ const first=sel&&sel.sid===s.id?opts.find(o=>o.mid===sel.mid&&o.ci===sel.ci):opts[0];await v3set(first||null)}
+async function v3set(o){if(!V)return;const {T,fab}=V;const t=await texFor(T,o?o.c:{h:V.s.color});if(!V)return;
+ if(fab.map)fab.map.dispose();fab.map=t;fab.bumpMap=t;fab.bumpScale=.006;v3tile();fab.needsUpdate=true;
+ document.querySelectorAll('[data-v3]').forEach(b=>b.setAttribute('aria-pressed',!!o&&b.dataset.v3===o.mid+'|'+o.ci));
+ $('#v3name').innerHTML=o?`Showing: <b>${esc(o.m.name)} · ${esc(o.c.n)}</b>`:'';if(o)sel={sid:V.s.id,mid:o.mid,ci:o.ci}}
+function v3tile(){if(!V||!V.fab.map)return;const cmv=+($('#v3tile')?.value||12),r=100/cmv;V.fab.map.repeat.set(r,r)}
+function close3D(){if(V){cancelAnimationFrame(V.raf);V.ro?.disconnect();V.fab.map?.dispose();V.R.dispose();V.R.forceContextLoss?.();V=null}$('#v3d').classList.remove('on');
+ const s=sofas.find(x=>x.id===openId);if(s&&$('#choose'))$('#choose').innerHTML=chooseHTML(s);if(!$('#detail').classList.contains('on'))document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-v3],[data-a=v3d],[data-a=v3x]');if(!t)return;
+ if(t.dataset.v3){const [mid,ci]=t.dataset.v3.split('|'),m=matOf(mid),c=(m?.colors||[])[+ci];if(c)v3set({mid,ci:+ci,m,c});return}
+ if(t.dataset.a==='v3x')close3D();else{const s=sofas.find(x=>x.id===openId);if(s)open3D(s)}});
+document.addEventListener('input',e=>{if(e.target.id==='v3tile')v3tile()});
+/* scan one fabric with the camera */
+document.addEventListener('change',async e=>{if(e.target.id!=='m-scan'||!e.target.files[0])return;const f=e.target.files[0];e.target.value='';
+ try{const im=await loadImg(URL.createObjectURL(f)),s=Math.min(im.naturalWidth,im.naturalHeight)*.6,c=document.createElement('canvas');c.width=c.height=220;
+  c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,220,220);const d=c.getContext('2d').getImageData(0,0,220,220).data;let R=0,G=0,B=0;
+  for(let i=0;i<d.length;i+=4){R+=d[i];G+=d[i+1];B+=d[i+2]}const n=d.length/4,hex='#'+[R,G,B].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('');
+  const rows=$('#crows');for(const r of [...rows.querySelectorAll('.crow')])if(!r.querySelector('.cn').value.trim()&&!r.dataset.img)r.remove();
+  rows.insertAdjacentHTML('beforeend',crow({n:nameOf(hex),h:hex,img:c.toDataURL('image/jpeg',.8)}));toast('Fabric scanned. Check the colour name, then Save material.')}
+ catch(err){toast('That photo could not be read')}});
+
+/* ---------- labels, promo price ---------- */
+const LABELS=['New','Best seller','Promo','In stock','Ready in 14 days'];
+const SHAPES=['Modern','Rounded arms','Track arms','Wing chair'];
+const promoOk=s=>+s.promo>0&&(+s.promo<+s.price||!+s.price);
+const salePrice=s=>promoOk(s)?+s.promo:+s.price||0;
+function priceHTML(s){return promoOk(s)&&+s.price?`<s class="was">${rm(s.price)}</s> <span class="promo">${rm(s.promo)}</span>`:rm(salePrice(s))}
+function labelsHTML(s,big){const l=(s.labels||[]).filter(x=>LABELS.includes(x));if(!l.length)return '';
+ return `<div class="lbls${big?' big':''}">${l.slice(0,big?5:2).map(x=>`<span class="lb lb-${LABELS.indexOf(x)}">${esc(x)}</span>`).join('')}</div>`}
+
+/* ---------- customer view ---------- */
+let showMode=false;try{showMode=localStorage.getItem('lm-show')==='1'}catch(e){}
+function applyShow(){document.body.classList.toggle('show',showMode);try{localStorage.setItem('lm-show',showMode?'1':'0')}catch(e){}
+ if(!$('#exitShow'))document.body.insertAdjacentHTML('beforeend','<button class="btn exitshow" id="exitShow" type="button" data-a="exitshow">Exit customer view</button>');
+ renderList();if(openId&&$('#detail').classList.contains('on'))openDetail(openId)}
+
+/* ---------- quotations ---------- */
+let quotes=[];
+const inClaude=!!window.claude?.use;
+async function putQ(q){const i=quotes.findIndex(x=>x.id===q.id);if(i<0)quotes.push(q);else quotes[i]=q;
+ if(local){keep('quotes',quotes);return}try{const {id,...r}=q;await db.doc('quotes/'+id).set(r)}catch(e){toast('Not saved: '+(e?.message||'error'))}}
+async function delQ(id){quotes=quotes.filter(x=>x.id!==id);if(local)keep('quotes',quotes);else{try{await db.doc('quotes/'+id).delete()}catch(e){toast('Not removed: '+(e?.message||'error'))}}}
+function nextNo(){const d=today().replace(/-/g,'');let n=1;while(quotes.some(q=>q.no==='Q'+d+'-'+String(n).padStart(2,'0')))n++;return 'Q'+d+'-'+String(n).padStart(2,'0')}
+function addDays(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+(+n||0));return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function qCalc(q){const sub=(+q.qty||1)*(+q.price||0),total=Math.max(0,sub-(+q.disc||0)+(+q.deliv||0));return {sub,total,dep:Math.round(total*(+q.dep||0))/100}}
+const rm2=n=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+function qText(q){const c=qCalc(q),L=[`*SEBUT HARGA ${q.no}*`,shop.name||'',`Tarikh: ${q.date}`,q.cust?`Kepada: ${q.cust}`:'','~',`*${q.sofa}*${q.code?' ('+q.code+')':''}`,q.item?`Material: ${q.item}`:'',q.size?`Saiz: ${q.size}`:'',
+ `${q.qty} x ${rm2(q.price)} = ${rm2(c.sub)}`,+q.disc?`Diskaun: -${rm2(q.disc)}`:'',+q.deliv?`Penghantaran: ${rm2(q.deliv)}`:'',`*JUMLAH: ${rm2(c.total)}*`,+q.dep?`Deposit ${q.dep}%: ${rm2(c.dep)}`:'',
+ q.lead?`Tempoh siap: ${q.lead} hari`:'',`Sah sehingga: ${addDays(q.date,q.valid)}`,q.notes?`Nota: ${q.notes}`:'','~',[shop.phone,shop.addr].filter(Boolean).join(' · ')];return L.filter(x=>x!=='').map(x=>x==='~'?'':x).join('\n').trim()}
+function qPaper(q){const c=qCalc(q);
+ return `<div class="paper"><div class="ph"><div><b>${esc(shop.name||'Lukman Morosa')}</b><span>${esc([shop.phone,shop.addr].filter(Boolean).join(' · '))}</span></div><div class="pt">SEBUT HARGA<span>${esc(q.no)}</span></div></div>
+ <div class="pg"><div><small>Kepada</small><b>${esc(q.cust||'—')}</b>${q.phone?`<span>${esc(q.phone)}</span>`:''}</div><div><small>Tarikh</small><b>${esc(q.date)}</b><span>Sah sehingga ${esc(addDays(q.date,q.valid))}</span></div></div>
+ <table class="pq"><tr><th>Item</th><th>Kuantiti</th><th>Harga</th><th>Jumlah</th></tr><tr><td><b>${esc(q.sofa)}</b>${q.code?` (${esc(q.code)})`:''}${q.item?`<br>${esc(q.item)}`:''}${q.size?`<br>${esc(q.size)}`:''}</td><td>${esc(q.qty)}</td><td>${rm2(q.price)}</td><td>${rm2(c.sub)}</td></tr></table>
+ <div class="ptot">${+q.disc?`<div><span>Diskaun</span><span>-${rm2(q.disc)}</span></div>`:''}${+q.deliv?`<div><span>Penghantaran</span><span>${rm2(q.deliv)}</span></div>`:''}<div class="grand"><span>JUMLAH</span><span>${rm2(c.total)}</span></div>${+q.dep?`<div><span>Deposit ${esc(q.dep)}%</span><span>${rm2(c.dep)}</span></div>`:''}</div>
+ ${q.lead||q.notes?`<p class="pn">${q.lead?`Tempoh siap: ${esc(q.lead)} hari. `:''}${esc(q.notes||'')}</p>`:''}</div>`}
+function qRead(){return {cust:$('#q-cust').value.trim(),phone:$('#q-phone').value.trim(),item:$('#q-item').value,qty:+$('#q-qty').value||1,price:+$('#q-price').value||0,disc:+$('#q-disc').value||0,deliv:+$('#q-deliv').value||0,dep:+$('#q-dep').value||0,valid:+$('#q-valid').value||14,lead:$('#q-lead').value.trim(),notes:$('#q-notes').value.trim()}}
+let Q=null;
+function openQuote(s,q0){const opts=sofaOpts(s),m=sel&&sel.sid===s.id?matOf(sel.mid):null,c=m?(m.colors||[])[sel.ci]:null,pre=q0?q0.item:m?m.name+(c?' · '+c.n:''):(opts[0]||'');
+ Q=q0?{...q0}:{id:uid(),no:nextNo(),date:today(),sid:s.id,sofa:s.name,code:s.code||'',size:s.w?`${s.w}×${s.d}×${s.h} cm`:'',qty:1,price:salePrice(s),disc:0,deliv:0,dep:50,valid:14,lead:s.lead||'',item:pre,cust:'',phone:'',notes:''};
+ const f=(id,l,v,type='text',x='')=>`<label>${l}<input id="${id}" type="${type}" value="${esc(v??'')}" ${x}></label>`;
+ $('#edit').innerHTML=`<div class="sheet" style="max-width:980px"><div class="shead"><div><span class="code">${esc(Q.no)}</span><h2>Quotation</h2></div><button class="close" type="button" data-a="qx" aria-label="Close">×</button></div>
+ <div class="qgrid"><form id="qform" class="form">
+ ${f('q-cust','Customer name',Q.cust)}${f('q-phone','Customer WhatsApp',Q.phone,'tel','inputmode="tel" placeholder="0123456789"')}
+ <label class="full">Material and colour<select id="q-item">${[...new Set([pre,...opts,'Other'])].filter(Boolean).map(o=>`<option${o===pre?' selected':''}>${esc(o)}</option>`).join('')}</select></label>
+ ${f('q-qty','Quantity',Q.qty,'number','min="1"')}${f('q-price','Price per unit (RM)',Q.price,'number','min="0" step="any"')}
+ ${f('q-disc','Discount (RM)',Q.disc,'number','min="0" step="any"')}${f('q-deliv','Delivery (RM)',Q.deliv,'number','min="0" step="any"')}
+ ${f('q-dep','Deposit (%)',Q.dep,'number','min="0" max="100"')}${f('q-valid','Valid for (days)',Q.valid,'number','min="1"')}
+ ${f('q-lead','Ready in (days)',Q.lead,'text')}
+ <label class="full">Notes<textarea id="q-notes" placeholder="Free delivery within Klang Valley">${esc(Q.notes)}</textarea></label></form>
+ <div><div id="qprev"></div></div></div>
+ <div class="ffoot">${q0?'<button class="btn danger" type="button" data-a="qdel">Delete</button>':''}<button class="btn" type="button" data-a="qcopy">Copy text</button>${inClaude?'':'<button class="btn" type="button" data-a="qimg">Share as image</button>'}<button class="btn" type="button" data-a="qsave">Save</button><button class="btn main" type="button" data-a="qwa">Save and send on WhatsApp</button></div></div>`;
+ $('#detail').classList.remove('on');$('#ask').classList.remove('on');$('#edit').classList.add('on');document.body.style.overflow='hidden';qUpd()}
+function qUpd(){if(!Q||!$('#qprev'))return;Object.assign(Q,qRead());$('#qprev').innerHTML=qPaper(Q)}
+function qFinal(){qUpd();const c=qCalc(Q);return {...Q,total:c.total,created:Q.created||Date.now()}}
+async function qImage(q){const c=qCalc(q),W=1080,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=1500;
+ x.fillStyle='#fff';x.fillRect(0,0,W,1500);x.fillStyle='#0b0f1a';x.fillRect(0,0,W,210);
+ x.fillStyle='#fff';x.font='700 48px Inter,Arial,sans-serif';x.fillText(shop.name||'Lukman Morosa',60,95);x.font='26px Inter,Arial,sans-serif';x.fillStyle='#cbd5e1';x.fillText([shop.phone,shop.addr].filter(Boolean).join('  ·  ').slice(0,70),60,145);
+ x.textAlign='right';x.fillStyle='#fff';x.font='700 34px Inter,Arial,sans-serif';x.fillText('SEBUT HARGA',W-60,95);x.font='28px Inter,Arial,sans-serif';x.fillStyle='#cbd5e1';x.fillText(q.no,W-60,140);x.textAlign='left';
+ let y=290;const row=(a,b,bold,size=30)=>{x.font=`${bold?'700 ':''}${size}px Inter,Arial,sans-serif`;x.fillStyle='#0b0f1a';x.fillText(a,60,y);x.textAlign='right';x.fillText(b,W-60,y);x.textAlign='left';y+=size+22};
+ x.fillStyle='#64748b';x.font='24px Inter,Arial,sans-serif';x.fillText('Kepada',60,y-40);x.fillText('Tarikh',640,y-40);
+ x.fillStyle='#0b0f1a';x.font='700 32px Inter,Arial,sans-serif';x.fillText(q.cust||'—',60,y);x.fillText(q.date,640,y);y+=40;x.font='24px Inter,Arial,sans-serif';x.fillStyle='#475569';x.fillText(q.phone||'',60,y);x.fillText('Sah sehingga '+addDays(q.date,q.valid),640,y);y+=60;
+ const s=sofas.find(z=>z.id===q.sid),src=s&&imgSrc(s);
+ if(src){try{const im=await loadImg(src),k=Math.min(420/im.width,300/im.height);x.drawImage(im,(W-im.width*k)/2,y,im.width*k,im.height*k);y+=im.height*k+30}catch(e){}}
+ x.fillStyle='#e2e8f0';x.fillRect(60,y,W-120,2);y+=60;
+ row(q.sofa+(q.code?' ('+q.code+')':''),'',true,36);if(q.item)row(q.item,'',false,28);if(q.size)row('Saiz '+q.size,'',false,28);
+ row(`${q.qty} x ${rm2(q.price)}`,rm2(c.sub),false,30);if(+q.disc)row('Diskaun','-'+rm2(q.disc));if(+q.deliv)row('Penghantaran',rm2(q.deliv));
+ x.fillStyle='#e2e8f0';x.fillRect(60,y-20,W-120,2);y+=30;row('JUMLAH',rm2(c.total),true,44);if(+q.dep)row(`Deposit ${q.dep}%`,rm2(c.dep));
+ y+=10;x.font='26px Inter,Arial,sans-serif';x.fillStyle='#475569';for(const t of [q.lead?`Tempoh siap: ${q.lead} hari`:'',q.notes||''].filter(Boolean)){x.fillText(t.slice(0,80),60,y);y+=40}
+ const out=document.createElement('canvas');out.width=W;out.height=Math.min(1500,y+60);out.getContext('2d').drawImage(cv,0,0);return out}
+async function qShareImg(q){const cv=await qImage(q),blob=await new Promise(ok=>cv.toBlob(ok,'image/png')),file=new File([blob],q.no+'.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:q.no});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=q.no+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function openQuotes(){const list=[...quotes].sort((a,b)=>(b.created||0)-(a.created||0));
+ $('#ask').innerHTML=`<div class="confirm" style="max-width:640px"><h2>Quotations</h2>${list.length?`<div class="qlist">${list.map(q=>`<button type="button" class="qrow" data-q="${esc(q.id)}"><span><b>${esc(q.no)}</b> · ${esc(q.date)}</span><span>${esc(q.cust||'—')} · ${esc(q.sofa)}</span><b>${rm2(q.total)}</b></button>`).join('')}</div>`:'<p>No quotations yet. Open a sofa and tap Make quotation.</p>'}
+ <div class="ffoot" style="padding:0;margin-top:16px"><button class="btn ghost" type="button" data-a="no">Close</button></div></div>`;$('#ask').classList.add('on');document.body.style.overflow='hidden'}
+
+/* ---------- statistics ---------- */
+function openStats(){const units=sofas.reduce((a,s)=>a+units1(s),0),open=sofas.reduce((a,s)=>a+(s.orders||[]).filter(o=>o.status!=='Delivered').reduce((b,o)=>b+(+o.qty||0),0),0);
+ const best=[...sofas].sort((a,b)=>units1(b)-units1(a))[0],col={};sofas.forEach(s=>(s.orders||[]).forEach(o=>{col[o.colour||'Other']=(col[o.colour||'Other']||0)+(+o.qty||0)}));
+ const topc=Object.entries(col).sort((a,b)=>b[1]-a[1])[0],m0=today().slice(0,7),qm=quotes.filter(q=>String(q.date).startsWith(m0));
+ const cards=[[sofas.filter(s=>s.status!=='Discontinued').length,'Active models'],[materials.length,'Materials'],[units,'Units ordered'],[open,'Units in production'],[best&&units1(best)?best.name:'—','Best seller'],[topc?topc[0]:'—','Most ordered colour'],[qm.length,'Quotations this month'],[rm(qm.reduce((a,q)=>a+(+q.total||0),0)),'Quoted this month']];
+ $('#ask').innerHTML=`<div class="confirm" style="max-width:640px"><h2>Statistics</h2><div class="stats">${cards.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="ffoot" style="padding:0;margin-top:16px"><button class="btn ghost" type="button" data-a="no">Close</button></div></div>`;$('#ask').classList.add('on')}
+function units1(s){return (s.orders||[]).reduce((a,o)=>a+(+o.qty||0),0)}
+
+/* ---------- menu items shared by both versions ---------- */
+function menuItems(){return `<button class="btn main" type="button" data-a="showon">Customer view</button><button class="btn" type="button" data-a="quotes">Quotations</button><button class="btn" type="button" data-a="stats">Statistics</button><button class="btn" type="button" data-a="shop">Shop settings</button><button class="btn" type="button" data-a="lang">${lang==='ms'?'English':'Bahasa Melayu'}</button>`}
+
+/* ---------- Bahasa Melayu ---------- */
+let lang='en';try{lang=localStorage.getItem('lm-lang')||'en'}catch(e){}
+const MS={'Sofas':'Sofa','Materials':'Material','Slide':'Slaid','All':'Semua','Search model, code, material…':'Cari model, kod, material…','Search material, colour, supplier…':'Cari material, warna, pembekal…',
+ 'Material and colour':'Material dan warna','View in 3D':'Lihat dalam 3D','About this material':'Tentang material ini','Tap a colour to choose it.':'Tekan warna untuk pilih.','Chosen:':'Dipilih:','Ask on WhatsApp':'Tanya di WhatsApp',
+ 'Opens WhatsApp with the sofa, material and colour filled in.':'Buka WhatsApp dengan sofa, material dan warna siap diisi.','Size':'Saiz','Build':'Binaan','Spec sheet':'Spesifikasi','Category':'Kategori','Seats':'Tempat duduk','Size (W×D×H)':'Saiz (L×D×T)',
+ 'Seat height':'Tinggi tempat duduk','Upholstery':'Kain','Frame':'Rangka','Foam':'Span','Legs':'Kaki','Lead time':'Tempoh siap','Status':'Status','What customers usually order':'Warna paling popular','Customer orders':'Order pelanggan',
+ 'Date':'Tarikh','Customer':'Pelanggan','Colour':'Warna','Qty':'Kuantiti','Stage':'Peringkat','Add order':'Tambah order','Remove':'Buang','Wall space at home (cm)':'Ruang dinding di rumah (cm)','Checks the sofa width plus 10 cm on each side.':'Semak lebar sofa campur 10 cm setiap sisi.',
+ 'Front':'Depan','Side':'Sisi','Colours offered':'Warna yang ada','Colours':'Warna','Used on':'Digunakan pada','Material':'Material','Type':'Jenis','Code':'Kod','Supplier':'Pembekal','Price per metre':'Harga semeter','Care':'Penjagaan','Good for':'Sesuai untuk',
+ 'Easy to clean':'Mudah dicuci','Pet friendly':'Mesra haiwan','Kid friendly':'Mesra kanak-kanak','Water resistant':'Kalis air','Stain resistant':'Kalis kotoran','Soft touch':'Lembut','Breathable':'Tidak panas','Heavy duty':'Tahan lasak',
+ 'Pattern size':'Saiz corak','3D view':'Paparan 3D','Showing:':'Dipaparkan:','New':'Baru','Best seller':'Paling laris','Promo':'Promosi','In stock':'Stok ada','Ready in 14 days':'Siap 14 hari','Customer view':'Paparan pelanggan','Exit customer view':'Keluar paparan pelanggan',
+ 'Quotations':'Sebut harga','Quotation':'Sebut harga','Make quotation':'Buat sebut harga','Statistics':'Statistik','Shop settings':'Tetapan kedai','Download backup':'Muat turun backup','Restore from backup':'Pulihkan dari backup','Close':'Tutup','Cancel':'Batal','Save':'Simpan',
+ 'Save sofa':'Simpan sofa','Save material':'Simpan material','Keep':'Kekalkan','Delete':'Padam','Copy text':'Salin teks','Share as image':'Kongsi sebagai gambar','Save and send on WhatsApp':'Simpan dan hantar di WhatsApp','Customer name':'Nama pelanggan','Customer WhatsApp':'WhatsApp pelanggan',
+ 'Quantity':'Kuantiti','Price per unit (RM)':'Harga seunit (RM)','Discount (RM)':'Diskaun (RM)','Delivery (RM)':'Penghantaran (RM)','Deposit (%)':'Deposit (%)','Valid for (days)':'Sah untuk (hari)','Ready in (days)':'Siap dalam (hari)','Notes':'Nota',
+ 'Active models':'Model aktif','Units ordered':'Unit dijual','Units in production':'Unit dalam production','Most ordered colour':'Warna paling banyak diorder','Quotations this month':'Sebut harga bulan ini','Quoted this month':'Nilai sebut harga bulan ini',
+ 'Model name':'Nama model','Model code':'Kod model','Price (RM)':'Harga (RM)','Width (cm)':'Lebar (cm)','Depth (cm)':'Dalam (cm)','Height (cm)':'Tinggi (cm)','Seat height (cm)':'Tinggi tempat duduk (cm)','Upholstery material':'Material kain','Foam / density':'Span / ketumpatan',
+ 'Lead time (days)':'Tempoh siap (hari)','Other colours (comma separated)':'Warna lain (pisah dengan koma)','Drawing colour':'Warna lukisan','Description':'Penerangan','Promo price (RM)':'Harga promosi (RM)','3D shape':'Bentuk 3D','Labels':'Label','Photo':'Gambar',
+ 'Materials this sofa comes in':'Material untuk sofa ini','Remove background':'Buang background','Remove photo':'Buang gambar','New sofa':'Sofa baru','New material':'Material baru','Name':'Nama','Price per metre (RM)':'Harga semeter (RM)','Description for customers':'Penerangan untuk pelanggan',
+ '+ Add colour':'+ Tambah warna','Scan one fabric (camera)':'Scan satu kain (kamera)','Pick colours from a photo':'Ambil warna dari gambar','Photo of the material':'Gambar material','Shop name':'Nama kedai','WhatsApp number':'Nombor WhatsApp','Phone':'Telefon','Address':'Alamat','Opening hours':'Waktu buka',
+ 'Photo studio':'Studio gambar','Erase':'Padam','Restore':'Pulihkan','Brush':'Berus','Undo':'Undur','Auto remove':'Buang automatik','Remove by colour':'Buang ikut warna','Colour tolerance':'Toleransi warna','Keep background':'Kekalkan background','Use this photo':'Guna gambar ini',
+ 'Tap each colour':'Tekan setiap warna','Square size':'Saiz kotak','Add colours':'Tambah warna','The catalog is empty':'Katalog kosong','No materials yet':'Belum ada material','Load example sofas':'Muat contoh sofa','Load example materials':'Muat contoh material','+ Add material':'+ Tambah material','+ Add sofa':'+ Tambah sofa',
+ 'Prototype':'Prototaip','Discontinued':'Dihentikan','Active':'Aktif','Language':'Bahasa'};
+const MSR=[[/^(\d+) of (\d+)$/,'$1 daripada $2'],[/^Quotation (\S+) saved$/,'Sebut harga $1 disimpan'],[/^Quotation copied$/,'Sebut harga disalin'],[/^Quotation deleted$/,'Sebut harga dipadam'],[/^Saved on this device only\. Last backup: (.+)\.$/,'Disimpan dalam peranti ini sahaja. Backup terakhir: $1.'],[/^Back up now$/,'Backup sekarang'],[/^(\d+) colours$/,'$1 warna'],[/^Used on (\d+) sofas?$/,'Digunakan pada $1 sofa'],[/^(\d+) ordered$/,'$1 dijual'],[/^Width (.+) cm$/,'Lebar $1 cm'],[/^Depth (.+) cm$/,'Dalam $1 cm'],[/^H (.+) cm$/,'T $1 cm'],[/^Seat (.+) cm$/,'Duduk $1 cm'],[/^Edit (.+)$/,'Edit $1'],[/^Add (\d+) colours?$/,'Tambah $1 warna']];
+const orig=new WeakMap();
+function trText(t){const k=t.trim();if(!k)return null;if(MS[k])return t.replace(k,MS[k]);for(const [r,v] of MSR)if(r.test(k))return t.replace(k,k.replace(r,v));return null}
+function trNode(root){if(lang!=='ms')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&!n.parentNode.closest?.('.ndt')?1:2});
+ const todo=[];let n;while(n=w.nextNode())todo.push(n);for(const t of todo){const v=trText(t.nodeValue);if(v&&v!==t.nodeValue){if(!orig.has(t))orig.set(t,t.nodeValue);t.nodeValue=v}}
+ if(root.querySelectorAll)for(const i of root.querySelectorAll('[placeholder]')){const p=i.getAttribute('placeholder');if(MS[p]){i.dataset.ph=p;i.setAttribute('placeholder',MS[p])}}}
+const trObs=new MutationObserver(ms=>{if(lang!=='ms')return;for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===1)trNode(a);else if(a.nodeType===3&&a.parentNode)trNode(a.parentNode)}});
+trObs.observe(document.body,{childList:true,subtree:true});
+function setLang(l){lang=l;try{localStorage.setItem('lm-lang',l)}catch(e){}document.documentElement.lang=l==='ms'?'ms':'en';
+ if(l==='en'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}for(const i of document.querySelectorAll('[data-ph]')){i.setAttribute('placeholder',i.dataset.ph);delete i.dataset.ph}}
+ renderTabs();renderList();trNode(document.body)}
+
+/* ---------- backup reminder (device-only storage) ---------- */
+function backupNote(){const m=$('#mode');if(!m||!local||typeof idb==='undefined')return;let t=0;try{t=+localStorage.getItem('lm-lastbackup')||0}catch(e){}
+ const d=t?Math.floor((Date.now()-t)/864e5):null,due=sofas.length&&(d===null||d>=7);
+ m.className='note'+(due?' warn':'');m.innerHTML=`Saved on this device only. Last backup: ${d===null?'never':d===0?'today':d+' day'+(d>1?'s':'')+' ago'}.${due?' <button class="linkbtn" type="button" data-a="backup">Back up now</button>':''}`}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a],[data-q]');if(!t)return;
+ if(t.dataset.q){const q=quotes.find(x=>x.id===t.dataset.q),s=q&&(sofas.find(x=>x.id===q.sid)||{id:q.sid,name:q.sofa,code:q.code});if(q)openQuote(s,q);return}
+ const a=t.dataset.a;
+ if(a==='showon'){showMode=true;$('#ask').classList.remove('on');document.body.style.overflow='';applyShow()}
+ else if(a==='exitshow'){showMode=false;applyShow()}
+ else if(a==='quotes')openQuotes();
+ else if(a==='stats')openStats();
+ else if(a==='lang'){$('#ask').classList.remove('on');document.body.style.overflow='';setLang(lang==='ms'?'en':'ms')}
+ else if(a==='quote'){const s=sofas.find(x=>x.id===openId);if(s)openQuote(s)}
+ else if(a==='qx'){$('#edit').classList.remove('on');const s=sofas.find(x=>x.id===Q?.sid);Q=null;if(s&&openId===s.id)openDetail(s.id);else closeAll()}
+ else if(a==='qsave'&&Q){const q=qFinal();await putQ(q);Q.created=q.created;toast('Quotation '+q.no+' saved')}
+ else if(a==='qcopy'&&Q){const q=qFinal();try{await navigator.clipboard.writeText(qText(q));toast('Quotation copied')}catch(err){toast('Copy is not allowed here')}}
+ else if(a==='qwa'&&Q){const q=qFinal();await putQ(q);Q.created=q.created;const n=waNum(q.phone);window.open(`https://wa.me/${n.length>=10?n:''}?text=${encodeURIComponent(qText(q))}`,'_blank','noopener');toast('Quotation '+q.no+' saved')}
+ else if(a==='qimg'&&Q){const q=qFinal();await putQ(q);Q.created=q.created;qShareImg(q)}
+ else if(a==='qdel'&&Q){await delQ(Q.id);$('#edit').classList.remove('on');Q=null;closeAll();toast('Quotation deleted')}
+ else if(a==='backup'){try{localStorage.setItem('lm-lastbackup',Date.now())}catch(_){}setTimeout(backupNote,100)}
+});
+document.addEventListener('input',e=>{if(e.target.closest?.('#qform'))qUpd()});
+document.addEventListener('change',e=>{if(e.target.id==='q-item')qUpd()});
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a],[data-id],[data-c],[data-rmo],[data-v],[data-fi],[data-tool]');if(!t)return;
+ if(t.dataset.tool){if(St){St.tool=t.dataset.tool;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b===t))}return}
+ if(t.dataset.fi!==undefined){if(dragged)return;hold=Date.now();const i=+t.dataset.fi;if(i===cur)openDetail(shown[i].id);else go(i);return}
+ if(t.dataset.v){view=t.dataset.v;try{localStorage.setItem('lm-view',view)}catch(_){}renderViews();renderList();return}
+ if(t.dataset.id&&t.classList.contains('card'))return openDetail(t.dataset.id);
+ if(t.dataset.c){if(tab==='mats')mcat=t.dataset.c;else cat=t.dataset.c;renderCats();renderList();return}
+ if(t.dataset.rmo){const s=sofas.find(x=>x.id===openId);put({...s,orders:(s.orders||[]).filter(o=>o.id!==t.dataset.rmo)});return}
+ const a=t.dataset.a,s=sofas.find(x=>x.id===openId);
+ if(a==='open'){shown[cur]&&openDetail(shown[cur].id);return}
+ if(a==='prev'||a==='next'){hold=Date.now();slide(a==='next'?1:-1);return}
+ if(a==='add')openEdit();
+ else if(a==='seed'){for(const x of SAMPLE)await put({...x,id:uid(),created:Date.now(),orders:x.orders.map(o=>({...o,id:uid()}))})}
+ else if(a==='close')closeAll();
+ else if(a==='edit'&&s){$('#detail').classList.remove('on');openEdit(s)}
+ else if(a==='xedit'){$('#edit').classList.remove('on');if(editing){openDetail(editing.id)}else closeAll()}
+ else if(a==='noimg'){pendingImg='';setThumb()}
+ else if(a==='recut'){const u=imgSrc({img:pendingImg});if(u)openStudio(u,false)}
+ else if(a==='stx'||a==='skeep')studioKeep();
+ else if(a==='ssave')studioSave();
+ else if(a==='sai'&&St&&!St.busy)runAI();
+ else if(a==='scol'&&St&&!St.busy)runColour();
+ else if(a==='sundo'&&St&&St.hist.length){St.mctx.putImageData(St.hist.pop(),0,0);sDraw()}
+ else if(a==='del'&&s){$('#ask').innerHTML=`<div class="confirm"><h2>Remove ${esc(s.name)}?</h2><p>The model and its ${(s.orders||[]).length} orders leave the catalog. You can undo for a few seconds.</p><div class="ffoot" style="padding:0"><button class="btn ghost" type="button" data-a="no">Keep</button><button class="btn main" type="button" data-a="yes">Remove</button></div></div>`;$('#ask').classList.add('on')}
+ else if(a==='no')$('#ask').classList.remove('on');
+ else if(a==='yes'){const id=openId;closeAll();del(id)}
+});
+$('#addBtn').onclick=()=>tab==='mats'?openMEdit():openEdit();
+$('#q').oninput=e=>{q=e.target.value;renderList()};
+$('#undo').onclick=()=>{if(lastDeleted){put(lastDeleted);lastDeleted=null;$('#toast').classList.remove('on')}};
+document.addEventListener('change',e=>{
+ if(e.target.id==='f-img'&&e.target.files[0]){handleImg(e.target.files[0]);e.target.value=''}
+ if(e.target.dataset.o){const s=sofas.find(x=>x.id===openId);put({...s,orders:s.orders.map(o=>o.id===e.target.dataset.o?{...o,status:e.target.value}:o)})}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='sform'){const o={...(editing||{id:uid(),created:Date.now(),orders:[]})};
+  for(const [k,,t] of F){const v=$('#f-'+k).value.trim();o[k]=t==='number'?(v===''?'':Number(v)):v}
+  o.mats=[...document.querySelectorAll('#sform [name=mat]:checked')].map(x=>x.value);o.labels=[...document.querySelectorAll('#sform [name=lbl]:checked')].map(x=>x.value);o.img=pendingImg;$('#edit').classList.remove('on');put(o);openDetail(o.id)}
+ if(e.target.id==='oform'){const s=sofas.find(x=>x.id===openId);
+  put({...s,orders:[...(s.orders||[]),{id:uid(),customer:$('#oc').value.trim(),colour:$('#ocol').value,qty:Number($('#oq').value)||1,date:$('#od').value||today(),status:'New',at:Date.now()}]})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#v3d').classList.contains('on'))close3D();else if($('#picker').classList.contains('on')){$('#picker').classList.remove('on');Pk=null}else if($('#studio').classList.contains('on')){if(St&&!St.busy)studioKeep()}else if($('#ask').classList.contains('on')){if(!$('#login'))$('#ask').classList.remove('on')}else if($('#edit').classList.contains('on'))($('#edit [data-a=xedit]')||$('#edit [data-a=mx]')||$('#edit [data-a=qx]'))?.click();else closeAll()}
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!document.querySelector('.ov.on')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){hold=Date.now();slide(e.key==='ArrowRight'?1:-1)}});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#sofa-(.+)$/);if(m)openDetail(m[1])});
+
+/* ---------- install, menu, backup ---------- */
+let deferred=null,auth=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ib=document.createElement('button');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)ib.hidden=false});
+window.addEventListener('appinstalled',()=>{ib.hidden=true;toast('Lukman Morosa is installed')});
+if(ios&&!standalone)ib.hidden=false;
+function sheet(title,body){$('#ask').innerHTML=`<div class="confirm"><h2>${title}</h2>${body}<div class="ffoot" style="padding:0;margin-top:16px"><button class="btn ghost" type="button" data-a="no">Close</button></div></div>`;$('#ask').classList.add('on')}
+ib.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')ib.hidden=true}
+ else if(ios)sheet('Install on iPhone','<p>1. Open this page in <b>Safari</b>.</p><p>2. Tap the <b>Share</b> button (square with an arrow).</p><p>3. Choose <b>Add to Home Screen</b>, then <b>Add</b>.</p>');
+ else sheet('Install','<p>Open the browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>')};
+$('#menuBtn').onclick=()=>{$('#ask').innerHTML=`<div class="confirm"><h2>Menu</h2>
+ <p>${local?'Catalog is saved on this device only.':'Signed in as '+esc(auth?.currentUser?.email||'')+'. Catalog is shared online.'}</p>
+ <div style="display:grid;gap:10px">${!standalone&&(deferred||ios)?'<button class="btn main" type="button" data-a="install">Install app</button>':''}${menuItems()}<button class="btn" type="button" data-a="backup">Download backup</button>
+ <label class="btn" style="justify-content:center;color:var(--ink);font-size:16px">Restore from backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
+ ${!local?'<button class="btn danger" type="button" data-a="signout">Sign out</button>':''}</div>
+ <div class="ffoot" style="padding:0;margin-top:16px"><button class="btn ghost" type="button" data-a="no">Close</button></div></div>`;$('#ask').classList.add('on')};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;
+ if(a==='backup'){const b=new Blob([JSON.stringify({app:'lukman-morosa',version:3,saved:new Date().toString(),sofas,materials,shop,quotes},null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='lukman-morosa-backup-'+today()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}
+ if(a==='install'){$('#ask').classList.remove('on');ib.onclick()}
+ if(a==='signout'){auth?.signOut();$('#ask').classList.remove('on')}});
+document.addEventListener('change',async e=>{if(e.target.id!=='restore'||!e.target.files[0])return;
+ try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.sofas))throw new Error('not a Lukman Morosa backup');
+  for(const x of d.materials||[])if(x&&x.id&&x.name)await putM(x);if(d.shop&&typeof d.shop==='object')await putShop(d.shop);
+  for(const x of d.quotes||[])if(x&&x.id&&x.no)await putQ(x);
+  for(const x of d.sofas)if(x&&x.id&&x.name)await put(x);$('#ask').classList.remove('on');toast(d.sofas.length+' sofas restored')}
+ catch(err){toast('Restore failed: '+err.message)}});
+
+/* ---------- boot ---------- */
+async function goLocal(){local=true;loaded=true;clearTimeout(timer);
+ try{sofas=(await idb.get('sofas'))||JSON.parse(localStorage.getItem('lm-sofas')||'[]')}catch(e){try{sofas=JSON.parse(localStorage.getItem('lm-sofas')||'[]')}catch(_){sofas=[]}}
+ materials=await loadKeep('materials',[]);shop=await loadKeep('shop',{});quotes=await loadKeep('quotes',[]);
+ afterLoad();backupNote()}
+function afterLoad(){renderList();const m=location.hash.match(/^#sofa-(.+)$/);if(m&&!openId)openDetail(m[1])}
+queueMicrotask(()=>{if(showMode)applyShow();if(lang==='ms')setLang('ms')});
+renderCats();renderViews();renderList();
+let hold=0,dragged=false,sx=null;
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('#stage')){sx=e.clientX;dragged=false}});
+document.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){dragged=true;hold=Date.now();slide(dx<0?1:-1);setTimeout(()=>dragged=false,50)}});
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+['pointerdown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest?.('#stage'))hold=Date.now()},{passive:true}));
+document.addEventListener('pointerover',e=>{if(e.target.closest?.('#stage'))hold=Date.now()});
+const auto=setInterval(()=>{if(view!=='slide'||still.matches||document.hidden||document.querySelector('.ov.on')||Date.now()-hold<8000)return;slide(1)},4000);
+const timer=setTimeout(()=>{if(!loaded){$('#mode').textContent='The catalog is taking long to load. Check your connection.';$('#mode').className='note warn'}},10000);
+const FB='https://www.gstatic.com/firebasejs/10.12.2/';
+function showLogin(msg){$('#ask').innerHTML=`<div class="confirm"><h2>Sign in</h2><p>Use the email and password set up for Lukman Morosa.</p>
+ <form id="login" style="display:grid;gap:10px"><label>Email<input id="lem" type="email" autocomplete="username" required></label><label>Password<input id="lpw" type="password" autocomplete="current-password" required></label>
+ <p class="note warn" id="lmsg">${esc(msg||'')}</p><button class="btn main" type="submit">Sign in</button></form></div>`;$('#ask').classList.add('on');$('#lem').focus()}
+document.addEventListener('submit',async e=>{if(e.target.id!=='login')return;e.preventDefault();$('#lmsg').textContent='Signing in…';
+ try{await auth.signInWithEmailAndPassword($('#lem').value.trim(),$('#lpw').value)}catch(err){$('#lmsg').textContent=err.code==='auth/network-request-failed'?'No internet connection.':'Wrong email or password.'}});
+let unsub=null,extra=[];
+(async()=>{
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const cfg=window.FIREBASE_CONFIG;
+ if(!cfg||!cfg.apiKey){goLocal();return}
+ try{for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await loadScript(FB+f)}
+ catch(e){$('#mode').textContent='Online catalog could not load. Showing the copy saved on this device.';goLocal();return}
+ firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
+ try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
+ auth.onAuthStateChanged(u=>{
+  if(unsub){unsub();unsub=null}for(const f of extra)f();extra=[];
+  if(!u){clearTimeout(timer);loaded=false;sofas=[];renderList();$('#mode').textContent='';showLogin();return}
+  if($('#login'))$('#ask').classList.remove('on');
+  $('#mode').textContent='Loading catalog…';$('#mode').className='note';
+  extra.push(db.collection('materials').onSnapshot(sn=>{materials=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));renderAll()},()=>{}));
+  extra.push(db.collection('quotes').onSnapshot(sn=>{quotes=sn.docs.map(d=>({...d.data(),id:d.id}))},()=>{}));
+  extra.push(db.doc('settings/shop').onSnapshot(sn=>{shop=sn.exists?{...sn.data()}:{};if(openId)renderAll()},()=>{}));
+  unsub=db.collection('sofas').onSnapshot({includeMetadataChanges:false},snap=>{
+   clearTimeout(timer);loaded=true;$('#mode').textContent=snap.metadata.fromCache?'Offline: showing the last saved catalog.':'';
+   sofas=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));
+   if(!openId)afterLoad();else refresh()},
+   err=>{clearTimeout(timer);$('#mode').textContent='Could not load the catalog: '+(err?.message||'error');$('#mode').className='note warn'})})
+})();
+}
+</script>
+</body>
+</html>
