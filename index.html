@@ -277,6 +277,15 @@ body.show .exitshow{display:inline-flex}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff0a}.stat b{display:block;font:700 clamp(17px,4vw,24px) Orbitron,sans-serif;overflow-wrap:anywhere}.stat span{font-size:12px;opacity:.7}
 .linkbtn{background:none;border:0;color:var(--ice);text-decoration:underline;padding:0;font:inherit;cursor:pointer}
 .qbtn{margin-top:12px}
+.cgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;max-width:720px;margin:10px 0 14px}
+@media(max-width:600px){.cgrid{grid-template-columns:1fr 1fr}.cgrid label:first-child{grid-column:1/-1}}
+.ctab{width:100%;max-width:720px;border-collapse:collapse}.ctab td{padding:8px 4px;border-bottom:1px solid var(--line)}.ctab td:last-child{text-align:right;white-space:nowrap}
+.ctot td{font-weight:700;border-top:1px solid #ffffff55}.cprofit td{font-weight:800;font-size:1.1em}
+.good td,.qcost.good{color:#7dffa8}.mid td,.qcost.mid{color:var(--gold)}.bad td,.qcost.bad{color:#ff8fb1}
+.mbar{position:relative;max-width:720px;height:30px;border-radius:999px;background:#ffffff14;overflow:hidden;margin:12px 0 6px}.mbar div{height:100%;background:currentColor;opacity:.35}.mbar b{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#fff}
+.mbar.good{color:#7dffa8}.mbar.mid{color:var(--gold)}.mbar.bad{color:#ff8fb1}
+.fhead{grid-column:1/-1;margin:14px 0 0;font:700 15px Orbitron,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+body.show .fhead,body.show .qcost{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -433,12 +442,12 @@ function openDetail(id){const s=sofas.find(x=>x.id===id);if(!s)return;openId=id;
  <form class="oform" id="oform"><label>Customer<input id="oc" required></label>
  <label>Colour<select id="ocol">${[...sofaOpts(s),'Other'].map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
  <label>Qty<input id="oq" type="number" min="1" value="1"></label><label>Date<input id="od" type="date" value="${today()}"></label>
- <button class="btn main" type="submit">Add order</button></form></div></div>`;
+ <button class="btn main" type="submit">Add order</button></form></div>${costSec(s)}</div>`;
  $('#detail').classList.add('on');document.body.style.overflow='hidden'}
 function closeAll(){if(V)close3D();for(const o of document.querySelectorAll('.ov'))o.classList.remove('on');document.body.style.overflow='';openId=null;openMid=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 
 /* ---------- edit form ---------- */
-const F=[['name','Model name','text',1],['code','Model code','text'],['category','Category','cat'],['status','Status','stat'],['seats','Seats','number'],['price','Price (RM)','number'],['promo','Promo price (RM)','number'],['w','Width (cm)','number'],['d','Depth (cm)','number'],['h','Height (cm)','number'],['seatH','Seat height (cm)','number'],['material','Upholstery material','text'],['frame','Frame','text'],['foam','Foam / density','text'],['legs','Legs','text'],['lead','Lead time (days)','number'],['colours','Other colours (comma separated)','text'],['color','Drawing colour','color'],['shape','3D shape','shape'],['desc','Description','area']];
+const F=[['name','Model name','text',1],['code','Model code','text'],['category','Category','cat'],['status','Status','stat'],['seats','Seats','number'],['price','Price (RM)','number'],['promo','Promo price (RM)','number'],['w','Width (cm)','number'],['d','Depth (cm)','number'],['h','Height (cm)','number'],['seatH','Seat height (cm)','number'],['material','Upholstery material','text'],['frame','Frame','text'],['foam','Foam / density','text'],['legs','Legs','text'],['lead','Lead time (days)','number'],['colours','Other colours (comma separated)','text'],['color','Drawing colour','color'],['shape','3D shape','shape'],['desc','Description','area'],['_cost','Cost (only you see this)','head'],['fabricM','Fabric needed (metres)','number'],['costFoam','Foam (RM)','number'],['costFrame','Frame / wood (RM)','number'],['costLegs','Legs and accessories (RM)','number'],['costLabour','Labour (RM)','number'],['costOther','Other costs (RM)','number']];
 function openEdit(s){editing=s||null;pendingImg=s?s.img||'':'';const v=s||{category:'3-seater',status:'Active',seats:3,color:'#6b7cc4'};
  $('#edit').innerHTML=`<div class="sheet" style="max-width:820px"><div class="shead"><h2>${s?'Edit '+esc(s.name):'New sofa'}</h2><button class="close" type="button" data-a="xedit" aria-label="Close">×</button></div>
  <form id="sform"><div class="form">
@@ -447,6 +456,7 @@ function openEdit(s){editing=s||null;pendingImg=s?s.img||'':'';const v=s||{categ
   if(t==='cat')return `<label>${l}<select id="${id}">${CATS.map(c=>`<option${c===v[k]?' selected':''}>${c}</option>`).join('')}</select></label>`;
   if(t==='stat')return `<label>${l}<select id="${id}">${STAT.map(c=>`<option${c===v[k]?' selected':''}>${c}</option>`).join('')}</select></label>`;
   if(t==='shape')return `<label>${l}<select id="${id}">${SHAPES.map(c=>`<option${c===(v[k]||'Modern')?' selected':''}>${c}</option>`).join('')}</select></label>`;
+  if(t==='head')return `<h4 class="fhead">${l}</h4>`;
   if(t==='area')return `<label class="full">${l}<textarea id="${id}">${val}</textarea></label>`;
   return `<label${k==='colours'?' class="full"':''}>${l}<input id="${id}" type="${t}" value="${val}"${r?' required':''}${t==='number'?' min="0" step="any"':''}></label>`}).join('')}
  <fieldset class="full fs"><legend>Materials this sofa comes in</legend>${materials.length?materials.map(m=>`<label class="tick"><input type="checkbox" name="mat" value="${esc(m.id)}"${(v.mats||[]).includes(m.id)?' checked':''}>${esc(m.name)}</label>`).join(''):'<span class="note">No materials yet. Add them in the Materials tab.</span>'}</fieldset>
@@ -636,6 +646,9 @@ function openShop(){const v=shop||{};
  <label>Phone<input id="sh-phone" type="tel" value="${esc(v.phone||'')}"></label>
  <label class="full">Address<textarea id="sh-addr">${esc(v.addr||'')}</textarea></label>
  <label class="full">Opening hours<input id="sh-hours" value="${esc(v.hours||'')}" placeholder="Mon to Sat, 9am to 6pm"></label>
+ <h4 class="fhead">Cost settings (only you see this)</h4>
+ <label>Fabric wastage (%)<input id="sh-waste" type="number" min="0" step="1" value="${esc(v.waste??10)}"></label>
+ <label>Target margin (%)<input id="sh-target" type="number" min="0" max="95" step="1" value="${esc(v.target??30)}"></label>
  </div><div class="ffoot"><button class="btn ghost" type="button" data-a="mx">Cancel</button><button class="btn main" type="submit">Save</button></div></form></div>`;
  $('#ask').classList.remove('on');$('#edit').classList.add('on');document.body.style.overflow='hidden'}
 
@@ -689,7 +702,7 @@ document.addEventListener('submit',e=>{
    feats:[...document.querySelectorAll('#mform [name=feat]:checked')].map(x=>x.value),
    colors:[...document.querySelectorAll('#crows .crow')].map(r=>({n:r.querySelector('.cn').value.trim(),h:okHex(r.querySelector('.ch').value),...(r.dataset.img?{img:r.dataset.img}:{})})).filter(c=>c.n),img:pendingM};
   $('#edit').classList.remove('on');putM(m);openMat(m.id)}
- if(e.target.id==='shopform'){e.preventDefault();putShop({name:$('#sh-name').value.trim(),wa:$('#sh-wa').value.trim(),phone:$('#sh-phone').value.trim(),addr:$('#sh-addr').value.trim(),hours:$('#sh-hours').value.trim()});$('#edit').classList.remove('on');closeAll();toast('Shop settings saved')}});
+ if(e.target.id==='shopform'){e.preventDefault();putShop({name:$('#sh-name').value.trim(),wa:$('#sh-wa').value.trim(),phone:$('#sh-phone').value.trim(),addr:$('#sh-addr').value.trim(),hours:$('#sh-hours').value.trim(),waste:$('#sh-waste').value===''?10:+$('#sh-waste').value,target:$('#sh-target').value===''?30:+$('#sh-target').value});$('#edit').classList.remove('on');closeAll();toast('Shop settings saved')}});
 
 
 /* ---------- pick colours from a photo of a sample book ---------- */
@@ -868,7 +881,7 @@ function openQuote(s,q0){const opts=sofaOpts(s),m=sel&&sel.sid===s.id?matOf(sel.
  <div><div id="qprev"></div></div></div>
  <div class="ffoot">${q0?'<button class="btn danger" type="button" data-a="qdel">Delete</button>':''}<button class="btn" type="button" data-a="qcopy">Copy text</button>${inClaude?'':'<button class="btn" type="button" data-a="qimg">Share as image</button>'}<button class="btn" type="button" data-a="qsave">Save</button><button class="btn main" type="button" data-a="qwa">Save and send on WhatsApp</button></div></div>`;
  $('#detail').classList.remove('on');$('#ask').classList.remove('on');$('#edit').classList.add('on');document.body.style.overflow='hidden';qUpd()}
-function qUpd(){if(!Q||!$('#qprev'))return;Object.assign(Q,qRead());$('#qprev').innerHTML=qPaper(Q)}
+function qUpd(){if(!Q||!$('#qprev'))return;Object.assign(Q,qRead());$('#qprev').innerHTML=qPaper(Q)+qCost(Q)}
 function qFinal(){qUpd();const c=qCalc(Q);return {...Q,total:c.total,created:Q.created||Date.now()}}
 async function qImage(q){const c=qCalc(q),W=1080,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=1500;
  x.fillStyle='#fff';x.fillRect(0,0,W,1500);x.fillStyle='#0b0f1a';x.fillRect(0,0,W,210);
@@ -896,7 +909,7 @@ function openQuotes(){const list=[...quotes].sort((a,b)=>(b.created||0)-(a.creat
 function openStats(){const units=sofas.reduce((a,s)=>a+units1(s),0),open=sofas.reduce((a,s)=>a+(s.orders||[]).filter(o=>o.status!=='Delivered').reduce((b,o)=>b+(+o.qty||0),0),0);
  const best=[...sofas].sort((a,b)=>units1(b)-units1(a))[0],col={};sofas.forEach(s=>(s.orders||[]).forEach(o=>{col[o.colour||'Other']=(col[o.colour||'Other']||0)+(+o.qty||0)}));
  const topc=Object.entries(col).sort((a,b)=>b[1]-a[1])[0],m0=today().slice(0,7),qm=quotes.filter(q=>String(q.date).startsWith(m0));
- const cards=[[sofas.filter(s=>s.status!=='Discontinued').length,'Active models'],[materials.length,'Materials'],[units,'Units ordered'],[open,'Units in production'],[best&&units1(best)?best.name:'—','Best seller'],[topc?topc[0]:'—','Most ordered colour'],[qm.length,'Quotations this month'],[rm(qm.reduce((a,q)=>a+(+q.total||0),0)),'Quoted this month']];
+ const cards=[[sofas.filter(s=>s.status!=='Discontinued').length,'Active models'],[materials.length,'Materials'],[units,'Units ordered'],[open,'Units in production'],[best&&units1(best)?best.name:'—','Best seller'],[topc?topc[0]:'—','Most ordered colour'],[qm.length,'Quotations this month'],[rm(qm.reduce((a,q)=>a+(+q.total||0),0)),'Quoted this month'],...(()=>{const cs=sofas.filter(s=>hasCost(s)&&salePrice(s)>0).map(s=>costCalc(s,costMats(s).find(x=>num(x.price)>0)));if(!cs.length)return [];const avg=cs.reduce((a,c)=>a+c.margin,0)/cs.length;return [[avg.toFixed(1)+'%','Average margin'],[cs.filter(c=>c.margin<15).length,'Models under 15% margin']]})()];
  $('#ask').innerHTML=`<div class="confirm" style="max-width:640px"><h2>Statistics</h2><div class="stats">${cards.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
  <div class="ffoot" style="padding:0;margin-top:16px"><button class="btn ghost" type="button" data-a="no">Close</button></div></div>`;$('#ask').classList.add('on')}
 function units1(s){return (s.orders||[]).reduce((a,o)=>a+(+o.qty||0),0)}
@@ -924,7 +937,7 @@ const MS={'Sofas':'Sofa','Materials':'Material','Slide':'Slaid','All':'Semua','S
  '+ Add colour':'+ Tambah warna','Scan one fabric (camera)':'Scan satu kain (kamera)','Pick colours from a photo':'Ambil warna dari gambar','Photo of the material':'Gambar material','Shop name':'Nama kedai','WhatsApp number':'Nombor WhatsApp','Phone':'Telefon','Address':'Alamat','Opening hours':'Waktu buka',
  'Photo studio':'Studio gambar','Erase':'Padam','Restore':'Pulihkan','Brush':'Berus','Undo':'Undur','Auto remove':'Buang automatik','Remove by colour':'Buang ikut warna','Colour tolerance':'Toleransi warna','Keep background':'Kekalkan background','Use this photo':'Guna gambar ini',
  'Tap each colour':'Tekan setiap warna','Square size':'Saiz kotak','Add colours':'Tambah warna','The catalog is empty':'Katalog kosong','No materials yet':'Belum ada material','Load example sofas':'Muat contoh sofa','Load example materials':'Muat contoh material','+ Add material':'+ Tambah material','+ Add sofa':'+ Tambah sofa',
- 'Prototype':'Prototaip','Discontinued':'Dihentikan','Active':'Aktif','Language':'Bahasa'};
+ 'Prototype':'Prototaip','Cost and margin':'Kos dan untung','Only you see this. Customers never see it.':'Hanya anda nampak. Pelanggan tak nampak.','Fabric needed (metres)':'Kain diperlukan (meter)','Wastage (%)':'Pembaziran (%)','Total cost':'Jumlah kos','Profit':'Untung','Foam':'Span','Frame / wood':'Rangka / kayu','Legs and accessories':'Kaki dan aksesori','Labour':'Upah','Other costs':'Kos lain','Cost (only you see this)':'Kos (hanya anda nampak)','Foam (RM)':'Span (RM)','Frame / wood (RM)':'Rangka / kayu (RM)','Legs and accessories (RM)':'Kaki dan aksesori (RM)','Labour (RM)':'Upah (RM)','Other costs (RM)':'Kos lain (RM)','Cost settings (only you see this)':'Tetapan kos (hanya anda nampak)','Fabric wastage (%)':'Pembaziran kain (%)','Target margin (%)':'Sasaran margin (%)','Average margin':'Purata margin','Models under 15% margin':'Model margin bawah 15%','Discontinued':'Dihentikan','Active':'Aktif','Language':'Bahasa'};
 const MSR=[[/^(\d+) of (\d+)$/,'$1 daripada $2'],[/^Quotation (\S+) saved$/,'Sebut harga $1 disimpan'],[/^Quotation copied$/,'Sebut harga disalin'],[/^Quotation deleted$/,'Sebut harga dipadam'],[/^Saved on this device only\. Last backup: (.+)\.$/,'Disimpan dalam peranti ini sahaja. Backup terakhir: $1.'],[/^Back up now$/,'Backup sekarang'],[/^(\d+) colours$/,'$1 warna'],[/^Used on (\d+) sofas?$/,'Digunakan pada $1 sofa'],[/^(\d+) ordered$/,'$1 dijual'],[/^Width (.+) cm$/,'Lebar $1 cm'],[/^Depth (.+) cm$/,'Dalam $1 cm'],[/^H (.+) cm$/,'T $1 cm'],[/^Seat (.+) cm$/,'Duduk $1 cm'],[/^Edit (.+)$/,'Edit $1'],[/^Add (\d+) colours?$/,'Tambah $1 warna']];
 const orig=new WeakMap();
 function trText(t){const k=t.trim();if(!k)return null;if(MS[k])return t.replace(k,MS[k]);for(const [r,v] of MSR)if(r.test(k))return t.replace(k,k.replace(r,v));return null}
@@ -962,6 +975,40 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-a],[
 document.addEventListener('input',e=>{if(e.target.closest?.('#qform'))qUpd()});
 document.addEventListener('change',e=>{if(e.target.id==='q-item')qUpd()});
 
+/* ---------- cost and margin (admin only) ---------- */
+const COSTF=[['costFoam','Foam'],['costFrame','Frame / wood'],['costLegs','Legs and accessories'],['costLabour','Labour'],['costOther','Other costs']];
+const num=v=>+v||0;
+function hasCost(s){return num(s.fabricM)>0||COSTF.some(([k])=>num(s[k])>0)}
+function costCalc(s,m,metres,waste){const mp=num(m?.price),fm=metres??num(s.fabricM),w=waste??(shop.waste===''||shop.waste==null?10:num(shop.waste));
+ const fabric=fm*(1+w/100)*mp,parts=COSTF.map(([k,l])=>[l,num(s[k])]),total=fabric+parts.reduce((a,[,v])=>a+v,0),price=salePrice(s),profit=price-total;
+ return {mp,fm,w,fabric,parts,total,price,profit,margin:price>0?profit/price*100:null}}
+const target=()=>shop.target===''||shop.target==null?30:num(shop.target);
+const mCls=p=>p===null?'':p<15?'bad':p<target()?'mid':'good';
+function costMats(s){const own=sofaMats(s);return (own.length?own:materials)}
+function costSec(s){const ms=costMats(s),m=ms.find(x=>num(x.price)>0)||ms[0];
+ return `<div class="sec admsec" id="costsec"><span class="num">04</span><h3>Cost and margin</h3><p class="note">Only you see this. Customers never see it.</p>
+ <div class="cgrid"><label>Material<select id="c-mat">${ms.length?ms.map(x=>`<option value="${esc(x.id)}"${x===m?' selected':''}>${esc(x.name)}${num(x.price)?' · '+rm(x.price)+'/m':' · no price'}</option>`).join(''):'<option value="">No materials yet</option>'}</select></label>
+ <label>Fabric needed (metres)<input id="c-m" type="number" min="0" step="0.1" value="${esc(s.fabricM??'')}"></label>
+ <label>Wastage (%)<input id="c-w" type="number" min="0" step="1" value="${esc(shop.waste??10)}"></label></div>
+ <div id="cout">${costOut(s,m)}</div></div>`}
+function costOut(s,m,metres,waste){if(!hasCost(s)&&!metres)return `<p class="note warn">No cost set for this sofa yet. Tap Edit and fill in the Cost section, or type the fabric metres above.</p>`;
+ const c=costCalc(s,m,metres,waste),t=target(),sug=c.total>0&&t<100?Math.ceil(c.total/(1-t/100)/10)*10:0,cls=mCls(c.margin);
+ return `<table class="ctab"><tbody>
+ <tr><td>Fabric: ${c.fm} m + ${c.w}% wastage × ${c.mp?rm(c.mp):'<span class="warn">no price per metre</span>'}</td><td>${rm2(c.fabric)}</td></tr>
+ ${c.parts.filter(([,v])=>v).map(([l,v])=>`<tr><td>${l}</td><td>${rm2(v)}</td></tr>`).join('')}
+ <tr class="ctot"><td>Total cost</td><td>${rm2(c.total)}</td></tr>
+ <tr><td>Selling price${promoOk(s)?' (promo)':''}</td><td>${c.price?rm2(c.price):'—'}</td></tr>
+ <tr class="cprofit ${cls}"><td>Profit</td><td>${c.price?rm2(c.profit):'—'}</td></tr></tbody></table>
+ ${c.margin!==null?`<div class="mbar ${cls}"><div style="width:${Math.max(0,Math.min(100,c.margin))}%"></div><b>${c.margin.toFixed(1)}% margin</b></div>`:''}
+ <p class="note">${c.margin!==null&&c.margin<0?'⚠ Selling below cost. ':c.margin!==null&&c.margin<15?'⚠ Margin is very thin. ':''}${sug?`Price for ${t}% margin: <b>${rm(sug)}</b>`:''}</p>`}
+function costUpd(){const s=sofas.find(x=>x.id===openId);if(!s||!$('#cout'))return;const m=matOf($('#c-mat').value);
+ const mv=$('#c-m').value,wv=$('#c-w').value;$('#cout').innerHTML=costOut(s,m,mv===''?undefined:num(mv),wv===''?undefined:num(wv))}
+function qCost(q){const s=sofas.find(x=>x.id===q.sid);if(!s||!hasCost(s))return '';
+ const m=materials.find(x=>String(q.item||'').startsWith(x.name))||costMats(s).find(x=>num(x.price)>0),c=costCalc(s,m),qc=qCalc(q),cost=c.total*(+q.qty||1),profit=qc.total-num(q.deliv)-cost,pct=qc.total-num(q.deliv)>0?profit/(qc.total-num(q.deliv))*100:null;
+ return `<p class="note qcost ${mCls(pct)}">Only you see this: cost ${rm2(cost)} · profit ${rm2(profit)}${pct!==null?` (${pct.toFixed(1)}%)`:''}</p>`}
+document.addEventListener('input',e=>{if(/^c-(m|w)$/.test(e.target.id))costUpd()});
+document.addEventListener('change',e=>{if(e.target.id==='c-mat')costUpd()});
+
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-a],[data-id],[data-c],[data-rmo],[data-v],[data-fi],[data-tool]');if(!t)return;
  if(t.dataset.tool){if(St){St.tool=t.dataset.tool;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b===t))}return}
@@ -997,7 +1044,7 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.o){const s=sofas.find(x=>x.id===openId);put({...s,orders:s.orders.map(o=>o.id===e.target.dataset.o?{...o,status:e.target.value}:o)})}});
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='sform'){const o={...(editing||{id:uid(),created:Date.now(),orders:[]})};
-  for(const [k,,t] of F){const v=$('#f-'+k).value.trim();o[k]=t==='number'?(v===''?'':Number(v)):v}
+  for(const [k,,t] of F){if(t==='head')continue;const v=$('#f-'+k).value.trim();o[k]=t==='number'?(v===''?'':Number(v)):v}
   o.mats=[...document.querySelectorAll('#sform [name=mat]:checked')].map(x=>x.value);o.labels=[...document.querySelectorAll('#sform [name=lbl]:checked')].map(x=>x.value);o.img=pendingImg;$('#edit').classList.remove('on');put(o);openDetail(o.id)}
  if(e.target.id==='oform'){const s=sofas.find(x=>x.id===openId);
   put({...s,orders:[...(s.orders||[]),{id:uid(),customer:$('#oc').value.trim(),colour:$('#ocol').value,qty:Number($('#oq').value)||1,date:$('#od').value||today(),status:'New',at:Date.now()}]})}});
