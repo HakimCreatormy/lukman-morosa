@@ -2099,6 +2099,7 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
    <div class="row">${isT&&!hEdit?`<button id="d-hfull">${chkFull?L('Mod fokus','Focus mode'):L('Senarai penuh','Full list')}</button>`:''}<button id="d-hed">${hEdit?L('Siap ubah','Done editing'):L('Ubah senarai','Edit list')}</button></div></div>
   </div>`;
   h+=actCard(k,d);
+  h+=`<div class="row" style="margin-top:12px"><button id="d-money" class="btn-lg" style="flex:1">💰 ${L('Rekod duit masuk / keluar','Log money in / out')}</button></div>`;
   const mo=localStorage.getItem('amelio.more.dash')==='1';
   h+=`<details class="more" data-more="dash"${mo?' open':''}><summary>${L('Lagi: fokus pagi, lawan malas, muhasabah malam','More: morning focus, beat laziness, night review')}<small>${L('Pilihan. Yang wajib cuma checklist & rekod aktiviti kat atas.','Optional. The must-dos are just the checklist & activity log above.')}</small></summary><div class="cols">
   <div class="card${isT&&ph==='am'?' nowc':''}"><h3>🌅 ${L('Pagi: niat & fokus','Morning: intention & focus')}${isT&&ph==='am'?nowb():''}${tm(d.ta)}</h3>
@@ -2265,6 +2266,7 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(D.gd){dtab='today';dD=D.gd>=today()?null:D.gd;dash();$('dash').scrollTop=0;return}
   if(b.id==='d-hed'){hEdit=!hEdit;dash();return}
   if(b.id==='d-hfull'){chkFull=!chkFull;localStorage.setItem('amelio.chkfull',chkFull?'1':'0');dash();return}
+  if(b.id==='d-money'){mtab='duit';try{localStorage.setItem('amelio.mtab',mtab)}catch(e){}$('t-misi').click();setTimeout(()=>{const t=$('tx-a');if(t){t.scrollIntoView({block:'center'});t.focus()}},80);return}
   if(b.id==='d-open'){const f=day(k).focus;if(f&&find(f)[0])goNode(f);return}
   push();
   if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else{const hb=S.habits.find(x=>x.id===D.h),bx=hb&&xpCalc();d.chk[D.h]=Date.now();if(d.miss)delete d.miss[D.h];if(hb)xpToast(bx,hb.a,10)}}
