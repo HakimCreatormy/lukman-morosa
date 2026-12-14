@@ -1319,7 +1319,7 @@ function i18n(){document.documentElement.lang=L('ms','en');document.title='Lukma
   document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.bmAria==null)el.dataset.bmAria=el.getAttribute('aria-label');el.setAttribute('aria-label',lang==='en'?el.dataset.enAria:el.dataset.bmAria)});
   document.querySelectorAll('#b-lang span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang))}
 const hist=[];
-const save=()=>{S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queuePush()};
+const save=()=>{autoScore();S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queuePush()};
 const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -1328,7 +1328,7 @@ const $=id=>document.getElementById(id);
 function walk(n,f,p=null,d=0){f(n,p,d);n.c.forEach(k=>walk(k,f,n,d+1))}
 function find(id){let r=null,par=null;walk(S.tree,(n,p)=>{if(n.id===id){r=n;par=p}});return [r,par]}
 const fillCol=n=>{const t=path(n.id)[1];return (t&&COL[t.e])||'#9fd8ff'};
-const hasC=n=>!!((n.n&&String(n.n).trim())||n.acts?.length||typeof n.s==='number');
+const hasC=n=>!!((n.n&&String(n.n).trim())||n.acts?.length||n.s>0);
 function path(id){const out=[];(function go(n,a){if(n.id===id){out.push(...a,n);return true}return n.c.some(k=>go(k,[...a,n]))})(S.tree,[]);return out}
 function sec(id){const p=path(id);return p[1]?.t}
 function colOf(n,secName,pn){return SUBCOL[n.e]&&pn<=2?SUBCOL[n.e]:pn===1&&COL[n.e]?COL[n.e]:pn===0?'#9fd8ff':'rgba(159,216,255,.55)'}
@@ -1477,9 +1477,9 @@ function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.r
   <h2>${esc(name(n))}</h2>${n.u?`<div class="note">🕒 ${L('Kali terakhir update','Last updated')}: ${fmtDT(n.u)}</div>`:''}
   ${n.c.length?`<div class="note">${L(`${n.c.length} kotak bawah dia, ${st.tot-1} dalam satu cabang`,`${n.c.length} boxes under it, ${st.tot-1} in the whole branch`)}${st.avg!=null?L(`. Purata cabang <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> dari ${st.cnt} yang dah bagi markah`,`. Branch average <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> from ${st.cnt} scored`):''}</div>`:''}
   <label for="e-t">${L('Nama','Name')}</label><input type="text" id="e-t" value="${esc(name(n))}">
-  <label for="e-s">${L('Markah aku untuk bahagian ni','My score for this part')}: <b id="e-sv">${own?n.s:L('belum bagi markah','not scored yet')}</b></label>
-  <input type="range" id="e-s" min="0" max="10" step="1" value="${own?n.s:5}">
-  <div class="row"><button id="e-sc">${own?L('Padam markah','Clear score'):L('Letak markah 5','Set score to 5')}</button><button id="e-foc">${day(today()).focus===n.id?'⭐ '+L('Fokus hari ni','Today’s focus'):'☆ '+L('Jadikan fokus hari ni','Make today’s focus')}</button></div>
+  <label>${L('Markah auto (sistem)','Auto score (system)')}: <b>${own?n.s+'/10':st.avg!=null?L('purata bawah ','average below ')+st.avg.toFixed(1)+'/10':L('belum ada data','no data yet')}</b></label>
+  <p class="note">${own?esc(autoWhy.get(n.id)||''):st.avg!=null?L(`Purata dari ${st.cnt} kotak bawah yang ada data.`,`Average of ${st.cnt} boxes below that have data.`):L('Markah keluar sendiri bila ada aktiviti atau checklist untuk kotak ni dalam 30 hari.','A score appears by itself once this box has activity or checklist ticks in the last 30 days.')}</p>
+  <div class="row"><button id="e-foc">${day(today()).focus===n.id?'⭐ '+L('Fokus hari ni','Today’s focus'):'☆ '+L('Jadikan fokus hari ni','Make today’s focus')}</button></div>
   <label for="e-n">${L('Nota, goal & tindakan','Notes, goals & actions')}</label><textarea id="e-n" placeholder="${L('Apa kau nak buat atau tinggal untuk ni?','What will you do or quit for this?')}">${esc(n.n||'')}</textarea>
   <div class="row" style="margin-top:10px"><button id="e-add">+ ${L('Kotak baru','New box')}</button>${par?`<button id="e-del" class="danger">${n.c.length?L('Padam sekali cabang','Delete with branch'):L('Padam','Delete')}</button>`:''}</div>
   ${par?`<p class="note">✋ ${L('Nak alih kotak? Tekan lama kotak tu dalam carta, kemudian seret ke kotak lain.','To move a box, press and hold it in the chart, then drag it onto another box.')}</p>`:''}
@@ -1966,7 +1966,7 @@ const KW=[
  ['Diet (Food)','makan food diet sarapan breakfast lunch dinner minum water snek snack'],['Protein','protein ayam telur egg chicken daging ikan'],
  ['Carbs','nasi rice roti carbs'],['Eating Patterns','intermittent'],
  ['Recovery (Sleep)','tidur sleep nap qailullah bangun_awal bangun_lewat'],
- ['Strength (Muscular)','gym angkat lift weight weights pushup push_up pull_up squat workout deadlift bench plank'],
+ ['Strength (Muscular)','gym angkat lift weight weights pushup push_up pull_up squat workout deadlift bench plank gerak_badan senaman exercise move_your_body'],
  ['Endurance (Cardio)','lari run running jogging jog cardio cycling basikal swim renang futsal bola badminton hiking jalan_kaki walk steps'],
  ['Flexibility','stretch stretching regangan yoga'],['Hygiene','mandi shower'],['Oral','gigi brush teeth'],['Beard','janggut beard'],
  ['Head','rambut haircut gunting_rambut'],['Skin','skincare kulit'],['Clothing','baju pakaian outfit'],['Scent','minyak_wangi perfume'],
@@ -2141,9 +2141,9 @@ function dMonth(){const m=curM(),M=mon(m),P=S.months[addM(m,-1)],T0=today(),isCu
   const cal=[0,1,2,3,4,5,6].map(i=>`<span class="hd">${DS[(i+1)%7]}</span>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7)+days.map((k,i)=>{const v=pct(k),on=k<=T0&&S.log[k]&&v!=null;
     return `<button class="cd${k===T0?' now':''}" data-gd="${k}"${k>T0?' disabled':''} style="${on?mix('#ffd59a',v)+(v>.6?';color:#0b0f1a':''):''}">${i+1}</button>`}).join('');
   h+=`<div class="cols">
-  <div class="card"><h3>📊 ${L('Markah 5 aspek utama (0–10)','Score the 5 main aspects (0–10)')}${tm(M.t,1)}</h3>
-   <p class="note">${L('Jujur. Ni bukan nilai diri kau, cuma peta. Markah ni pun masuk kat kotak aspek dalam carta.','Be honest. This is not your worth, just a map. These scores also go onto the aspect boxes in the chart.')}</p>
-   ${ASP.map((e,i)=>`<label for="ms${i}"><i class="dot" style="background:${COL[e]}"></i> ${esc(aspName(e,1))}: <b data-msv="${e}" style="color:#fff">${M.sc[e]??L('belum','not yet')}</b>${P?.sc?.[e]!=null?` <span>(${L('bulan lepas','last month')}: ${P.sc[e]})</span>`:''}</label><input type="range" id="ms${i}" min="0" max="10" step="1" data-ms="${e}" value="${M.sc[e]??5}" style="accent-color:${COL[e]};height:36px">`).join('')}</div>
+  <div class="card"><h3>📊 ${L('Markah 5 aspek utama (auto, 0–10)','5 main aspects score (auto, 0–10)')}${tm(M.t,1)}</h3>
+   <p class="note">${L('Sistem kira sendiri dari checklist dan aktiviti 30 hari terakhir, ikut kotak dalam carta. Ni bukan nilai diri kau, cuma peta.','The system works these out from your checklist and activities in the last 30 days, box by box in the chart. Not your worth, just a map.')}</p>
+   ${ASP.map((e,i)=>`<label for="ms${i}"><i class="dot" style="background:${COL[e]}"></i> ${esc(aspName(e,1))}: <b data-msv="${e}" style="color:#fff">${M.sc[e]??L('belum','not yet')}</b>${P?.sc?.[e]!=null?` <span>(${L('bulan lepas','last month')}: ${P.sc[e]})</span>`:''}</label><div class="xpbar" style="margin:4px 0 10px"><i style="width:${(M.sc[e]??0)*10}%;background:${COL[e]}"></i></div>`).join('')}</div>
   <div class="card"><h3>🕸️ ${L('Bulan ni lawan bulan lepas','This month vs last month')}</h3>${radar(M.sc,P?.sc)}</div>
   <div class="card"><h3>📅 ${L('Kalendar checklist','Checklist calendar')}</h3><div class="cal">${cal}</div><p class="note" style="margin-top:10px">${L('Lagi terang = lagi banyak checklist siap. Tekan tarikh untuk buka hari tu.','Brighter = more of the checklist done. Tap a date to open that day.')}</p></div>
   <div class="card"><h3>🎯 ${L('Fokus setiap minggu','Focus for each week')}</h3>${wss.map(ws=>{const f=S.weeks[ws]?.focus;return `<div class="dayrow"><b>${fmtS(ws)}</b><span>${f?`<i class="dot" style="background:${COL[f]}"></i> ${esc(aspName(f,1))}`:'–'}</span></div>`}).join('')}</div>
@@ -2283,7 +2283,29 @@ function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggl
   try{localStorage.setItem('amelio.view',v)}catch(e){}
   if(v==='prog')prog();if(v==='misi')misi();if(v==='rules')rules();if(v==='dash')dash();if(v==='map'){draw();if(!fitted)fit()}}
 document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
-function refresh(){focusBar();draw();editor();if($('dash').classList.contains('show'))dash();if($('prog').classList.contains('show'))prog();if($('rules').classList.contains('show'))rules();if($('misi').classList.contains('show'))misi()}
+// ---- auto scores: the system scores every box from your own data (last 30 days); no manual sliders
+const habNode=new Map(),autoWhy=new Map();
+function habTarget(h){const k=h.t+'|'+(h.en||'');if(!habNode.has(k)){let id=null;try{id=detect(h.t+' '+(h.en||''))[0]?.id||null}catch(e){}habNode.set(k,id)}return habNode.get(k)}
+function autoScore(){try{
+  const T0=today(),from=addD(T0,-29),from60=addD(T0,-59);let first=T0;for(const k in S.log)if(k<first)first=k;
+  const span=Math.max(7,Math.min(30,Math.round((pd(T0)-pd(first))/864e5)+1));
+  const bad=new Set();walk(S.tree,n=>{if(n.e==='Quitting Bad Actions'||n.e==='For Bad actions'||/^(Kelemahan|Weakness)/i.test(n.t+' '+(n.en||'')))walk(n,k=>bad.add(k.id))});
+  const ev=new Map(),get=id=>{let o=ev.get(id);if(!o){o={days:new Set(),n60:0,hab:[]};ev.set(id,o)}return o};
+  walk(S.tree,n=>{for(const a of n.acts||[]){const d=dayOf(a.ts);if(d>=from60&&d<=T0){const o=get(n.id);o.n60++;if(d>=from)o.days.add(d)}}});
+  for(const h of S.habits||[]){const id=habTarget(h);if(!id||bad.has(id))continue;let t=0;for(let i=0;i<span;i++)if(S.log[addD(T0,-i)]?.chk?.[h.id])t++;
+    const den=span-1+(S.log[T0]?.chk?.[h.id]?1:0);get(id).hab.push({h,t,den:Math.max(1,den)})}
+  const out=new Map();autoWhy.clear();
+  for(const [id,o] of ev){let v=null,why=[];
+    if(bad.has(id)){if(o.n60){v=Math.max(0,10-o.days.size);why.push(L(`Benda nak ditinggal: berlaku ${o.days.size} hari dalam 30 hari. Setiap hari tolak 1 markah.`,`Something to quit: happened on ${o.days.size} days in the last 30. Each day costs 1 point.`))}}
+    else{const parts=[];
+      if(o.hab.length){const r=o.hab.reduce((a,x)=>a+x.t/x.den,0)/o.hab.length;parts.push(r*10);why.push(L(`Checklist: ${o.hab.map(x=>`${hname(x.h)} ${x.t}/${x.den} hari`).join(', ')}.`,`Checklist: ${o.hab.map(x=>`${hname(x.h)} ${x.t}/${x.den} days`).join(', ')}.`))}
+      if(o.days.size){parts.push(Math.min(10,o.days.size*10/12));why.push(L(`Aktiviti: ${o.days.size} hari dalam 30 hari (12 hari = penuh).`,`Activity: ${o.days.size} days in the last 30 (12 days = full).`))}
+      if(parts.length)v=Math.max(...parts)}
+    if(v!=null){out.set(id,Math.round(v));autoWhy.set(id,why.join(' '))}}
+  walk(S.tree,n=>{if(out.has(n.id))n.s=out.get(n.id);else if('s' in n)delete n.s});
+  const M=mon(T0.slice(0,7),true);for(const e of ASP){const a=aspNode(e),st=a&&stats(a);if(st&&st.avg!=null)M.sc[e]=Math.round(st.avg);else delete M.sc[e]}
+}catch(e){console.warn('autoScore',e)}}
+function refresh(){autoScore();focusBar();draw();editor();if($('dash').classList.contains('show'))dash();if($('prog').classList.contains('show'))prog();if($('rules').classList.contains('show'))rules();if($('misi').classList.contains('show'))misi()}
 // ---- cloud sync: private per-person copy in the Claude account (db), same data on every device
 let DB=null,DBU='',syncReady=false,pushT=0,pushing=false,pushAgain=false,lastHash=[],pendR=null;
 const syncDev=Math.random().toString(36).slice(2,10),SCH=180000;
