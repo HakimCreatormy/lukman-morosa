@@ -1194,8 +1194,15 @@ function picRects(){const out=[],used=new Set(),mine=new Map(),roots=[];
     if(r){const k=r.join();const o={n,x:r[0],y:r[1],w:r[2],h:r[3],pn:d,dup:used.has(k)};used.add(k);out.push(o);if(!o.dup)mine.set(n.id,o);return}
     if(p.id==='root'||p.b!=null)roots.push({n,p,d,pr:mine.get(p.id)||{x:1900,y:1650,w:140,h:40}})});
   roots.sort((a,b)=>(a.pr.x+a.pr.w/2)-(b.pr.x+b.pr.w/2));let last=-1e9,bottom=FH;
-  for(const g of roots){const gx=Math.min(FW-270,Math.max(g.pr.x+g.pr.w/2-130,last+290));last=gx;let row=0;
-    walk(g.n,(n,p,dd)=>{const o={n,x:gx+dd*22,y:PY0+row*52,w:260-dd*22,h:44,pn:g.d+dd,nw:1,par:dd?mine.get(p.id):null,grp:dd?null:g.pr};row++;out.push(o);mine.set(n.id,o);bottom=Math.max(bottom,o.y+o.h+30)},g.p,0)}
+  const PANS=[[6,1686,1120,260],[2886,1686,1100,260],[1666,6,680,202]],fixed=out.slice();
+  const freeY=(x,w,h)=>{const ov=r=>r[0]<x+w+10&&r[0]+r[2]>x-10;let y=40;for(const r of fixed)if(ov([r.x,r.y,r.w,r.h]))y=Math.max(y,r.y+r.h+60);
+    for(let k=0;k<4;k++)for(const P of PANS)if(ov(P)&&y<P[1]+P[3]+30&&y+h>P[1]-30)y=P[1]+P[3]+40;return y};
+  for(const g of roots){let cnt=0;walk(g.n,()=>cnt++);const H=cnt*52,ideal=g.pr.x+g.pr.w/2-130;let best=null;
+    for(let d=0;d<=1600;d+=40)for(const sg of d?[1,-1]:[1]){const gx=Math.round(ideal+sg*d);if(gx<10||gx>FW-270)continue;const y=freeY(gx,260,H);
+      if(y+H>1666&&y<1946)continue;const sc=d+Math.max(0,y-g.pr.y)*.6;if(!best||sc<best.sc)best={gx,y,sc}}
+    if(!best){const gx=Math.min(FW-270,Math.max(10,ideal));best={gx,y:Math.max(PY0,freeY(gx,260,H))}}
+    const gx=best.gx,y0=best.y;let row=0;
+    walk(g.n,(n,p,dd)=>{const o={n,x:gx+dd*22,y:y0+row*52,w:260-dd*22,h:44,pn:g.d+dd,nw:1,par:dd?mine.get(p.id):null,grp:dd?null:g.pr};row++;out.push(o);fixed.push(o);mine.set(n.id,o);bottom=Math.max(bottom,o.y+o.h+30)},g.p,0)}
   out.bottom=bottom;return out}
 function blk(x,y,w,h,html,fs,cls=''){return `<div class="pt ${cls}" data-fit="${fs}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div>${html}</div></div>`}
 function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).map(t=>t.trim());
@@ -1218,7 +1225,7 @@ function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).ma
 function drawPic(){const R=picRects();let h='',e='';
   for(const r of R){if(r.dup)continue;const n=r.n,st=stats(n),c=colOf(n,null,r.pn);
     h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;--c:${c};border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
-    if(r.grp){const a=r.grp,sx=a.x+a.w/2,sy=a.y+a.h,tx=r.x+40,ty=r.y;e+=`<path d="M${sx} ${sy}C${sx} ${sy+300},${tx} ${ty-300},${tx} ${ty-3}" fill="none" stroke="#e7c98a" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 8" marker-end="url(#ar)"/>`}
+    if(r.grp){const a=r.grp,sx=a.x+a.w/2,sy=a.y+a.h,tx=r.x+40,ty=r.y;e+=`<path d="M${sx} ${sy}C${sx} ${sy+Math.min(300,(ty-sy)/2)},${tx} ${ty-Math.min(300,(ty-sy)/2)},${tx} ${ty-3}" fill="none" stroke="#e7c98a" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 8" marker-end="url(#ar)"/>`}
     if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#e7c98a" stroke-opacity=".45" stroke-width="2" marker-end="url(#ar)"/>`}}
   nds.innerHTML=`<div class="pn" style="left:6px;top:1686px;width:1120px;height:260px"></div><div class="pn" style="left:2886px;top:1686px;width:1100px;height:260px"></div><img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',R.bottom);fitAll()}
 function fitAll(){if(!vp.clientWidth)return;const els=[...nds.querySelectorAll('[data-fit]')],todo=[];
