@@ -6,7 +6,7 @@
 <title>Carta Amelioration</title>
 <meta name="claude:search" content="Versi interaktif dan boleh edit The Amelioration Chart dalam Manglish (Melayu campur English), peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Zoom dan gerak carta kotak dan anak panah yang gelap, lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111;--panel:#191919;--line:#e9e9e9;--ink:#f2f2f2;--mute:#a3a3a3;--soft:#2a2a2a;--acc:#ffd84a}
 *{box-sizing:border-box;min-width:0}
@@ -48,7 +48,7 @@ main{flex:1;position:relative;overflow:hidden}
 .badges i{font-style:normal;width:24px;height:24px;border:1.5px solid #fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-family:Inter,sans-serif}
 .zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;padding:0;font-size:20px;background:#1c1c1c}
-.hint{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--mute);max-width:60%}
+.hint{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--mute);max-width:60%;background:#111d;padding:6px 10px;border-radius:8px}
 aside{position:absolute;right:0;top:0;bottom:0;width:min(380px,100%);background:var(--panel);border-left:1px solid #2e2e2e;padding:16px;overflow-y:auto;display:none;z-index:5}
 aside.open{display:block}
 aside h2{font-size:22px;margin:0 0 4px;line-height:1.1}
@@ -87,6 +87,19 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid #444;border-rad
 dialog::backdrop{background:#000a}
 dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 .note{font-size:13px;color:var(--mute)}
+#cv.pic .nd{padding:2px 3px;border-width:2px;border-radius:0;line-height:1.08;font-family:Roboto,Inter,system-ui,sans-serif;font-size:12px;cursor:pointer}
+#cv.pic .nd.h{border-width:3px;font-family:Roboto,Inter,system-ui,sans-serif}
+#cv.pic .nd span{display:block;width:100%;-webkit-line-clamp:unset;overflow:visible}
+#cv.pic .lines{position:absolute;left:0;top:0;width:3992px;height:1952px;pointer-events:none;max-width:none}
+#cv.pic .pt{position:absolute;color:#e4e4e4;overflow:hidden;line-height:1.2;text-align:justify;cursor:pointer;font-family:Roboto,Inter,system-ui,sans-serif}
+#cv.pic .pt p{margin:0 0 .55em}
+#cv.pic .pt.hd{text-align:left;font-weight:500}
+#cv.pic .pt.big{text-align:center;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+#cv.pic .pt.ttl{text-align:center;font-weight:700;color:#fff}
+#cv.pic .pt.ctr{text-align:center}
+#cv.pic .tb{position:absolute;border:2px solid #e9e9e9}
+#cv.pic .lb{position:absolute;border:2px solid #e9e9e9;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;line-height:1.1;padding:2px;font-family:Roboto,Inter,system-ui,sans-serif;cursor:pointer}
+#cv.pic .lb span{display:block;width:100%}
 @media(prefers-reduced-motion:no-preference){#cv.anim{transition:transform .35s ease}}
 </style>
 </head>
@@ -106,7 +119,7 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
     <div class="bar" id="focus"></div>
     <div id="vp">
       <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e9e9e9"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
-      <div class="hint">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Bulatan kat kotak untuk lipat cabang dia.</div>
+      <div class="hint">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
       <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin">⤢</button></div>
     </div>
     <aside id="ed"></aside>
@@ -861,6 +874,8 @@ Ni la "Compound" utama. Ni kategori panduan untuk improvement. Semua benda nak i
 Paling penting ke paling kurang, kiri ke kanan: SP, ME, PH, SO, A/Q. ( Merah pengecualian sebab sifat dia )
 
 Ruang ni akan digunakan untuk Phase 2 dan 3.`;
+const POS=[[466,126,139,139],[86,346,79,79],[86,586,79,79],[86,666,79,79],[86,746,79,79],[86,826,79,79],[326,426,79,79],[246,586,79,79],[326,586,79,79],[266,726,59,59],[206,806,39,39],[206,846,39,39],[206,926,39,39],[266,786,59,59],[266,886,39,39],[266,926,39,39],[266,966,39,39],[406,586,79,79],[346,726,59,59],[426,806,39,39],[506,826,39,39],[506,866,39,39],[506,906,39,39],[426,846,39,39],[426,886,39,39],[426,966,39,39],[466,966,39,39],[346,786,59,59],[346,846,59,59],[326,946,39,39],[366,946,39,39],[326,986,39,39],[366,986,39,39],[646,346,79,79],[566,506,79,79],[1046,866,59,59],[526,646,39,39],[566,646,39,39],[526,686,39,39],[566,686,39,39],[526,726,39,39],[566,726,39,39],[526,766,39,39],[566,766,39,39],[686,506,79,79],[646,646,59,59],[626,746,39,39],[666,746,39,39],[626,786,39,39],[666,786,39,39],[626,826,39,39],[666,826,39,39],[626,866,39,39],[666,866,39,39],[746,646,59,59],[746,746,39,39],[786,746,39,39],[746,786,39,39],[786,786,39,39],[746,826,39,39],[786,826,39,39],[806,506,79,79],[846,646,39,39],[846,686,39,39],[846,726,39,39],[846,766,39,39],[1146,266,139,139],[966,506,79,79],[926,666,79,79],[926,746,79,79],[926,826,79,79],[1046,586,79,79],[1046,726,79,79],[486,686,39,39],[1046,926,59,59],[1046,986,59,59],[986,986,59,59],[906,946,39,39],[906,986,39,39],[906,1026,39,39],[966,1086,39,39],[1006,1086,39,39],[1126,726,79,79],[1126,586,79,79],[1326,666,79,79],[1226,786,59,59],[1306,786,59,59],[1206,906,39,39],[1246,906,39,39],[1286,906,39,39],[1246,986,39,39],[1286,986,39,39],[1326,906,39,39],[1366,786,59,59],[1386,906,39,39],[1426,906,39,39],[1466,906,39,39],[1386,986,39,39],[1426,986,39,39],[1466,986,39,39],[1286,506,79,79],[1526,506,59,59],[1626,506,39,39],[1626,546,39,39],[1526,566,59,59],[1626,606,39,39],[1666,606,39,39],[1706,606,39,39],[1746,606,39,39],[1526,626,59,59],[1626,666,39,39],[1666,666,39,39],[1706,666,39,39],[1936,306,139,139],[1846,586,79,79],[1846,746,79,79],[1726,747,59,59],[1626,786,39,39],[1546,726,39,39],[1546,766,39,39],[1546,806,39,39],[1626,826,39,39],[1546,846,39,39],[1546,886,39,39],[1486,806,39,39],[1446,806,39,39],[1726,807,59,59],[1626,886,39,39],[1626,926,39,39],[1846,826,79,79],[1986,706,59,59],[1986,766,59,59],[1986,826,59,59],[1846,906,79,79],[1986,906,59,59],[1986,966,59,59],[1986,1026,59,59],[1986,1086,59,59],[1986,1146,59,59],[1846,986,79,79],[1726,906,59,59],[1726,966,59,59],[1846,1066,79,79],[1726,1066,59,59],[1626,986,39,39],[1626,1026,39,39],[1626,1066,39,39],[1726,1126,59,59],[1626,1126,39,39],[1546,1086,39,39],[1466,1066,39,39],[1466,1106,39,39],[1546,1126,39,39],[1626,1166,39,39],[1626,1206,39,39],[1846,1146,79,79],[1726,1206,59,59],[1726,1266,59,59],[1846,1226,79,79],[1846,1306,79,79],[1986,1226,59,59],[1986,1286,59,59],[1986,1346,59,59],[1926,1446,59,59],[1986,1446,59,59],[2086,586,79,79],[2086,746,79,79],[2086,986,79,79],[2206,1066,39,39],[2086,1066,79,80],[2086,1206,59,59],[2206,1226,39,39],[2206,1266,39,39],[2206,1306,39,39],[2086,1266,59,59],[2086,1326,59,59],[2086,1386,59,59],[2086,1446,59,59],[2206,1366,39,39],[2206,1406,39,39],[2286,1386,39,39],[2286,1426,39,39],[2206,1446,39,39],[2166,746,79,79],[2166,906,59,59],[2246,1026,39,39],[2206,1066,39,39],[2226,906,59,59],[2326,806,39,39],[2326,866,39,39],[2326,906,39,39],[2326,946,39,39],[2366,806,39,39],[2366,866,39,39],[2366,906,39,39],[2366,946,39,39],[2728,266,139,139],[2566,506,79,79],[2486,746,79,79],[2466,906,59,59],[2406,1026,39,39],[2386,1106,39,39],[2286,1106,39,39],[2286,1146,39,39],[2286,1186,39,39],[2286,1226,39,39],[2386,1146,39,39],[2386,1186,39,39],[2446,1026,39,39],[2446,1106,39,39],[2446,1146,39,39],[2446,1186,39,39],[2446,1226,39,39],[2526,906,59,59],[2506,1026,39,39],[2566,1026,39,39],[2506,1106,39,39],[2506,1146,39,39],[2506,1186,39,39],[2506,1226,39,39],[2506,1266,39,39],[2606,1026,39,39],[2566,1126,39,39],[3806,866,39,39],[2566,1206,39,39],[2566,1246,39,39],[2646,1026,39,39],[2626,1106,39,39],[2626,1146,39,39],[2626,1186,39,39],[2686,1026,39,39],[2686,1106,39,39],[2686,1146,39,39],[2686,1186,39,39],[2686,1226,39,39],[2686,1266,39,39],[2566,746,79,79],[2686,586,79,79],[2686,746,79,79],[2626,906,59,59],[2706,906,59,59],[2746,1026,39,39],[2746,1066,39,39],[2746,1106,39,39],[2766,906,59,59],[2806,1026,39,39],[2806,1066,39,39],[2806,1106,39,39],[2766,746,79,79],[2826,906,59,59],[2866,1026,39,39],[2866,1066,39,39],[2866,1106,39,39],[2886,586,79,79],[2906,746,79,79],[2906,886,59,59],[2966,886,59,59],[2906,946,59,59],[2966,946,59,59],[2926,1066,39,39],[2966,1066,39,39],[2966,1106,39,39],[2986,746,79,79],[2966,1066,39,39],[2966,1106,39,39],[3046,506,79,79],[3086,746,79,79],[3066,906,59,59],[3046,1046,39,39],[3086,1046,39,39],[3126,1046,39,39],[3046,1086,39,39],[3086,1086,39,39],[3126,1086,39,39],[3046,1126,39,39],[3086,1126,39,39],[3126,1126,39,39],[3166,746,79,79],[3406,126,139,139],[3286,346,79,79],[3366,506,79,79],[3346,666,59,59],[3346,726,59,59],[3266,666,39,39],[3266,706,39,39],[3346,786,59,59],[3346,846,59,59],[3346,906,59,59],[3806,906,39,39],[3326,1006,39,39],[3366,1006,39,39],[3446,506,79,79],[3426,666,59,59],[3426,766,39,39],[3426,806,39,39],[3426,846,39,39],[3426,886,39,39],[3426,926,39,39],[3426,966,39,39],[3486,666,59,59],[3506,766,39,39],[3506,806,39,39],[3506,846,39,39],[3506,886,39,39],[3506,926,39,39],[3506,966,39,39],[3606,346,79,79],[3606,506,79,79],[3586,666,59,59],[3566,766,39,39],[3606,766,39,39],[3566,806,39,39],[3606,806,39,39],[3566,846,39,39],[3646,666,59,59],[3586,1066,99,79],[3686,506,79,79],[3746,666,59,59],[3706,766,39,39],[3746,766,39,39],[3706,806,39,39],[3746,806,39,39],[3746,886,39,39],[3746,926,39,39],[3806,666,59,59],[3806,766,39,39],[3846,766,39,39],[3806,826,39,39],[2566,1166,39,39],[3286,1006,39,39],[3866,666,59,59]];
+const LEGB=[[3386,1746,79,79],[3646,1746,39,39],[3686,1746,39,39],[3726,1746,39,39],[3526,1766,59,59],[3646,1806,39,39],[3526,1826,59,59],[3646,1846,39,39]];
 let uid=0;
 const nid=()=>'n'+(++uid).toString(36)+Date.now().toString(36).slice(-3);
 function parse(src){
@@ -869,19 +884,23 @@ function parse(src){
     while(st.at(-1).d>=d)st.pop();st.at(-1).n.c.push(n);st.push({d,n});}
   return root;
 }
-function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';return t}
-const fresh=()=>({v:3,tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND});
+function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
+const fresh=()=>({v:4,tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.tree)S=window.claude?.hot?.data?.tree?window.claude.hot.data:fresh();
-if(S.v!==2){const fx={'Tahajjud / others':'Tahajud + others','Tasbih':'Tawbah','Fortitude / Stillness':'Forbearance / Stillness','Direction':'Dictation','Living location (Home)':'Living location (House)'};
+function mig(){
+if((S.v||1)<2){const fx={'Tahajjud / others':'Tahajud + others','Tasbih':'Tawbah','Fortitude / Stillness':'Forbearance / Stillness','Direction':'Dictation','Living location (Home)':'Living location (House)'};
   (function w(n){if(fx[n.t])n.t=fx[n.t];n.c.forEach(w)})(S.tree);
   S.rules=JSON.parse(JSON.stringify(RULES_EN));S.about=ABOUT_EN;S.legend=LEGEND_EN;S.v=2;}
 if(S.v===2){const en=parse(SRC_EN),ms=parse(SRC);
   (function z(a,b,c){if(!b)return;if(a.t===b.t){a.e=b.t;a.t=c.t}a.c.forEach((k,i)=>z(k,b.c[i],c.c[i]))})(S.tree,en,ms);S.tree.t=S.tree.t==='The Amelioration Chart'?'Carta Amelioration':S.tree.t;
   if(JSON.stringify(S.rules)===JSON.stringify(RULES_EN))S.rules=JSON.parse(JSON.stringify(RULES));
-  if(S.about===ABOUT_EN)S.about=ABOUT;if(S.legend===LEGEND_EN)S.legend=LEGEND;S.v=3;save0();}
+  if(S.about===ABOUT_EN)S.about=ABOUT;if(S.legend===LEGEND_EN)S.legend=LEGEND;S.v=3;}
+if(S.v===3){const d=withE(parse(SRC));(function z(a,b){if(!b)return;if(a.e&&a.e===b.e)a.b=b.b;a.c.forEach((k,i)=>z(k,b.c[i]))})(S.tree,d);S.v=4;save0();}
+}
+mig();
 window.claude?.hot?.snapshot?.(()=>S);
 const hist=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -908,7 +927,9 @@ function layout(){
     pos.push({n,x:d*GX,y,d,pn});return y})(root,0,path(root.id).length-1);
   return {root,pos};
 }
-function draw(){
+let mode=(()=>{try{return localStorage.getItem('amelio.mode')||'pic'}catch(e){return 'pic'}})();
+function draw(){cv.classList.toggle('pic',mode==='pic');if(mode==='pic')drawPic();else drawTree()}
+function drawTree(){
   const {pos}=layout();const m=new Map(pos.map(p=>[p.n.id,p]));let h='',e='';let mx=0,my=0;
   for(const p of pos){const n=p.n,st=stats(n),isH=p.pn<=2,big=p.pn===0;
     const c=colOf(n,null,p.pn);mx=Math.max(mx,p.x+W);my=Math.max(my,p.y+H);
@@ -919,15 +940,57 @@ function draw(){
       e+=`<path d="M${x1} ${y1}H${mid}V${y2}H${x2-2}" fill="none" stroke="#d9d9d9" stroke-width="1.4" marker-end="url(#ar)"/>`}}
   nds.innerHTML=h;lg.innerHTML=e;ln.setAttribute('width',mx+40);ln.setAttribute('height',my+40);
 }
+
+const FW=3992,FH=1952,FC=new Map();
+function picRects(){const out=[],used=new Set(),extra=new Map(),mine=new Map();
+  walk(S.tree,(n,p,d)=>{if(d===0)return;const r=n.b!=null&&POS[n.b];
+    if(r){const k=r.join();const o={n,x:r[0],y:r[1],w:r[2],h:r[3],pn:d,dup:used.has(k)};used.add(k);out.push(o);if(!o.dup)mine.set(n.id,o);return}
+    const pr=mine.get(p.id)||{x:1700,y:1520,w:120,h:40};const i=extra.get(p.id)||0;extra.set(p.id,i+1);
+    const o={n,x:pr.x+22,y:pr.y+pr.h+12+i*48,w:Math.max(pr.w-22,96),h:40,pn:d,nw:1,par:pr};out.push(o);mine.set(n.id,o)});
+  return out}
+function blk(x,y,w,h,html,fs,cls=''){return `<div class="pt ${cls}" data-fit="${fs}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div>${html}</div></div>`}
+function panels(){const R=S.rules||[],L=(S.legend||'').split(/\n\s*\n/).map(t=>t.trim());
+  const nums=r=>r?r.items.map((t,i)=>`${(r.n||1)+i}. ${esc(t)}`):[];
+  const inl=r=>`<p>${nums(r).join(' ')}</p>`,par=r=>nums(r).map(t=>`<p>${t}</p>`).join('');
+  const lbl=['Aspek Utama (A1 atau A2)','Sub-Sub Aspek (A4/5/dll)','Sub-Sub Aspek (A4/5/dll)','Sub-Sub Aspek (A4/5/dll)','Sub Aspek (A3)','Sub-Sub Aspek (A4/5/dll)','Sub Aspek (A3)','Sub-Sub Aspek (A4/5/dll)'];
+  return `<div class="tb" style="left:1666px;top:6px;width:680px;height:202px"></div>`+
+   blk(1690,40,632,80,esc(S.tree.t),60,'ttl')+blk(1846,134,330,58,esc(CREDIT),12)+
+   blk(47,1710,202,22,esc(R[0]?.h||''),15,'hd')+blk(47,1738,203,182,inl(R[0]),10)+
+   blk(267,1710,166,22,esc(R[1]?.h||''),15,'hd')+blk(267,1738,167,182,par(R[1]),10)+
+   blk(447,1710,166,22,esc(R[2]?.h||''),15,'hd')+blk(447,1738,167,182,par(R[2]),10)+
+   blk(626,1722,158,80,esc((R[3]?.h||'').toUpperCase()),30,'big')+blk(626,1806,158,114,par(R[3]),10)+
+   blk(787,1708,312,214,`<p>${esc(S.about||'')}</p>`,10)+
+   blk(2908,1714,130,34,'LEGEND',30,'hd big')+blk(2906,1764,122,166,`<p>${esc(L[0]||'')}</p>`,10)+
+   blk(3176,1800,104,34,`<p>${esc(L[5]||'')}</p>`,10,'ctr')+blk(3386,1876,86,36,`<p>${esc(L[1]||'')}</p>`,7)+
+   blk(3704,1814,68,62,`<p>${esc(L[2]||'')}</p>`,7)+blk(3842,1712,112,24,`<p>${esc(L[4]||'')}</p>`,7,'ctr')+
+   blk(3846,1802,106,124,`<p>${esc(L[3]||'')}</p>`,8)+
+   LEGB.map((b,i)=>`<div class="lb" data-fit="${i?13:22}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]+1}px;height:${b[3]+1}px"><span>${lbl[i]}</span></div>`).join('')}
+function drawPic(){const R=picRects();let h='',e='';
+  for(const r of R){if(r.dup)continue;const n=r.n,st=stats(n),c=colOf(n,null,r.pn);
+    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;border-color:${c}"><span>${esc(n.t)}</span>${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
+    if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#d9d9d9" stroke-width="2" marker-end="url(#ar)"/>`}}
+  nds.innerHTML=`<img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',FH);fitAll()}
+function fitAll(){const els=[...nds.querySelectorAll('[data-fit]')],todo=[];
+  for(const el of els){const k=el.dataset.fit+'|'+el.style.width+'|'+el.style.height+'|'+el.textContent;el._k=k;
+    if(FC.has(k))el.style.fontSize=FC.get(k)+'px';else todo.push(el)}
+  if(!todo.length)return;const pad=el=>el.classList.contains('pt')?0:6;
+  const lo=todo.map(()=>2),hi=todo.map(el=>+el.dataset.fit);
+  for(let it=0;it<9;it++){todo.forEach((el,i)=>el.style.fontSize=((lo[i]+hi[i])/2)+'px');
+    const ok=todo.map(el=>{const c=el.firstElementChild;return c.offsetHeight<=el.clientHeight-pad(el)+1&&c.scrollWidth<=c.clientWidth+1});
+    todo.forEach((el,i)=>{const m=(lo[i]+hi[i])/2;if(ok[i])lo[i]=m;else hi[i]=m})}
+  todo.forEach((el,i)=>{const f=Math.floor(lo[i]*10)/10;el.style.fontSize=f+'px';FC.set(el._k,f)})}
+function rectsNow(){return mode==='pic'?picRects().filter(r=>!r.dup):layout().pos.map(p=>({n:p.n,x:p.x,y:p.y,w:W,h:H}))}
 const apply=()=>{cv.style.transform=`translate(${T.x}px,${T.y}px) scale(${T.k})`};
-function fit(){const {pos}=layout();const w=Math.max(...pos.map(p=>p.x))+W,h=Math.max(...pos.map(p=>p.y))+H;
-  const r=vp.getBoundingClientRect();const k=Math.min(1.1,Math.max(.15,Math.min((r.width-60)/w,(r.height-60)/h)));
-  T={k,x:(r.width-w*k)/2,y:Math.max(20,(r.height-h*k)/2)};anim();apply()}
-function center(id){const {pos}=layout();const p=pos.find(q=>q.n.id===id);if(!p)return;const r=vp.getBoundingClientRect();
-  const k=Math.max(T.k,.75),ew=$('ed').classList.contains('open')&&r.width>700?380:0,eh=$('ed').classList.contains('open')&&r.width<=700?r.height*.62:0;
-  T={k,x:(r.width-ew)/2-(p.x+W/2)*k,y:(r.height-eh)/2-(p.y+H/2)*k};anim();apply()}
+function fit(){let x0=0,y0=0,x1,y1;
+  if(mode==='pic'&&focusId==='root'){x1=FW;y1=FH}else{const [f]=find(focusId);const ids=new Set();if(f)walk(f,n=>ids.add(n.id));const R=rectsNow().filter(r=>mode!=='pic'||ids.has(r.n.id));
+    x0=Math.min(...R.map(r=>r.x));y0=Math.min(...R.map(r=>r.y));x1=Math.max(...R.map(r=>r.x+r.w));y1=Math.max(...R.map(r=>r.y+r.h))}
+  const w=x1-x0,h=y1-y0,r=vp.getBoundingClientRect();const k=Math.min(mode==='pic'?2.5:1.1,Math.max(.05,Math.min((r.width-40)/w,(r.height-40)/h)));
+  T={k,x:(r.width-w*k)/2-x0*k,y:Math.max(10,(r.height-h*k)/2)-y0*k};anim();apply()}
+function center(id){const p=rectsNow().find(q=>q.n.id===id);if(!p)return;const r=vp.getBoundingClientRect();
+  const k=Math.max(T.k,mode==='pic'?1.3:.75),ew=$('ed').classList.contains('open')&&r.width>700?380:0,eh=$('ed').classList.contains('open')&&r.width<=700?r.height*.62:0;
+  T={k,x:(r.width-ew)/2-(p.x+p.w/2)*k,y:(r.height-eh)/2-(p.y+p.h/2)*k};anim();apply()}
 function anim(){cv.classList.add('anim');clearTimeout(anim.t);anim.t=setTimeout(()=>cv.classList.remove('anim'),400)}
-function zoomAt(f,cx,cy){const k=Math.min(2.5,Math.max(.12,T.k*f));T.x=cx-(cx-T.x)*(k/T.k);T.y=cy-(cy-T.y)*(k/T.k);T.k=k;apply()}
+function zoomAt(f,cx,cy){const k=Math.min(4,Math.max(.05,T.k*f));T.x=cx-(cx-T.x)*(k/T.k);T.y=cy-(cy-T.y)*(k/T.k);T.k=k;apply()}
 $('zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
 $('zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
 $('zf').onclick=fit;
@@ -941,7 +1004,7 @@ vp.addEventListener('pointermove',ev=>{const p=pts.get(ev.pointerId);if(!p)retur
   moved+=Math.abs(dx)+Math.abs(dy);T.x+=dx;T.y+=dy;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});apply()});
 const up=ev=>{const was=pts.has(ev.pointerId);pts.delete(ev.pointerId);if(pts.size<2)pinch=null;if(!pts.size)vp.classList.remove('drag');
   if(was&&moved<6&&ev.type==='pointerup'){const el=document.elementFromPoint(ev.clientX,ev.clientY);const t=el?.closest('.tg'),nd=el?.closest('.nd');
-    if(t){toggle(t.dataset.t)}else if(nd){pick(nd.dataset.id)}}};
+    if(t){toggle(t.dataset.t)}else if(nd){pick(nd.dataset.id)}else if(el?.closest('.pt,.lb')){show('rules')}}};
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 nds.addEventListener('keydown',ev=>{const nd=ev.target.closest('.nd');if(!nd)return;if(ev.key==='Enter'){pick(nd.dataset.id)}else if(ev.key===' '){ev.preventDefault();toggle(nd.dataset.id)}});
 function toggle(id){const [n]=find(id);if(!n||!n.c.length)return;n.o=!n.o;save();draw()}
@@ -949,9 +1012,10 @@ function pick(id){sel=id;draw();editor();center(id)}
 
 function focusBar(){const items=[['root','Semua carta','#fff'],...S.tree.c.map(n=>[n.id,n.t,COL[n.e]||'#e9e9e9'])];
   $('focus').innerHTML=items.map(([id,t,c])=>`<button data-f="${id}" class="${focusId===id?'on':''}"><i class="dot" style="background:${c}"></i>${esc(t)}</button>`).join('')+
-  `<input type="search" id="q" placeholder="Cari kotak" aria-label="Cari kotak"><button id="b-open">Buka semua</button><button id="b-close">Lipat semua</button>`;}
+  `<input type="search" id="q" placeholder="Cari kotak" aria-label="Cari kotak"><button id="b-mode">${mode==='pic'?'Tukar ke susunan tree':'Tukar ke susunan gambar asal'}</button>`+(mode==='pic'?'':`<button id="b-open">Buka semua</button><button id="b-close">Lipat semua</button>`);}
 $('focus').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.f){focusId=b.dataset.f;const [n]=find(focusId);if(n)n.o=true;focusBar();draw();fit();return}
+  if(b.id==='b-mode'){mode=mode==='pic'?'tree':'pic';try{localStorage.setItem('amelio.mode',mode)}catch(e){}focusBar();draw();fit();return}
   const [r]=find(focusId);if(b.id==='b-open'){walk(r,n=>n.o=true);save();draw();fit()}
   if(b.id==='b-close'){walk(r,(n,p,d)=>n.o=d<1);save();draw();fit()}});
 $('focus').addEventListener('input',ev=>{if(ev.target.id!=='q')return;const q=ev.target.value.trim().toLowerCase();hits=new Set();
@@ -1030,6 +1094,7 @@ $('rulesw').addEventListener('input',ev=>{const t=ev.target;
   if(t.dataset.h)S.rules[t.dataset.h].h=t.value;
   if(t.dataset.r)S.rules[t.dataset.r].items=t.value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
   if(t.id==='r-about')S.about=t.value;if(t.id==='r-leg')S.legend=t.value;save()});
+$('rulesw').addEventListener('focusout',()=>{if(mode==='pic')draw()});
 
 // ---- views & data
 function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id===v));document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -1041,7 +1106,7 @@ const dlg=$('dlg');
 $('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal()};
 $('d-close').onclick=()=>dlg.close();
 $('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('dt').value);$('d-msg').textContent='Dah copy.'}catch(e){$('dt').select();$('d-msg').textContent='Select semua text dan copy.'}};
-function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Dah buka.'}catch(e){$('d-msg').textContent='Text tu bukan carta yang disimpan.'}}
+function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);if(!o.v)S.v=1;mig();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Dah buka.'}catch(e){$('d-msg').textContent='Text tu bukan carta yang disimpan.'}}
 $('d-load').onclick=()=>load($('dt').value);
 $('d-file').onchange=ev=>{const f=ev.target.files[0];if(f)f.text().then(t=>{$('dt').value=t;load(t)})};
 let armed=0;
@@ -1051,6 +1116,7 @@ document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='
   if(ev.key==='Escape'&&sel&&!dlg.open){sel=null;ed.classList.remove('open');draw()}});
 
 focusBar();draw();
+document.fonts?.ready?.then(()=>{FC.clear();if(mode==='pic')draw()});
 const ro=new ResizeObserver(()=>{if(!ro.done){ro.done=1;fit()}});ro.observe(vp);
 }
 </script>
