@@ -40,11 +40,22 @@ button:disabled{opacity:.35;cursor:default}
 .q{font-size:17px;color:var(--acc);margin:0 0 12px;font-style:italic}
 .ban{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:0 0 14px;border-color:rgba(255,213,154,.55)}
 .ban>span{flex:1 1 280px}
-.hab{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:0 0 8px;min-height:50px;border-left:4px solid var(--c)}
+.hab{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;min-height:56px;padding:6px 8px 6px 12px;background:var(--soft);border:1px solid rgba(159,216,255,.25);border-left:4px solid var(--c);border-radius:12px}
+.hab span{display:flex;flex-direction:column;line-height:1.3}
+.hab em b{font-weight:500}
+.hab em .tx{color:#ff8a8a}
+.hab.no{background:rgba(239,43,45,.14);border-color:rgba(239,43,45,.45)}
+.hab.no span{opacity:.85}
+.hab.ok{border-color:rgba(63,185,80,.55)}
+.mk{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;background:rgba(6,9,20,.6);border:2.5px solid}
+.mk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:square}
+.mk.y{border-color:#3fb950;color:#3fb950}.mk.y.on,.mk.y:hover{background:#3fb950;color:#fff;border-color:#3fb950}
+.mk.n{border-color:#ef2b2d;color:#ef2b2d}.mk.n.on,.mk.n:hover{background:#ef2b2d;color:#fff;border-color:#ef2b2d}
+@media(hover:none){.mk.y:hover:not(.on){background:rgba(6,9,20,.6);color:#3fb950}.mk.n:hover:not(.on){background:rgba(6,9,20,.6);color:#ef2b2d}}
 .hab .bx{width:26px;height:26px;border-radius:8px;border:2px solid var(--c);display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal;font-weight:700}
 .hab span{flex:1}
 .hab em{font-style:normal;font-size:12px;color:var(--mute)}
-.hab.ok{background:color-mix(in srgb,var(--c) 20%,rgba(10,14,32,.85))}
+.hab.ok{background:rgba(63,185,80,.16)}
 .hab.ok .bx{background:var(--c);color:#0b0f1a}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em) 44px;gap:6px;margin-bottom:6px}
 select{background:rgba(6,9,20,.85);border:1px solid rgba(159,216,255,.28);border-radius:10px;padding:8px 10px;font-size:16px;width:100%;min-height:44px}
@@ -69,7 +80,7 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .cd.now{outline:2px solid var(--acc);outline-offset:-2px}
 .steps{padding-left:1.3em;margin:0}
 .steps li{margin-bottom:12px}
-@media(max-width:700px){header{gap:8px}header h1{font-size:16px}.clk b{font-size:17px}.clk span{font-size:11px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}nav button{flex:none}.dnav{grid-template-columns:44px 1fr 44px}.dnav>button:nth-child(4){grid-column:1/-1}.dnav b{font-size:15px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:14px;padding:0 4px}.stat{gap:8px}.stat div{padding:8px 10px}.stat b{font-size:19px}}
+@media(max-width:700px){.hab time{min-width:4.4em;font-size:12px}.hab{gap:8px;padding-left:10px}header{gap:8px}header h1{font-size:16px}.clk b{font-size:17px}.clk span{font-size:11px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}nav button{flex:none}.dnav{grid-template-columns:44px 1fr 44px}.dnav>button:nth-child(4){grid-column:1/-1}.dnav b{font-size:15px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:14px;padding:0 4px}.stat{gap:8px}.stat div{padding:8px 10px}.stat b{font-size:19px}}
 .clk{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;text-align:right;flex:none}
 .clk b{font-family:Orbitron,sans-serif;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 14px rgba(159,216,255,.5);font-variant-numeric:tabular-nums}
 .clk b small{font-size:13px;color:var(--cy);margin-left:2px}
@@ -78,14 +89,14 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .tm{font-family:"Exo 2",sans-serif;font-size:12px;font-weight:400;color:var(--mute);margin-left:8px;white-space:nowrap;letter-spacing:0}
 .card.nowc{border-color:var(--acc);box-shadow:0 0 26px rgba(255,213,154,.22)}
 .nowb{display:inline-block;font-family:"Exo 2",sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;background:var(--acc);color:#0b0f1a;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
-.hab em.ts{color:var(--acc)}
+.hab em .ts{color:#6ee787}
 .hsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px;font-size:13px;color:var(--mute)}
 .hsh:first-child{margin-top:0}
 .hsh b{color:#fff;font-weight:600;font-size:15px}
 .hsec.now .hsh b{color:var(--acc)}
 .hab time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--cy);min-width:5.6em;flex:none}
 .hab.nx{outline:2px solid var(--acc);outline-offset:1px}
-.hab em.nxl{color:var(--acc);font-weight:600}
+.hab em .nxl{color:var(--acc);font-weight:600}
 .hrow{grid-template-columns:7.5em minmax(0,1fr) minmax(0,8em) 44px!important}
 .hrow input[type=time]{padding:8px 6px}
 .work{display:grid;grid-template-columns:auto 7.5em auto 7.5em;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
@@ -1277,13 +1288,13 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   if(isT&&addD(k,1).endsWith('-01'))h+=banner('🗓️ '+L('Hari terakhir bulan: masa untuk review bulan (15 minit).','Last day of the month: time for the monthly review (15 minutes).'),'month',L('Review bulan','Review month'));
   h+=`<div class="dnav"><button data-dd="-1" aria-label="${L('Hari sebelum','Previous day')}">‹</button><b>${isT?L('Hari ini','Today')+' · ':''}${fmtD(k)}</b><button data-dd="1" aria-label="${L('Hari lepas','Next day')}"${isT?' disabled':''}>›</button>${isT?'':`<button data-dd="0">${L('Balik hari ini','Back to today')}</button>`}</div>`;
   h+=`<div class="stat">${statBox('🔥 '+streak(),L('hari berturut (≥ separuh checklist)','day streak (≥ half the checklist)'))}${statBox(nd+'/'+nh,L('checklist siap','checklist done'))}${statBox(wf?esc(aspName(wf,1)):'–',L('fokus minggu ni','this week’s focus'))}${statBox('💪 '+(d.win||0),L('kali menang lawan malas','times you beat laziness'))}</div>`;
-  const sh=sortedHab(),nA=nowAt(),nowSec=isT?secOf(nA):null,nxt=isT?sh.find(x=>!d.chk[x.id]&&tmin(x.at)>=tmin(nA)):null;
+  const sh=sortedHab(),nA=nowAt(),nowSec=isT?secOf(nA):null,nxt=isT?sh.find(x=>!d.chk[x.id]&&!d.miss?.[x.id]&&tmin(x.at)>=tmin(nA)):null;
   const chk=hEdit?`<div class="work"><span>💼 ${L('Waktu kerja','Work hours')}</span><input type="time" id="d-ws" value="${S.work.s}" aria-label="${L('Mula kerja','Work starts')}"><span class="dash">–</span><input type="time" id="d-we" value="${S.work.e}" aria-label="${L('Habis kerja','Work ends')}"></div>`+
       sh.map(x=>`<div class="hrow"><input type="time" data-hat="${x.id}" value="${x.at||'12:00'}" aria-label="${L('Masa','Time')}"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
       `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Senarai tersusun ikut masa sendiri. Nama ditukar untuk bahasa sekarang je. Waktu solat ni anggaran untuk KL; tukar ikut zon kau, dan dia berubah sikit ikut musim.','The list sorts itself by time. Names change for the current language only. Prayer times are estimates for Kuala Lumpur; change them for your zone, they shift slightly through the year.')}</p>`
     :SECS().map(([key,label,range])=>{const it=sh.filter(x=>secOf(x.at)===key);if(!it.length)return '';
       return `<div class="hsec${nowSec===key?' now':''}"><div class="hsh"><b>${label}</b><span>${range}</span>${nowSec===key?nowb():''}</div>${it.map(x=>{const ok=d.chk[x.id];
-        return `<button class="hab${ok?' ok':''}${nxt===x?' nx':''}" data-h="${x.id}" style="--c:${COL[x.a]||'#9fd8ff'}" aria-pressed="${!!ok}"><i class="bx">${ok?'✓':''}</i><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}</span>${ok>1?`<em class="ts">✓ ${fmtT(ok)}</em>`:nxt===x?`<em class="nxl">${L('Seterusnya','Next')}</em>`:`<em>${esc(aspName(x.a,1))}</em>`}</button>`}).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
+        const no=d.miss?.[x.id];return `<div class="hab${ok?' ok':''}${no?' no':''}${nxt===x?' nx':''}" style="--c:${COL[x.a]||'#9fd8ff'}"><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}<em>${ok>1?`<b class="ts">✓ ${fmtT(ok)}</b>`:no>1?`<b class="tx">✗ ${L('Tak buat','Missed')} · ${fmtT(no)}</b>`:nxt===x?`<b class="nxl">${L('Seterusnya','Next')}</b>`:esc(aspName(x.a,1))}</em></span><button class="mk y${ok?' on':''}" data-h="${x.id}" aria-pressed="${!!ok}" aria-label="${L('Siap','Done')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="mk n${no?' on':''}" data-hx="${x.id}" aria-pressed="${!!no}" aria-label="${L('Tak buat','Missed')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>`}).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
   h+=`<div class="cols">
   <div class="card${isT&&ph==='am'?' nowc':''}"><h3>🌅 ${L('Pagi: niat & fokus','Morning: intention & focus')}${isT&&ph==='am'?nowb():''}${tm(d.ta)}</h3>
    <p class="q">“${L('Untuk Allah, satu benda apa aku nak perbaiki hari ni?','For Allah, what one thing will I improve today?')}”</p>
@@ -1446,7 +1457,8 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(b.id==='d-hed'){hEdit=!hEdit;dash();return}
   if(b.id==='d-open'){const f=day(k).focus;if(f&&find(f)[0])goNode(f);return}
   push();
-  if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else d.chk[D.h]=Date.now()}
+  if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else{d.chk[D.h]=Date.now();if(d.miss)delete d.miss[D.h]}}
+  if(D.hx){const d=day(k,true);d.miss=d.miss||{};if(d.miss[D.hx])delete d.miss[D.hx];else{d.miss[D.hx]=Date.now();delete d.chk[D.hx]}}
   if(D.hd)S.habits=S.habits.filter(x=>x.id!==D.hd);
   if(b.id==='d-hadd')S.habits.push({id:'h'+Date.now().toString(36),t:'Benda baru',en:'New item',a:'Spiritual',at:nowAt()});
   if(b.id==='d-win'){const d=day(k,true);d.win=(d.win||0)+1;d.tw=Date.now()}
