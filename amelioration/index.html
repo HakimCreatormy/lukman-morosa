@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Amelioration</title>
-<meta name="claude:search" content="Versi tema angkasa (space) yang interaktif dan boleh edit untuk The Amelioration Chart dalam Manglish (Melayu campur English), peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Zoom dan gerak carta kotak kaca bercahaya dan anak panah biru muda atas latar bintang, nebula dan planet, lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
+<meta name="claude:search" content="Versi tema angkasa (space) yang interaktif dan boleh edit untuk The Amelioration Chart dalam Manglish (Melayu campur English), peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Zoom dan gerak carta kotak kaca bercahaya dan anak panah biru muda atas gambar angkasa sebenar (nebula, galaksi dan planet), lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070a14;--panel:rgba(16,22,44,.86);--glass:rgba(14,20,42,.78);--line:rgba(159,216,255,.55);--ink:#eef1ff;--mute:#9aa3c7;--soft:rgba(36,49,94,.55);--cy:#9fd8ff;--vi:#7b5cd6;--acc:#ffd59a}
+:root{color-scheme:dark;--bg:#070a14;--panel:rgba(16,22,44,.86);--glass:rgba(10,14,32,.84);--line:rgba(159,216,255,.55);--ink:#eef1ff;--mute:#9aa3c7;--soft:rgba(36,49,94,.55);--cy:#9fd8ff;--vi:#7b5cd6;--acc:#ffd59a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{color:var(--ink);font:16px/1.5 "Exo 2",Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;
- background:radial-gradient(ellipse 60% 50% at 18% 22%,rgba(123,92,214,.28),transparent 70%),radial-gradient(ellipse 55% 45% at 82% 70%,rgba(63,111,196,.25),transparent 70%),radial-gradient(ellipse 40% 30% at 60% 15%,rgba(159,216,255,.10),transparent 70%),linear-gradient(180deg,#0b0f1a,#060812 60%,#04050b)}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{color:var(--ink);font:16px/1.5 "Exo 2",Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;background:#05060f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,14,.25),rgba(4,6,14,.15) 50%,rgba(4,6,14,.3)),url(space-wide.jpg) center 40%/cover no-repeat #05060f}
+@media(max-aspect-ratio:1/1){body::before{background-image:linear-gradient(180deg,rgba(4,6,14,.25),rgba(4,6,14,.15) 50%,rgba(4,6,14,.3)),url(space.jpg);background-position:center bottom}}
 h1,h2,h3,.serif{font-family:Orbitron,"Exo 2",system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:var(--soft);border:1px solid rgba(159,216,255,.28);border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;font-weight:500}
@@ -36,11 +36,6 @@ main{flex:1;position:relative;overflow:hidden}
 .bar input{max-width:260px;flex:1 0 180px;min-height:40px}
 #vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
 #vp.drag{cursor:grabbing}
-.planet{position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;pointer-events:none;opacity:.8}
-.planet i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#c9b7ff 0,#7b5cd6 28%,#33246e 62%,#120d2c 100%);box-shadow:0 0 60px rgba(123,92,214,.45)}
-.planet i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 75% 78%,rgba(4,5,11,.85),transparent 55%)}
-.planet b{position:absolute;left:-28%;top:40%;width:156%;height:22%;border-radius:50%;border:6px solid rgba(255,213,154,.45);transform:rotate(-14deg);box-shadow:0 0 14px rgba(255,213,154,.25)}
-.moon{position:absolute;left:6%;top:14%;width:46px;height:46px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff,#9fd8ff 45%,#24315e);opacity:.55;box-shadow:0 0 24px rgba(159,216,255,.35)}
 #cv{position:absolute;left:0;top:0;transform-origin:0 0}
 #cv svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .nd{position:absolute;width:var(--w);height:var(--h);border:1.5px solid var(--line);background:var(--glass);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 8px;font-size:13px;line-height:1.2;color:var(--ink);cursor:pointer;user-select:none;border-radius:6px;box-shadow:0 0 10px rgba(159,216,255,.12)}
@@ -68,7 +63,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .big{font-size:40px;font-family:Orbitron,sans-serif;line-height:1}
 .x{position:absolute;right:10px;top:10px;width:44px;padding:0}
 .danger{border-color:rgba(248,113,113,.6);color:#ffb4ab}
-@media(max-width:700px){aside{top:auto;height:62%;width:100%;border-left:0;border-top:1px solid rgba(159,216,255,.3);border-radius:16px 16px 0 0}.hint{display:none}.planet{width:220px;height:220px;right:-70px;bottom:-80px}}
+@media(max-width:700px){aside{top:auto;height:62%;width:100%;border-left:0;border-top:1px solid rgba(159,216,255,.3);border-radius:16px 16px 0 0}.hint{display:none}}
 .page{overflow-y:auto;flex-direction:column;padding:clamp(20px,4vw,48px) max(16px,4vw)}
 .wrap{max-width:1240px;margin:0 auto;width:100%}
 .page h2{font-size:clamp(24px,3.6vw,40px);line-height:1.1;margin:0 0 8px;color:#fff;text-shadow:0 0 20px rgba(159,216,255,.35)}
@@ -114,7 +109,6 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 <header>
   <h1>Carta Amelioration</h1>
   <nav>
@@ -128,7 +122,7 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 <main>
   <section id="map" class="view show">
     <div class="bar" id="focus"></div>
-    <div id="vp"><div class="moon"></div><div class="planet"><i></i><b></b></div>
+    <div id="vp">
       <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fd8ff"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
       <div class="hint">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
       <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin">⤢</button></div>
@@ -1127,12 +1121,6 @@ document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='
   if(ev.key==='Escape'&&sel&&!dlg.open){sel=null;ed.classList.remove('open');draw()}});
 
 focusBar();draw();
-{const sky=$('sky');const paint=()=>{const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;sky.width=w*d;sky.height=h*d;const c=sky.getContext('2d');c.scale(d,d);
-  let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;const n=Math.round(w*h/2200);
-  for(let i=0;i<n;i++){const x=rnd()*w,y=rnd()*h,z=rnd(),s=z<.9?.6+z*.6:1.4+rnd()*1.2,t=rnd();
-    c.fillStyle=t<.12?'rgba(255,213,154,'+(.5+z*.5)+')':t<.3?'rgba(159,216,255,'+(.5+z*.5)+')':'rgba(238,241,255,'+(.35+z*.6)+')';
-    c.beginPath();c.arc(x,y,s,0,7);c.fill();if(s>1.6){c.fillStyle='rgba(159,216,255,.12)';c.beginPath();c.arc(x,y,s*3.5,0,7);c.fill()}}};
-  paint();const skyRO=new ResizeObserver(paint);skyRO.observe(document.body)}
 document.fonts?.ready?.then(()=>{FC.clear();if(mode==='pic')draw()});
 const ro=new ResizeObserver(()=>{if(!ro.done){ro.done=1;fit()}});ro.observe(vp);
 }
