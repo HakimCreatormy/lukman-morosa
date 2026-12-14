@@ -464,7 +464,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
 .ahint{grid-column:1/-1;margin:8px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(231,201,138,.25);background:rgba(231,201,138,.06);font-size:13px;line-height:1.55;color:var(--ink)}
 .ahint b{color:#f4dfae;font-weight:500}.ahint span{color:var(--mute)}
 .nd.fill{background:color-mix(in srgb,var(--fc,var(--c)) 72%,#0c0d16)!important;border-color:var(--fc,var(--c))!important;box-shadow:0 0 0 2px var(--fc,var(--c)),0 0 34px 2px var(--fc,var(--c))!important}
-.nd.fill span{color:#fff}
+.nd.fill span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -1327,7 +1327,8 @@ const $=id=>document.getElementById(id);
 // helpers
 function walk(n,f,p=null,d=0){f(n,p,d);n.c.forEach(k=>walk(k,f,n,d+1))}
 function find(id){let r=null,par=null;walk(S.tree,(n,p)=>{if(n.id===id){r=n;par=p}});return [r,par]}
-const fillCol=n=>{const t=path(n.id)[1];return (t&&COL[t.e])||'#9fd8ff'};
+const FILLC={Physical:'#d4a017',Mental:'#2fbf6a'};
+const fillCol=n=>{const t=path(n.id)[1];return (t&&(FILLC[t.e]||COL[t.e]))||'#9fd8ff'};
 const hasC=n=>!!((n.n&&String(n.n).trim())||n.acts?.length||n.s>0);
 function path(id){const out=[];(function go(n,a){if(n.id===id){out.push(...a,n);return true}return n.c.some(k=>go(k,[...a,n]))})(S.tree,[]);return out}
 function sec(id){const p=path(id);return p[1]?.t}
