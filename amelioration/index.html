@@ -1329,7 +1329,7 @@ function walk(n,f,p=null,d=0){f(n,p,d);n.c.forEach(k=>walk(k,f,n,d+1))}
 function find(id){let r=null,par=null;walk(S.tree,(n,p)=>{if(n.id===id){r=n;par=p}});return [r,par]}
 const FILLC={Physical:'#d4a017',Mental:'#2fbf6a'};
 const fillCol=n=>{const t=path(n.id)[1];return (t&&(FILLC[t.e]||COL[t.e]))||'#9fd8ff'};
-const hasC=n=>!!((n.n&&String(n.n).trim())||n.acts?.length||n.s>0);
+const hasC=n=>!!(n.acts?.length||n.s>0);
 function path(id){const out=[];(function go(n,a){if(n.id===id){out.push(...a,n);return true}return n.c.some(k=>go(k,[...a,n]))})(S.tree,[]);return out}
 function sec(id){const p=path(id);return p[1]?.t}
 function colOf(n,secName,pn){return SUBCOL[n.e]&&pn<=2?SUBCOL[n.e]:pn===1&&COL[n.e]?COL[n.e]:pn===0?'#9fd8ff':'rgba(159,216,255,.55)'}
