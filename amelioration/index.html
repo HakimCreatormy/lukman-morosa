@@ -259,6 +259,32 @@ input:focus,textarea:focus,select:focus{border-color:rgba(231,201,138,.5);outlin
 aside{background:rgba(10,11,18,.94);border-color:var(--hair)}
 .bar{background:rgba(5,6,12,.4);border-color:var(--hair)}
 @media(max-width:700px){.card{border-radius:22px;padding:18px 16px}.hab{padding:10px 10px 10px 14px}}
+
+/* ===== Glass Exclusive: chart ===== */
+.nd,#cv.pic .lb{background:rgba(12,13,22,.82)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px -12px rgba(0,0,0,.9)!important;font-family:Inter,sans-serif!important;font-weight:400;color:rgba(243,241,236,.86);letter-spacing:.005em}
+.nd::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:1.5px;border-radius:2px;background:var(--c,#e7c98a);opacity:.85}
+.nd.h{border-color:color-mix(in srgb,var(--c) 45%,transparent)!important;font-weight:500!important;color:#fff;letter-spacing:.06em;text-transform:uppercase;font-size:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,rgba(12,13,22,.9)),rgba(12,13,22,.9))!important;box-shadow:0 0 34px -10px var(--c),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.nd.h::before{left:10%;right:10%;height:2px;box-shadow:0 0 10px var(--c)}
+.nd.root{font-family:"Cormorant Garamond",serif!important;font-style:italic;font-weight:500!important;text-transform:none;letter-spacing:.01em;color:#f4dfae;border-color:rgba(231,201,138,.45)!important;background:linear-gradient(180deg,rgba(231,201,138,.12),rgba(12,13,22,.92))!important;box-shadow:0 0 50px -12px rgba(231,201,138,.6)!important}
+.nd.root::before{background:#e7c98a}
+.nd:hover{border-color:rgba(231,201,138,.4)!important}
+.nd.sel{border-color:#e7c98a!important;box-shadow:0 0 0 1px #e7c98a,0 0 28px -4px rgba(231,201,138,.7)!important}
+.nd.hit{background:rgba(231,201,138,.18)!important}
+.nd .tg{background:#0c0d16;border:1px solid rgba(231,201,138,.5);color:#e7c98a;font-size:12px;line-height:20px}
+.nd .sc{background:linear-gradient(90deg,#c9a464,#f4dfae);box-shadow:none;height:2px;border-radius:2px}
+.nd .nt{background:#e7c98a}
+.badges i{border:1px solid rgba(231,201,138,.45);color:#e7c98a;font-family:Inter;font-size:10px;font-weight:500;width:20px;height:20px}
+#cv.pic .lines{filter:grayscale(1) sepia(.5) hue-rotate(-10deg) brightness(1.05);opacity:.4}
+#cv.pic .tb{border:1px solid rgba(231,201,138,.45);border-radius:22px;background:linear-gradient(180deg,rgba(231,201,138,.1),rgba(10,11,18,.92));box-shadow:0 0 70px -20px rgba(231,201,138,.55)}
+#cv.pic .pn{border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(10,11,18,.85);box-shadow:none}
+#cv.pic .pt{font-family:Inter,sans-serif;color:rgba(243,241,236,.7)}
+#cv.pic .pt.hd{color:#e7c98a;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+#cv.pic .pt.big,#cv.pic .pt.ttl{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:#f4dfae;text-shadow:none}
+.zoom button{background:rgba(12,13,22,.85);border-color:rgba(255,255,255,.1)}
+.hint{background:rgba(10,11,18,.8);border-color:rgba(255,255,255,.08);border-radius:14px}
+.dot{box-shadow:none}
+#cv:not(.pic) .nd.h{text-transform:none;letter-spacing:.01em;font-size:13px}
+#cv:not(.pic) .nd.root{font-size:19px}
 </style>
 </head>
 <body>
@@ -279,7 +305,7 @@ aside{background:rgba(10,11,18,.94);border-color:var(--hair)}
   <section id="map" class="view show">
     <div class="bar" id="focus"></div>
     <div id="vp">
-      <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fd8ff"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
+      <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e7c98a"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
       <div class="hint" data-en="Drag to move, scroll or pinch to zoom. Tap a box to edit, score or add. The layout matches the original picture; switch to the tree layout to fold branches.">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
       <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin" data-en-aria="Fit to screen">⤢</button></div>
     </div>
@@ -1135,10 +1161,10 @@ function drawTree(){
   for(const p of pos){const n=p.n,st=stats(n),isH=p.pn<=2,big=p.pn===0;
     const c=colOf(n,null,p.pn);mx=Math.max(mx,p.x+W);my=Math.max(my,p.y+H);
     const bd=BADGE[n.e]&&p.pn===1?`<span class="badges" title="${L('Kiri: berapa banyak A2. Kanan: berapa banyak A3.','Left: number of A2. Right: number of A3.')}">${BADGE[n.e].map(b=>`<i>${b}</i>`).join('')}</span>`:'';
-    h+=`<div class="nd${isH?' h':''}${big?' root':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" style="--w:${W}px;--h:${H}px;left:${p.x}px;top:${p.y}px;border-color:${c};--gl:${p.pn<=2?c:'transparent'}">
+    h+=`<div class="nd${isH?' h':''}${big?' root':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" style="--w:${W}px;--h:${H}px;left:${p.x}px;top:${p.y}px;--c:${c};border-color:${c};--gl:${p.pn<=2?c:'transparent'}">
       <span>${esc(name(n))}</span>${bd}${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}${n.c.length?`<b class="tg" data-t="${n.id}">${n.o?'−':'+'}</b>`:''}</div>`;
     if(n.o)for(const k of n.c){const q=m.get(k.id);if(!q)continue;const x1=p.x+W,y1=p.y+H/2,x2=q.x,y2=q.y+H/2,mid=x1+(x2-x1)/2;
-      e+=`<path d="M${x1} ${y1}H${mid}V${y2}H${x2-2}" fill="none" stroke="#9fd8ff" stroke-opacity=".7" stroke-width="1.4" marker-end="url(#ar)"/>`}}
+      e+=`<path d="M${x1} ${y1}H${mid}V${y2}H${x2-2}" fill="none" stroke="#e7c98a" stroke-opacity=".35" stroke-width="1.1" marker-end="url(#ar)"/>`}}
   nds.innerHTML=h;lg.innerHTML=e;ln.setAttribute('width',mx+40);ln.setAttribute('height',my+40);
 }
 
@@ -1172,9 +1198,9 @@ function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).ma
    LEGB.map((b,i)=>`<div class="lb" data-fit="${i?13:22}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]+1}px;height:${b[3]+1}px"><span>${lbl[i]}</span></div>`).join('')}
 function drawPic(){const R=picRects();let h='',e='';
   for(const r of R){if(r.dup)continue;const n=r.n,st=stats(n),c=colOf(n,null,r.pn);
-    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
-    if(r.grp){const a=r.grp,sx=a.x+a.w/2,sy=a.y+a.h,tx=r.x+40,ty=r.y;e+=`<path d="M${sx} ${sy}C${sx} ${sy+300},${tx} ${ty-300},${tx} ${ty-3}" fill="none" stroke="#ffd59a" stroke-opacity=".6" stroke-width="3" stroke-dasharray="12 9" marker-end="url(#ar)"/>`}
-    if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#9fd8ff" stroke-opacity=".8" stroke-width="2" marker-end="url(#ar)"/>`}}
+    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;--c:${c};border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
+    if(r.grp){const a=r.grp,sx=a.x+a.w/2,sy=a.y+a.h,tx=r.x+40,ty=r.y;e+=`<path d="M${sx} ${sy}C${sx} ${sy+300},${tx} ${ty-300},${tx} ${ty-3}" fill="none" stroke="#e7c98a" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 8" marker-end="url(#ar)"/>`}
+    if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#e7c98a" stroke-opacity=".45" stroke-width="2" marker-end="url(#ar)"/>`}}
   nds.innerHTML=`<div class="pn" style="left:6px;top:1686px;width:1120px;height:260px"></div><div class="pn" style="left:2886px;top:1686px;width:1100px;height:260px"></div><img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',R.bottom);fitAll()}
 function fitAll(){if(!vp.clientWidth)return;const els=[...nds.querySelectorAll('[data-fit]')],todo=[];
   for(const el of els){const k=el.dataset.fit+'|'+el.style.width+'|'+el.style.height+'|'+el.textContent;el._k=k;
