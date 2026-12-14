@@ -460,7 +460,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
 <body>
 <header>
   <h1 data-en="Lukman, hamba Allah">Lukman, hamba Allah</h1>
-  <div class="clk" id="clk" aria-live="off"><b id="clk-t"></b><span id="clk-d"></span><span id="clk-u"></span></div>
+  <div class="clk" id="clk" aria-live="off"><b id="clk-t"></b><span id="clk-d"></span><span id="clk-u"></span><span id="sync-st"></span></div>
   <nav>
     <button id="t-dash" data-v="dash">Dashboard</button>
     <button id="t-misi" data-v="misi" data-en="Mission">Misi</button>
@@ -1303,7 +1303,7 @@ function i18n(){document.documentElement.lang=L('ms','en');document.title='Lukma
   document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.bmAria==null)el.dataset.bmAria=el.getAttribute('aria-label');el.setAttribute('aria-label',lang==='en'?el.dataset.enAria:el.dataset.bmAria)});
   document.querySelectorAll('#b-lang span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang))}
 const hist=[];
-const save=()=>{S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queuePush()};
 const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -2245,6 +2245,58 @@ function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggl
   if(v==='prog')prog();if(v==='misi')misi();if(v==='rules')rules();if(v==='dash')dash();if(v==='map'){draw();if(!fitted)fit()}}
 document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function refresh(){focusBar();draw();editor();if($('dash').classList.contains('show'))dash();if($('prog').classList.contains('show'))prog();if($('rules').classList.contains('show'))rules();if($('misi').classList.contains('show'))misi()}
+// ---- cloud sync: private per-person copy in the Claude account (db), same data on every device
+let DB=null,DBU='',syncReady=false,pushT=0,pushing=false,pushAgain=false,lastHash=[],pendR=null;
+const syncDev=Math.random().toString(36).slice(2,10),SCH=180000;
+function hashS(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function syncNote(t){const el=$('sync-st');if(el)el.textContent=t}
+function queuePush(){if(!DB||!syncReady)return;clearTimeout(pushT);pushT=setTimeout(pushNow,1500)}
+async function pushNow(){if(!DB)return;if(pushing){pushAgain=true;return}pushing=true;syncNote(L('☁️ Menyimpan…','☁️ Saving…'));
+  try{const js=JSON.stringify(S),parts=[];for(let i=0;i<js.length;i+=SCH)parts.push(js.slice(i,i+SCH));
+    const hs=parts.map(hashS);
+    for(let i=0;i<parts.length;i++)if(hs[i]!==lastHash[i])await DB.doc(DBU+'/c'+i).set({s:parts[i]});
+    await DB.doc(DBU+'/meta').set({n:parts.length,h:hs,ts:S.updated||Date.now(),dev:syncDev});
+    lastHash=hs;syncNote(L('☁️ Sync dengan akaun','☁️ Synced to account'));
+  }catch(e){syncNote(e&&e.code==='quota_exceeded'?L('⚠️ Storan akaun penuh','⚠️ Account storage full'):L('⚠️ Belum sync, data selamat dalam device ni','⚠️ Not synced yet, data is safe on this device'))}
+  pushing=false;if(pushAgain){pushAgain=false;queuePush()}}
+async function pullRemote(meta){const parts=[];
+  for(let i=0;i<meta.n;i++){const s=await DB.doc(DBU+'/c'+i).get();if(!s.exists)throw new Error('missing part');parts.push(String(s.data().s||''))}
+  const hs=parts.map(hashS);if(meta.h&&hs.join()!==meta.h.join())throw new Error('torn');lastHash=hs;return JSON.parse(parts.join(''))}
+function unionDay(a,b){for(const f in b){const x=a[f],y=b[f];
+  if(x==null)a[f]=y;
+  else if(Array.isArray(x)&&Array.isArray(y)){const ids=new Set(x.map(o=>o&&(o.id??o.ts)));for(const o of y)if(!ids.has(o&&(o.id??o.ts)))x.push(o)}
+  else if(x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)){for(const k in y)if(!(k in x))x[k]=y[k]}}}
+function mergeIn(base,o){const byId=(a,b)=>{const ids=new Set((a||[]).map(x=>x&&x.id));return [...(a||[]),...(b||[]).filter(x=>x&&!ids.has(x.id))]};
+  base.misi=base.misi||{};const om=o.misi||{};
+  if(om.money){base.misi.money=base.misi.money||{tx:[]};base.misi.money.tx=byId(base.misi.money.tx,om.money.tx);if(!base.misi.money.goal&&om.money.goal)base.misi.money.goal=om.money.goal}
+  if(om.sq)base.misi.sq=byId(base.misi.sq,om.sq);
+  for(const k of ['main','m','big','dob','bad','good','ana'])if(om[k]!=null&&base.misi[k]==null)base.misi[k]=om[k];
+  for(const k of ['log','weeks','months'])if(o[k]){base[k]=base[k]||{};for(const d in o[k]){if(!(d in base[k]))base[k][d]=o[k][d];else if(base[k][d]&&typeof base[k][d]==='object')unionDay(base[k][d],o[k][d])}}
+  return base}
+function setS(R){S=R;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}mig();if(sel&&!find(sel)[0])sel=null;if(!find(focusId)[0])focusId='root';refresh()}
+function applyRemote(R){if(document.activeElement?.matches('input,textarea,select')){pendR=R;return}pendR=null;setS(R)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendR&&!document.activeElement?.matches('input,textarea,select'))applyRemote(pendR)},50));
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+async function initSync(){const c=window.claude;if(!c||typeof c.use!=='function')return;
+  try{const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
+    DB=db;DBU='data/users/'+id;syncNote(L('☁️ Menyemak akaun…','☁️ Checking account…'));
+    const m=await withTO(DB.doc(DBU+'/meta').get(),15000);
+    let first=true;try{first=!localStorage.getItem('amelio.synced')}catch(e){}
+    let push=false;
+    if(m.exists){const meta=m.data(),R=await withTO(pullRemote(meta),20000),same=JSON.stringify(R)===JSON.stringify(S);
+      if(first&&!same){try{localStorage.setItem('amelio.backup.local',JSON.stringify(S))}catch(e){}
+        const rNew=(R.updated||0)>=(S.updated||0),base=JSON.parse(JSON.stringify(rNew?R:S));mergeIn(base,rNew?S:R);
+        if(JSON.stringify(base)!==JSON.stringify(R)){base.updated=Date.now();push=true}setS(base)}
+      else if(!same&&(meta.ts||0)>(S.updated||0))setS(R);
+      else if(!same&&(S.updated||0)>(meta.ts||0))push=true}
+    else if(!m.metadata?.fromCache)push=!!S.updated;
+    else{syncNote('');return}
+    syncReady=true;try{localStorage.setItem('amelio.synced','1')}catch(e){}
+    if(push)await pushNow();else syncNote(L('☁️ Sync dengan akaun','☁️ Synced to account'));
+    DB.doc(DBU+'/meta').onSnapshot(async s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const d=s.data();
+      if(d.dev===syncDev||(d.ts||0)<=(S.updated||0))return;try{applyRemote(await pullRemote(d))}catch(e){}},()=>{});
+  }catch(e){DB=DB&&syncReady?DB:null;syncNote(L('⚠️ Tak dapat sync sekarang, data selamat dalam device ni','⚠️ Cannot sync now, data is safe on this device'))}}
+setTimeout(initSync,0);
 $('b-undo').onclick=()=>{const h=hist.pop();if(!h)return;S=JSON.parse(h);if(sel&&!find(sel)[0])sel=null;if(!find(focusId)[0])focusId='root';save();refresh()};
 const dlg=$('dlg');
 $('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal()};
