@@ -316,6 +316,39 @@ aside{background:rgba(10,11,18,.94);border-color:var(--hair)}
 #rulesw p{color:rgba(243,241,236,.75);line-height:1.75}
 #rulesw textarea{border-radius:18px;line-height:1.7;font-size:15px}
 @media(max-width:700px){#rulesw .card{padding:22px 18px 16px;border-radius:24px}#rulesw li{font-size:15px}}
+
+/* ===== Misi ===== */
+input[type=number],input[type=date]{background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:14px;padding:9px 11px;font-size:16px;width:100%;min-height:44px;color:inherit;color-scheme:dark}
+input[type=number]:focus,input[type=date]:focus{border-color:rgba(231,201,138,.5);outline:none}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-bottom:18px;align-items:start;grid-auto-flow:dense}
+@media(min-width:940px){.mgrid>.life{grid-row:span 2}}
+#misiw .card{position:relative;border-radius:28px;padding:26px}
+#misiw .card::before{content:"";position:absolute;left:28px;right:28px;top:0;height:1.5px;background:linear-gradient(90deg,transparent,#e7c98a,transparent);opacity:.8}
+#misiw .card h3{color:#e7c98a}
+.lstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.lstat b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,4vw,36px);font-weight:500;color:#f4dfae;line-height:1.05}
+.lstat span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px;line-height:1.4}
+#life{width:100%;display:block}
+.two{display:grid;gap:14px}
+.two label{margin-top:4px}
+.two textarea{min-height:120px;line-height:1.6;font-size:15px}
+.two textarea.bad{border-color:rgba(248,113,113,.28);background:rgba(248,113,113,.05)}
+.two textarea.good{border-color:rgba(231,201,138,.35);background:rgba(231,201,138,.06)}
+.mt{font-size:18px;font-weight:500;color:#fff;line-height:1.35}
+.mbig{display:flex;align-items:baseline;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+.mbig span{font-family:"Cormorant Garamond",serif;font-size:clamp(52px,8vw,72px);line-height:.9;color:#f4dfae}
+.mbig small{color:var(--mute);font-size:15px}
+.mtrack{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin:6px 0 12px}
+.mtrack div{height:100%;border-radius:6px;background:linear-gradient(90deg,#c9a464,#f4dfae);box-shadow:0 0 14px -2px rgba(231,201,138,.7);max-width:100%}
+.mtrack i{position:absolute;top:-5px;width:2px;height:16px;background:#fff;opacity:.7;border-radius:2px;transform:translateX(-1px)}
+.mform{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.bwd{display:flex;gap:8px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.bwd i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.18);flex:none}
+.bwd i.y{background:linear-gradient(135deg,#f4dfae,#c9a464);border:0}
+.bwd i.n{border-color:rgba(248,113,113,.65)}
+.bwd i.now{box-shadow:0 0 0 3px rgba(231,201,138,.28)}
+.coach .aitext{font-size:15.5px;line-height:1.75;font-weight:400}
+@media(max-width:700px){#misiw .card{padding:22px 18px;border-radius:24px}.lstat{gap:6px}.lstat span{letter-spacing:.05em}}
 </style>
 </head>
 <body>
@@ -324,6 +357,7 @@ aside{background:rgba(10,11,18,.94);border-color:var(--hair)}
   <div class="clk" id="clk" aria-live="off"><b id="clk-t"></b><span id="clk-d"></span><span id="clk-u"></span></div>
   <nav>
     <button id="t-dash" data-v="dash">Dashboard</button>
+    <button id="t-misi" data-v="misi" data-en="Mission">Misi</button>
     <button id="t-map" class="on" data-v="map" data-en="Chart">Carta</button>
     <button id="t-prog" data-v="prog">Progress</button>
     <button id="t-rules" data-v="rules" data-en="Rules">Peraturan</button>
@@ -343,6 +377,7 @@ aside{background:rgba(10,11,18,.94);border-color:var(--hair)}
     <aside id="ed"></aside>
   </section>
   <section id="dash" class="view page"><div class="wrap" id="dashw"></div></section>
+  <section id="misi" class="view page"><div class="wrap" id="misiw"></div></section>
   <section id="prog" class="view page"><div class="wrap" id="progw"></div></section>
   <section id="rules" class="view page"><div class="wrap" id="rulesw"></div></section>
 </main>
@@ -1104,7 +1139,7 @@ function parse(src){
   return root;
 }
 function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
-const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Tak scroll phone lepas 11 malam','No phone scrolling after 11pm','Action & Quitting','23:00','h6'],['Tidur sebelum 12 malam','Sleep before midnight','Physical','23:30','h4']];
+const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Phone tidur luar bilik','Phone sleeps outside the bedroom','Action & Quitting','23:20','h6'],['Tidur sebelum 12 malam','Sleep before midnight','Physical','23:30','h4']];
 const HABITS2=[['Post content TikTok sofa','Post TikTok sofa content','Social','10:00','w1'],['Follow up customer / lead','Follow up customers / leads','Social','15:00','w2'],['Semak plan trading sebelum masuk','Check trading plan before entering','Mental','19:45','t1'],['Stop trade, tulis journal & rekod P&L','Stop trading, journal & record P&L','Action & Quitting','23:15','t2']];
 HABITS.push(...HABITS2);
 const PERSONAL=[
@@ -1126,7 +1161,7 @@ function addPersonal(t){const pks=new Set();walk(t,n=>{if(n.pk)pks.add(n.pk)});
   for(const P of PERSONAL){if(pks.has(P.pk))continue;let par=null;walk(t,n=>{if(!par&&n.e===P.under)par=n});if(par){par.c.push(mk(P));par.o=true}}
   return t}
 const freshHab=()=>HABITS.map(([t,en,a,at,id])=>({id,t,en,a,at}));
-const fresh=()=>({v:8,habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
+const fresh=()=>({v:9,misi:{},habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -1148,6 +1183,7 @@ if(S.v===6){const def=Object.fromEntries(freshHab().map(h=>[h.id,h])),out=[];
     if(!h.at)h.at=def[h.id]?.at||'12:00';out.push(h)}
   S.habits=out;S.work=S.work||{s:'08:00',e:'17:00'};S.v=7;save0();}
 if(S.v===7){addPersonal(S.tree);const have=new Set(S.habits.map(h=>h.id));for(const [t,en,a,at,id] of HABITS2)if(!have.has(id))S.habits.push({id,t,en,a,at});S.v=8;save0();}
+if(S.v===8){const h=(S.habits||[]).find(h=>h.id==='h6');if(h&&/scroll phone/i.test(h.t)){h.t='Phone tidur luar bilik';h.en='Phone sleeps outside the bedroom';h.at='23:20'}S.misi=S.misi||{};S.v=9;save0();}
 }
 mig();
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1347,6 +1383,131 @@ function prog(){const secs=S.tree.c;const all=stats(S.tree);
   ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(name(s))}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':L('belum bagi markah','not scored yet')}</span></h3>
     ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(name(k)):L('Seluruh aspek','Whole aspect')}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
 $('progw').addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)goNode(g.dataset.go)});
+// ---- misi (mission)
+const MS=()=>{S.misi=S.misi||{};return S.misi};
+const LIFE=63;
+const fmtN=v=>(+v||0).toLocaleString(lang==='en'?'en-US':'ms-MY',{maximumFractionDigits:2});
+const dobOf=()=>MS().dob||(()=>{const d=new Date();d.setFullYear(d.getFullYear()-32);return dk(d)})();
+function lifeNow(){const b=pd(dobOf()),n=new Date();let y=n.getFullYear()-b.getFullYear();const lb=new Date(b);lb.setFullYear(b.getFullYear()+y);if(lb>n){y--;lb.setFullYear(lb.getFullYear()-1)}
+  const w=Math.max(0,Math.min(51,Math.floor((n-lb)/6048e5)));return {y,w,idx:y*52+w}}
+function drawLife(){const c=$('life');if(!c||!c.clientWidth)return;const W=c.clientWidth,cols=52,lab=22,cell=(W-lab)/cols,H=Math.ceil(cell*LIFE)+4,dpr=devicePixelRatio||1;
+  c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.height=H+'px';const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const {idx}=lifeNow(),r=Math.max(1,cell*.32);x.font='500 9px Inter,sans-serif';x.textAlign='right';x.textBaseline='middle';
+  for(let y=0;y<LIFE;y++){const cy=y*cell+cell/2+2;if(y%10===0||y===40){x.fillStyle=y===40?'#e7c98a':'rgba(243,241,236,.35)';x.fillText(y,lab-5,cy)}
+    for(let w=0;w<cols;w++){const i=y*52+w;x.beginPath();x.arc(lab+w*cell+cell/2,cy,i===idx?r*1.35:r,0,7);
+      if(i===idx){x.fillStyle='#fff';x.shadowColor='#e7c98a';x.shadowBlur=12;x.fill();x.shadowBlur=0}
+      else{x.fillStyle=i<idx?'rgba(231,201,138,.55)':y===40?'rgba(231,201,138,.25)':'rgba(255,255,255,.09)';x.fill()}}}}
+let medit=false;
+function mState(m){const d0=pd(m.start),day=Math.max(1,Math.min(90,Math.floor((Date.now()-d0)/864e5)+1)),over=Date.now()-d0>=90*864e5,cur=+m.cur||0,
+  p=Math.min(1,cur/m.target),pace=day/90,diff=cur-m.target*pace,need=Math.max(0,m.target-cur)/Math.max(1,90-day+1);return {day,over,cur,p,pace,diff,need}}
+function misi(){const M=MS(),ln=lifeNow(),i40=Math.max(0,40*52-ln.idx),i63=Math.max(0,LIFE*52-ln.idx),ws=wkStart(today()),B=M.big||{},b=B[ws]||{},m=M.m,u=m?esc(m.unit||''):'';
+  const IDEAS=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Dapat 100 customer sofa','Get 100 sofa customers'),100,L('customer','customers')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']];
+  const form=()=>`<label for="m-t">${L('Apa satu hasil besar yang kau nak dalam 90 hari?','What one big result do you want in 90 days?')}</label>
+    <input id="m-t" type="text" value="${esc(medit&&m?m.t:'')}" placeholder="${L('contoh: Withdraw USD 900 dari trading','e.g. Withdraw USD 900 from trading')}">
+    <div class="mform"><div><label for="m-tg">${L('Sasaran (nombor)','Target (number)')}</label><input id="m-tg" type="number" inputmode="decimal" min="0" value="${medit&&m?m.target:''}" placeholder="900"></div>
+    <div><label for="m-u">Unit</label><input id="m-u" type="text" value="${esc(medit&&m?m.unit||'':'')}" placeholder="USD"></div></div>
+    ${medit?'':`<p class="note" style="margin:14px 0 8px">${L('Idea dari matlamat kau:','Ideas from your goals:')}</p><div class="chips">${IDEAS.map((x,i)=>`<button class="chip" data-mi="${i}">${esc(x[0])}</button>`).join('')}</div>`}
+    <p class="note" style="margin-top:12px">${L('Pilih satu je. Hasil yang boleh dikira, bukan perasaan.','Pick just one. A result you can count, not a feeling.')}</p>
+    <div class="row" style="margin-top:12px"><button id="m-start" class="on btn-lg">${medit?L('Simpan','Save'):L('Mula misi 90 hari','Start 90-day mission')}</button>${medit?`<button id="m-cancel" class="btn-lg">${L('Batal','Cancel')}</button>`:''}</div>`;
+  let mHTML;
+  if(!m||medit)mHTML=form();
+  else{const st=mState(m);
+    mHTML=`<div class="mt">${esc(m.t)}</div><p class="note">${L('Hari','Day')} ${st.day} / 90 · ${L('tamat','ends')} ${fmtS(addD(m.start,89))}</p>
+    <div class="mbig"><span>${fmtN(st.cur)}</span><small>/ ${fmtN(m.target)} ${u}</small></div>
+    <div class="mtrack" title="${L('Garis putih = patut sampai mana hari ni','White line = where you should be today')}"><div style="width:${st.p*100}%"></div><i style="left:${st.pace*100}%"></i></div>
+    <p class="note">${st.cur>=m.target?'🏆 '+L('Misi berjaya. Alhamdulillah.','Mission complete. Alhamdulillah.'):st.over?L('Misi dah tamat 90 hari.','The 90 days are over.'):st.diff>=0?'✅ '+L(`Depan jadual ${fmtN(st.diff)} ${u}.`,`Ahead of pace by ${fmtN(st.diff)} ${u}.`):'⚠️ '+L(`Belakang jadual ${fmtN(-st.diff)} ${u}. Kena buat ${fmtN(st.need)} ${u} sehari untuk kejar.`,`Behind pace by ${fmtN(-st.diff)} ${u}. You need ${fmtN(st.need)} ${u} a day to catch up.`)}</p>
+    ${st.over||st.cur>=m.target?`<div class="row" style="margin-top:12px"><button id="m-new" class="on btn-lg">${L('Mula misi baru','Start a new mission')}</button></div>`:
+    `<div class="actrow" style="margin-top:14px"><input id="m-add" type="number" inputmode="decimal" placeholder="${L(`+ berapa ${m.unit||''} hari ni?`,`+ how many ${m.unit||''} today?`)}"><button id="m-go" class="on">${L('Tambah','Add')}</button></div>`}
+    <details class="other" id="m-hist" style="margin-top:14px"${misi.open?' open':''}><summary>${L('Sejarah & edit','History & edit')}</summary>
+      ${(m.log||[]).slice(-10).reverse().map(x=>`<div class="actl" style="grid-template-columns:auto minmax(0,1fr) auto"><time>${fmtDT(x.ts)}</time><span>${x.v>0?'+':''}${fmtN(x.v)} ${u}</span><button class="danger" data-ml="${x.ts}" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')||`<p class="note">${L('Belum ada rekod.','No entries yet.')}</p>`}
+      <div class="row" style="margin-top:10px"><button id="m-edit">${L('Edit misi','Edit mission')}</button><button id="m-del" class="danger">${L('Padam misi','Delete mission')}</button></div></details>`}
+  const past=(M.past||[]).slice(-4).reverse();
+  const dots=[];for(let i=7;i>=0;i--){const k=addD(ws,-7*i),o=B[k];dots.push(`<i class="${o?.done?'y':o?.t&&i?'n':''}${i?'':' now'}" title="${fmtS(k)}"></i>`)}
+  const doneN=Object.values(B).filter(x=>x.done).length,last=(M.coach||[])[0];
+  $('misiw').innerHTML=`<h2>${L('Misi hidup','Life mission')}</h2>
+  <p class="lead">${L(`Umur ${ln.y} bukan lambat. Nabi SAW terima wahyu pada umur 40. Yang tentukan hidup kau bukan umur, tapi apa kau isi dalam minggu-minggu yang tinggal.`,`${ln.y} is not late. The Prophet (peace be upon him) received revelation at 40. What decides your life is not your age but what you put into the weeks you have left.`)}</p>
+  <div class="mgrid">
+    <div class="card life"><h3>⏳ ${L('Hidup kau dalam minggu','Your life in weeks')}</h3>
+      <div class="lstat"><div><b>${fmtN(ln.idx)}</b><span>${L('minggu dah lalu','weeks lived')}</span></div><div><b>${fmtN(i40)}</b><span>${L('minggu sebelum umur 40','weeks until 40')}</span></div><div><b>${fmtN(i63)}</b><span>${L('minggu sampai umur 63','weeks until 63')}</span></div></div>
+      <canvas id="life" role="img" aria-label="${L(`${fmtN(ln.idx)} minggu dah lalu daripada ${fmtN(LIFE*52)}`,`${fmtN(ln.idx)} of ${fmtN(LIFE*52)} weeks lived`)}"></canvas>
+      <p class="note" style="margin-top:12px">${L('Satu titik = satu minggu, satu baris = satu tahun. Titik putih = minggu ni. Baris emas = umur 40. Sampai 63, umur Nabi SAW wafat.','One dot = one week, one row = one year. White dot = this week. Gold row = age 40. Up to 63, the age the Prophet (peace be upon him) passed away.')}</p>
+      <div class="row" style="align-items:center;margin-top:10px"><label for="m-dob" style="margin:0;flex:none">${L('Tarikh lahir','Date of birth')}</label><input id="m-dob" type="date" value="${esc(M.dob||'')}" style="flex:1;max-width:220px"></div>
+      ${M.dob?'':`<p class="note">${L('Sekarang guna anggaran umur 32. Masukkan tarikh lahir supaya tepat.','Using an estimate of age 32 for now. Enter your date of birth to make it exact.')}</p>`}
+    </div>
+    <div class="card"><h3>🔀 ${L(`Dua jalan: kau umur ${ln.y+5}`,`Two roads: you at ${ln.y+5}`)}</h3>
+      <p class="note" style="margin-top:-6px">${L('Tulis jujur. Baca balik bila malas datang.','Write it honestly. Read it again when laziness shows up.')}</p>
+      <div class="two"><div><label for="mf-bad">${L('Kalau aku kekal macam ni 5 tahun lagi…','If I stay exactly like this for 5 more years…')}</label><textarea id="mf-bad" class="bad" data-mf="bad" placeholder="${L('Duit aku masih… Badan aku… Hubungan dengan Allah… Aku rasa…','My money is still… My body… My connection with Allah… I feel…')}">${esc(M.bad||'')}</textarea></div>
+      <div><label for="mf-good">${L('Kalau aku berubah mulai minggu ni…','If I change starting this week…')}</label><textarea id="mf-good" class="good" data-mf="good" placeholder="${L('Aku seorang yang… Setiap hari aku… Aku dah capai…','I am someone who… Every day I… I have achieved…')}">${esc(M.good||'')}</textarea></div></div>
+    </div>
+    <div class="card"><h3>🎯 ${L('Misi 90 hari','90-day mission')}</h3>${mHTML}
+      ${past.length?`<details class="other" style="margin-top:14px"><summary>${L('Misi lepas','Past missions')}</summary>${past.map(x=>`<div class="actl" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.t)}</span><em style="font-style:normal">${fmtN(x.cur)} / ${fmtN(x.target)} ${esc(x.unit||'')}</em></div>`).join('')}</details>`:''}
+    </div>
+    <div class="card"><h3>🪨 ${L('Satu langkah besar minggu ni','One big move this week')}</h3>
+      <p class="note" style="margin-top:-6px">${L('Satu benda yang kalau siap minggu ni, misi kau bergerak paling jauh. Bukan kerja rutin. Biasanya benda yang kau asyik tangguh.','One thing that, if done this week, moves your mission the furthest. Not routine work. Usually the thing you keep putting off.')}</p>
+      <input id="bm-t" type="text" value="${esc(b.t||'')}" placeholder="${L('contoh: Siapkan sistem follow-up customer dalam Google Sheet','e.g. Build a customer follow-up system in Google Sheets')}">
+      <div class="row" style="margin-top:10px"><button id="bm-done" class="${b.done?'on':''} btn-lg"${b.t?'':' disabled'}>${b.done?'✓ '+L('Siap minggu ni','Done this week'):L('Tanda siap','Mark done')}</button></div>
+      <div class="bwd"><span class="note">${L('8 minggu terakhir','Last 8 weeks')}</span>${dots.join('')}<span class="note" style="margin-left:auto">${L(`${doneN} siap`,`${doneN} done`)}</span></div>
+    </div>
+  </div>
+  ${SAMPLE?`<div class="card coach"><h3>🤖 ${L('Coach jujur','Honest coach')}</h3>
+    <p class="note" style="margin-top:-6px">${L('AI baca checklist, aktiviti, misi dan dua jalan kau untuk 7 hari lepas, lepas tu cakap terus terang apa yang jalan dan apa yang bocor. Buat setiap hari Ahad.','The AI reads your checklist, activities, mission and two roads for the last 7 days, then tells you straight what is working and what is leaking. Do it every Sunday.')}</p>
+    <div class="row" style="margin:12px 0"><button id="c-go" class="on btn-lg">${L('Minta review minggu ni','Get this week\'s review')}</button></div>
+    <div id="c-out">${last?`<div class="aitext">${esc(last.text)}</div><p class="note" style="margin-top:8px">${fmtDT(last.ts)}</p>`:''}</div>
+    ${(M.coach||[]).length>1?`<details class="other"><summary>${L('Review lepas','Past reviews')}</summary>${M.coach.slice(1).map(x=>`<p class="note" style="margin:12px 0 4px">${fmtDT(x.ts)}</p><div class="aitext" style="font-size:14px;color:var(--mute)">${esc(x.text)}</div>`).join('')}</details>`:''}
+  </div>`:''}`;
+  drawLife()}
+function coachPrompt(){const M=MS(),t=today(),ln=lifeNow(),lines=[],miss={},acts=[];
+  for(let i=6;i>=0;i--){const k=addD(t,-i),d=S.log[k]||{},p=pct(k),fn=d.focus&&find(d.focus)[0];
+    lines.push(`${k}${i?'':' (today, still in progress)'}: checklist ${p==null?'-':Math.round(p*100)+'%'}${fn?`, focus box: ${fn.en||fn.e||fn.t}`:''}${d.act?`, planned action: ${d.act}`:''}${d.fd?`, did it: ${({y:'yes',h:'half',n:'no'})[d.fd]}`:''}${d.mood?`, mood ${d.mood}/5`:''}${d.win?`, beat laziness ${d.win}x`:''}${d.note?`, note: ${String(d.note).slice(0,160)}`:''}`);
+    const c=d.chk||{};if(i)for(const h of S.habits)if(!c[h.id])miss[h.en||h.t]=(miss[h.en||h.t]||0)+1;for(const a of d.acts||[])acts.push(`${k}: ${String(a.x).slice(0,140)}`)}
+  const mm=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`${k} (missed ${v}/6)`).join('; ')||'none';
+  const m=M.m,st=m&&mState(m),B=M.big||{},ws=wkStart(t),b=B[ws]||{};
+  const bigs=[];for(let i=1;i<=4;i++){const o=B[addD(ws,-7*i)];if(o?.t)bigs.push(`"${o.t}" ${o.done?'done':'NOT done'}`)}
+  return `You are a direct, caring life coach for a ${ln.y}-year-old Muslim man in Malaysia. He works 8am-5pm running sofa production and making TikTok content for his company, and trades gold (XAUUSD) after Maghrib. His known weaknesses: overtrading and overleverage, lust and late-night phone use, scrolling. He feels stuck: "I'm ${ln.y} and still at the same level." He wants to succeed in life.
+
+His last 7 days:
+${lines.join('\n')}
+Most-missed checklist items (last 6 full days): ${mm}
+Activities he logged: ${acts.slice(-20).join(' | ')||'none'}
+90-day mission: ${m?`"${m.t}", ${st.cur}/${m.target} ${m.unit||''}, day ${st.day}/90, ${st.diff>=0?'ahead of':'behind'} pace by ${Math.abs(Math.round(st.diff*100)/100)}`:'not set yet'}
+This week's one big move: ${b.t?`"${b.t}" (${b.done?'done':'not done yet'})`:'not set'}. Previous weeks: ${bigs.join('; ')||'none'}
+His two roads in 5 years. If nothing changes: "${String(M.bad||'').slice(0,400)||'not written'}". If he changes: "${String(M.good||'').slice(0,400)||'not written'}"
+
+Write his weekly review. Be honest and specific to this data: name real patterns, no generic advice. Never shame him; where it fits naturally, remind him the door of change is always open. If the data is thin, say so plainly and tell him exactly what to log this week.
+Plain text only, no markdown, no ** or #. Use exactly these four parts with these headers, each followed by 1-3 short lines:
+✅ ${L('Apa yang jalan','What is working')}
+⚠️ ${L('Apa yang bocor','What is leaking')}
+🎯 ${L('Satu langkah minggu depan','One move for next week')}
+💬 ${L('Ingat','Remember')}
+Maximum 170 words. ${lang==='en'?'Write in English.':'Write in casual Malaysian Malay mixed with English (Manglish), using "kau" and "aku".'}`}
+async function coach(){const b=$('c-go');if(!SAMPLE||coach.busy)return;coach.busy=1;if(b)b.disabled=true;$('c-out').innerHTML=`<p class="think">🤖 ${L('Coach tengah baca minggu kau…','The coach is reading your week…')}</p>`;let err=null;
+  try{const r=await SAMPLE(coachPrompt(),{modelTier:'default'});const text=String(r?.text||'').trim().slice(0,3000);if(!text)throw new Error('empty');push();const M=MS();(M.coach=M.coach||[]).unshift({ts:Date.now(),text});M.coach=M.coach.slice(0,12);save()}
+  catch(e){console.warn('coach',e);err=e&&e.code==='rate_limited'?L('Terlalu banyak permintaan. Cuba lagi sekejap lagi.','Too many requests. Try again in a moment.'):L('Coach tak dapat jawab sekarang. Cuba lagi nanti.','The coach could not answer right now. Try again later.')}
+  coach.busy=0;if($('misi').classList.contains('show')){misi();if(err)$('c-out')?.insertAdjacentHTML('afterbegin',`<p class="warn">${err}</p>`)}}
+const mw=$('misiw');
+mw.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea')&&!typing){push();typing=ev.target}});
+mw.addEventListener('focusout',()=>{typing=null});
+mw.addEventListener('keydown',ev=>{if(ev.target.id==='m-add'&&ev.key==='Enter'){ev.preventDefault();$('m-go').click()}});
+mw.addEventListener('toggle',ev=>{if(ev.target.id==='m-hist')misi.open=ev.target.open},true);
+mw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const M=MS(),D=b.dataset;
+  if(D.mi!=null){const x=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Dapat 100 customer sofa','Get 100 sofa customers'),100,L('customer','customers')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']][+D.mi];$('m-t').value=x[0];$('m-tg').value=x[1];$('m-u').value=x[2];return}
+  if(b.id==='m-start'){const t=$('m-t').value.trim(),tg=+$('m-tg').value,u=$('m-u').value.trim();
+    if(!t||!(tg>0)){(!t?$('m-t'):$('m-tg')).focus();return}push();
+    if(medit&&M.m){Object.assign(M.m,{t,target:tg,unit:u})}else M.m={t,target:tg,unit:u,cur:0,start:today(),log:[]};medit=false;save();misi();return}
+  if(b.id==='m-cancel'){medit=false;misi();return}
+  if(b.id==='m-edit'){medit=true;misi();$('m-t')?.focus();return}
+  if(b.id==='m-del'){if(!confirm(L('Padam misi ni? Boleh undo balik.','Delete this mission? You can undo.')))return;push();delete M.m;medit=false;save();misi();return}
+  if(b.id==='m-new'){push();(M.past=M.past||[]).push({...M.m,end:today()});delete M.m;save();misi();return}
+  if(b.id==='m-go'){const v=+$('m-add').value;if(!v){$('m-add').focus();return}push();M.m.cur=Math.round(((+M.m.cur||0)+v)*100)/100;(M.m.log=M.m.log||[]).push({ts:Date.now(),v});save();misi();return}
+  if(D.ml){misi.open=true;push();const x=(M.m.log||[]).find(x=>x.ts===+D.ml);if(x){M.m.cur=Math.round(((+M.m.cur||0)-x.v)*100)/100;M.m.log=M.m.log.filter(y=>y!==x)}save();misi();return}
+  if(b.id==='bm-done'){push();const ws=wkStart(today()),B=(M.big=M.big||{}),o=(B[ws]=B[ws]||{});o.done=!o.done;o.ts=Date.now();save();misi();return}
+  if(b.id==='c-go'){coach();return}});
+mw.addEventListener('input',ev=>{const t=ev.target,M=MS();
+  if(t.dataset.mf){M[t.dataset.mf]=t.value;save()}
+  if(t.id==='bm-t'){const ws=wkStart(today()),B=(M.big=M.big||{}),o=(B[ws]=B[ws]||{});o.t=t.value;o.ts=Date.now();if(!o.t&&!o.done)delete B[ws];const d=$('bm-done');if(d)d.disabled=!t.value.trim();save()}});
+mw.addEventListener('change',ev=>{if(ev.target.id==='m-dob'){push();const v=ev.target.value;if(v)MS().dob=v;else delete MS().dob;save();misi()}});
+addEventListener('resize',()=>{clearTimeout(drawLife.t);drawLife.t=setTimeout(()=>{if($('misi').classList.contains('show'))drawLife()},150)});
+
 
 // ---- rules
 let redit=false;
@@ -1486,7 +1647,7 @@ function actSugg(text){const m=detect(text);if(!text.trim())return `<p class="no
   return `<p class="note">${L('Akan disimpan ke','Will be saved to')}:</p><div class="chips">${m.map(n=>`<button data-ap="${n.id}" class="chip${n.id===pick?' on':''}"><i class="dot" style="background:${aspCol(n)}"></i>${crumb(n)}</button>`).join('')}</div>
    <details class="other"><summary>${L('Bukan ni? Pilih kotak lain','Not these? Pick another box')}</summary><select id="act-sel">${focusOpts(m.some(n=>n.id===pick)?null:pick,null)}</select></details>`}
 let SAMPLE=null;
-(function getAI(tries=0){const c=window.claude;if(c&&typeof c.use==='function'){c.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&$('dash').classList.contains('show')&&!document.activeElement?.matches('input,textarea,select'))dash()}).catch(()=>{});return}if(tries<20)setTimeout(()=>getAI(tries+1),500)})();
+(function getAI(tries=0){const c=window.claude;if(c&&typeof c.use==='function'){c.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&!document.activeElement?.matches('input,textarea,select')){if($('dash').classList.contains('show'))dash();if($('misi').classList.contains('show'))misi()}}).catch(()=>{});return}if(tries<20)setTimeout(()=>getAI(tries+1),500)})();
 function parseJSON(t){if(t&&typeof t==='object')return t;const s=String(t||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('no json');return JSON.parse(s.slice(a,b+1))}
 async function askAI(x){const nodes=[];walk(S.tree,(n,p,d)=>{if(d)nodes.push(n)});
   const lines=nodes.map((n,i)=>`${i}|${path(n.id).slice(1).map(a=>a.t).join(' > ')}${(n.en||n.e)&&(n.en||n.e)!==n.t?` [${n.en||n.e}]`:''}`).join('\n');
@@ -1760,9 +1921,9 @@ function tick(){const d=new Date(),h=d.getHours(),h12=h%12||12;
 // ---- views & data
 function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id===v));document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   try{localStorage.setItem('amelio.view',v)}catch(e){}
-  if(v==='prog')prog();if(v==='rules')rules();if(v==='dash')dash();if(v==='map'){draw();if(!fitted)fit()}}
+  if(v==='prog')prog();if(v==='misi')misi();if(v==='rules')rules();if(v==='dash')dash();if(v==='map'){draw();if(!fitted)fit()}}
 document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
-function refresh(){focusBar();draw();editor();if($('dash').classList.contains('show'))dash();if($('prog').classList.contains('show'))prog();if($('rules').classList.contains('show'))rules()}
+function refresh(){focusBar();draw();editor();if($('dash').classList.contains('show'))dash();if($('prog').classList.contains('show'))prog();if($('rules').classList.contains('show'))rules();if($('misi').classList.contains('show'))misi()}
 $('b-undo').onclick=()=>{const h=hist.pop();if(!h)return;S=JSON.parse(h);if(sel&&!find(sel)[0])sel=null;if(!find(focusId)[0])focusId='root';save();refresh()};
 const dlg=$('dlg');
 $('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal()};
