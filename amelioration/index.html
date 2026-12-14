@@ -1253,14 +1253,13 @@ function parse(src){
 }
 function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
 const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Phone tidur luar bilik','Phone sleeps outside the bedroom','Action & Quitting','23:20','h6'],['Tidur sebelum 12 malam','Sleep before midnight','Physical','23:30','h4']];
-const HABITS2=[['Post content TikTok sofa','Post TikTok sofa content','Social','10:00','w1'],['Follow up customer / lead','Follow up customers / leads','Social','15:00','w2'],['Semak plan trading sebelum masuk','Check trading plan before entering','Mental','19:45','t1'],['Stop trade, tulis journal & rekod P&L','Stop trading, journal & record P&L','Action & Quitting','23:15','t2']];
+const HABITS2=[['Post content TikTok sofa','Post TikTok sofa content','Social','10:00','w1'],['Semak plan trading sebelum masuk','Check trading plan before entering','Mental','19:45','t1'],['Stop trade, tulis journal & rekod P&L','Stop trading, journal & record P&L','Action & Quitting','23:15','t2']];
 HABITS.push(...HABITS2);
 const PERSONAL=[
- {under:'Service',pk:'work',t:'Kerja: produksi sofa & content TikTok',en:'Work: sofa production & TikTok content',n:'Value aku: buat sistem untuk company dan consistent buat content promote company.\nGoal tahun ni: disiplin dapatkan customer sebanyak yang boleh.\nSkill nak improve: skill buat duit.',c:[
+ {under:'Service',pk:'work',t:'Kerja: produksi sofa & content TikTok',en:'Work: sofa production & TikTok content',n:'Value aku: buat sistem untuk company dan consistent buat content promote company.\nSkill nak improve: skill buat duit.',c:[
   {t:'Produksi sofa',en:'Sofa production'},
   {t:'Content TikTok (consistent)',en:'TikTok content (consistent)'},
   {t:'Sistem untuk company',en:'Systems for the company'},
-  {t:'Dapat customer (disiplin)',en:'Getting customers (discipline)',n:'Goal: disiplin dapat customer sebanyak yang boleh. Track berapa lead dan customer setiap minggu.'},
   {t:'Skill buat duit',en:'Money-making skill'}]},
  {under:'Investments',pk:'trade',t:'Trading XAUUSD',en:'XAUUSD trading',n:'Pair: XAUUSD (emas)\nGaya: scalping & intraday\nStrategi: momentum\nMasa trade: lepas Maghrib sampai malam\nBroker: banyak\nGoal: consistent withdraw USD10 sehari',c:[
   {t:'Strategi: momentum',en:'Strategy: momentum'},
@@ -1274,7 +1273,7 @@ function addPersonal(t){const pks=new Set();walk(t,n=>{if(n.pk)pks.add(n.pk)});
   for(const P of PERSONAL){if(pks.has(P.pk))continue;let par=null;walk(t,n=>{if(!par&&n.e===P.under)par=n});if(par){par.c.push(mk(P));par.o=true}}
   return t}
 const freshHab=()=>HABITS.map(([t,en,a,at,id])=>({id,t,en,a,at}));
-const fresh=()=>({v:9,misi:{},habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
+const fresh=()=>({v:10,misi:{},habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -1297,6 +1296,11 @@ if(S.v===6){const def=Object.fromEntries(freshHab().map(h=>[h.id,h])),out=[];
   S.habits=out;S.work=S.work||{s:'08:00',e:'17:00'};S.v=7;save0();}
 if(S.v===7){addPersonal(S.tree);const have=new Set(S.habits.map(h=>h.id));for(const [t,en,a,at,id] of HABITS2)if(!have.has(id))S.habits.push({id,t,en,a,at});S.v=8;save0();}
 if(S.v===8){const h=(S.habits||[]).find(h=>h.id==='h6');if(h&&/scroll phone/i.test(h.t)){h.t='Phone tidur luar bilik';h.en='Phone sleeps outside the bedroom';h.at='23:20'}S.misi=S.misi||{};S.v=9;save0();}
+if(S.v===9){S.habits=(S.habits||[]).filter(h=>!(h.id==='w2'&&/customer/i.test(h.t+' '+(h.en||''))));
+  walk(S.tree,n=>{if(n.pk==='work'&&typeof n.n==='string')n.n=n.n.replace('\nGoal tahun ni: disiplin dapatkan customer sebanyak yang boleh.','');
+    const i=n.c.findIndex(k=>k.en==='Getting customers (discipline)'||k.t==='Dapat customer (disiplin)');
+    if(i>=0){const k=n.c[i];if(k.acts?.length)n.acts=[...(n.acts||[]),...k.acts];n.c.splice(i,1,...k.c)}});
+  S.v=10;save0();}
 }
 mig();
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1614,7 +1618,7 @@ function mQuest(){const M=MS(),mq=M.main,ws=wkStart(today()),B=M.big||{},b=B[ws]
     <div class="actrow" style="margin-top:10px"><input id="ms-new" type="text" placeholder="${L('Tambah langkah, contoh: Siapkan 10 sofa refurbish pertama','Add a step, e.g. Finish the first 10 refurbished sofas')}"><button id="ms-add">${L('Tambah','Add')}</button></div>
     <p class="note" style="margin-top:8px">${L('Pecahkan main quest kepada 5 hingga 10 langkah besar. Setiap langkah biasanya satu misi 90 hari.','Break the main quest into 5 to 10 big steps. Each step is usually one 90-day mission.')}</p>
     <details class="other" style="margin-top:12px"><summary>${L('Edit main quest','Edit main quest')}</summary><div class="row" style="margin-top:8px"><button id="mq-edit">${L('Edit','Edit')}</button><button id="mq-del" class="danger">${L('Padam main quest','Delete main quest')}</button></div></details>`}
-  const IDEAS=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Dapat 100 customer sofa','Get 100 sofa customers'),100,L('customer','customers')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']];
+  const IDEAS=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Siapkan 3 sistem untuk company','Build 3 systems for the company'),3,L('sistem','systems')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']];
   const form=`<label for="m-t">${L('Apa satu hasil yang kau nak dalam 90 hari? (langkah seterusnya dalam main quest)','What one result do you want in 90 days? (the next step of your main quest)')}</label>
     <input id="m-t" type="text" value="${esc(medit&&m?m.t:'')}" placeholder="${L('contoh: Withdraw USD 900 dari trading','e.g. Withdraw USD 900 from trading')}">
     <div class="mform"><div><label for="m-tg">${L('Sasaran (nombor)','Target (number)')}</label><input id="m-tg" type="number" inputmode="decimal" min="0" value="${medit&&m?m.target:''}" placeholder="900"></div>
@@ -1649,7 +1653,7 @@ function mQuest(){const M=MS(),mq=M.main,ws=wkStart(today()),B=M.big||{},b=B[ws]
     <p class="note" style="margin:12px 0 8px">${L('Idea:','Ideas:')}</p><div class="chips">${SQI.map(([a,t],i)=>`<button class="chip" data-sqi="${i}"><i class="dot" style="background:${aCol(a)}"></i>${esc(t)}</button>`).join('')}</div>
     ${done.length?`<details class="other" style="margin-top:14px"><summary>${L(`Dah siap (${(M.sq||[]).filter(q=>q.done).length})`,`Completed (${(M.sq||[]).filter(q=>q.done).length})`)}</summary>${done.map(q=>`<div class="sq ok" style="--c:${aCol(q.a)}"><button class="qchk on" data-squ="${q.id}" aria-label="${L('Batal siap','Undo')}">✓</button><span>${esc(q.t)}<small>${fmtDT(q.done)}</small></span><em>+${q.xp} XP</em></div>`).join('')}</details>`:''}`)}
   ${card('🪨 '+L('Satu langkah besar minggu ni','One big move this week'),`<p class="note" style="margin-top:-6px">${L('Satu benda yang kalau siap minggu ni, quest kau bergerak paling jauh. Bukan kerja rutin. Biasanya benda yang kau asyik tangguh.','One thing that, if done this week, moves your quest the furthest. Not routine work. Usually the thing you keep putting off.')}</p>
-    <input id="bm-t" type="text" value="${esc(b.t||'')}" placeholder="${L('contoh: Siapkan sistem follow-up customer dalam Google Sheet','e.g. Build a customer follow-up system in Google Sheets')}">
+    <input id="bm-t" type="text" value="${esc(b.t||'')}" placeholder="${L('contoh: Siapkan SOP produksi sofa dalam Google Sheet','e.g. Write the sofa production SOP in Google Sheets')}">
     <div class="row" style="margin-top:10px"><button id="bm-done" class="${b.done?'on':''} btn-lg"${b.t?'':' disabled'}>${b.done?'✓ '+L('Siap minggu ni','Done this week'):L('Tanda siap · +50 XP','Mark done · +50 XP')}</button></div>
     <div class="bwd"><span class="note">${L('8 minggu terakhir','Last 8 weeks')}</span>${dots.join('')}<span class="note" style="margin-left:auto">${L(`${doneN} siap`,`${doneN} done`)}</span></div>`)}
   </div>
@@ -1790,7 +1794,7 @@ mw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(D.msx){push();M.main.ms=(M.main.ms||[]).filter(x=>x.id!==D.msx);save();misi();return}
   if(D.amq){const r=M.ana?.r?.main;if(!r||M.main)return;push();M.main={t:r.t,why:r.why||'',by:addD(today(),730),a:'Money',ms:[],start:today()};save();mtab='quest';try{localStorage.setItem('amelio.mtab',mtab)}catch(e){}misi();$('ms-new')?.focus();return}
   // 90-day mission
-  if(D.mi!=null){const x=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Dapat 100 customer sofa','Get 100 sofa customers'),100,L('customer','customers')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']][+D.mi];$('m-t').value=x[0];$('m-tg').value=x[1];$('m-u').value=x[2];return}
+  if(D.mi!=null){const x=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Siapkan 3 sistem untuk company','Build 3 systems for the company'),3,L('sistem','systems')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']][+D.mi];$('m-t').value=x[0];$('m-tg').value=x[1];$('m-u').value=x[2];return}
   if(b.id==='m-start'){const t=$('m-t').value.trim(),tg=+$('m-tg').value,u=$('m-u').value.trim(),a=$('m-a').value;
     if(!t||!(tg>0)){(!t?$('m-t'):$('m-tg')).focus();return}push();
     if(medit&&M.m)Object.assign(M.m,{t,target:tg,unit:u,a});else M.m={t,target:tg,unit:u,a,cur:0,start:today(),log:[]};medit=false;save();misi();return}
@@ -1954,7 +1958,6 @@ const KW=[
  ['Nature Exposure','pantai beach outdoor hutan'],['Light Exposure','matahari sunlight'],
  ['pk:work','kerja office meeting mesyuarat produksi production kilang boss bos'],
  ['en:TikTok content (consistent)','content tiktok video live posting edit shooting reels konten'],
- ['en:Getting customers (discipline)','customer client lead leads closing close sale sales jualan order prospek'],
  ['en:Sofa production','sofa upholstery tukang'],['en:Systems for the company','sistem system sop'],
  ['pk:trade','trade trading xauusd gold scalp scalping entry tp sl forex chart backtest intraday'],
  ['en:Goal: withdraw USD10 a day','withdraw profit'],['en:Weakness: overtrading & overleverage','overtrade overtrading overleverage revenge loss mc'],
