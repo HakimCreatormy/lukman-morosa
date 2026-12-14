@@ -102,7 +102,8 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .hsec.now .hsh b{color:var(--acc)}
 .hab time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--cy);min-width:5.6em;flex:none}
 .hab.nx{outline:2px solid var(--acc);outline-offset:1px}
-.hab em .nxl{color:var(--acc);font-weight:600}
+.hab em .nxl{color:var(--acc);font-weight:600}.hab em .pdl{color:#fbbf24;font-weight:600}
+.hfold{margin-top:10px}.hfold>summary{cursor:pointer;list-style:none;padding:10px 4px;font-size:13px;letter-spacing:.08em;color:var(--mute)}.hfold>summary::-webkit-details-marker{display:none}.hfold>summary::before{content:'▸ '}.hfold[open]>summary::before{content:'▾ '}
 .hrow{grid-template-columns:7.5em minmax(0,1fr) minmax(0,8em) 44px!important}
 .hrow input[type=time]{padding:8px 6px}
 .work{display:grid;grid-template-columns:auto 7.5em auto 7.5em;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
@@ -1929,7 +1930,7 @@ const wk=(ws,mk)=>{let w=S.weeks[ws];if(!w){w={};if(mk)S.weeks[ws]=w}return w};
 const mon=(m,mk)=>{let o=S.months[m];if(!o){o={sc:{}};if(mk)S.months[m]=o}if(!o.sc)o.sc={};return o};
 function pct(k,a){const hs=S.habits.filter(h=>!a||h.a===a);if(!hs.length)return null;const c=S.log[k]?.chk||{};return hs.filter(h=>c[h.id]).length/hs.length}
 function streak(){let k=today(),n=0;if((pct(k)||0)<.5)k=addD(k,-1);while(n<3660&&(pct(k)||0)>=.5){n++;k=addD(k,-1)}return n}
-let dtab='today',dD=null,dW=null,dM=null,hEdit=false;
+let dtab='today',dD=null,dW=null,dM=null,hEdit=false;let chkFull=localStorage.getItem('amelio.chkfull')==='1';
 const curD=()=>dD||today(),curW=()=>dW||wkStart(today()),curM=()=>dM||ymOf(today());
 const statBox=(v,t)=>`<div><b>${v}</b><span>${t}</span></div>`;
 const mix=(c,v)=>`background:color-mix(in srgb,${c} ${Math.round(v*100)}%,rgba(159,216,255,.06))`;
@@ -2080,13 +2081,22 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   const chk=hEdit?`<div class="work"><span>💼 ${L('Waktu kerja','Work hours')}</span><input type="time" id="d-ws" value="${S.work.s}" aria-label="${L('Mula kerja','Work starts')}"><span class="dash">–</span><input type="time" id="d-we" value="${S.work.e}" aria-label="${L('Habis kerja','Work ends')}"></div>`+
       sh.map(x=>`<div class="hrow"><input type="time" data-hat="${x.id}" value="${x.at||'12:00'}" aria-label="${L('Masa','Time')}"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
       `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Senarai tersusun ikut masa sendiri. Nama ditukar untuk bahasa sekarang je. Waktu solat dikira automatik setiap hari ikut kaedah JAKIM untuk Batu Caves, Selangor (zon SGR01). Syuruk hari ni: '+fmtHM(solatTimes(new Date()).sy)+'.','The list sorts itself by time. Names change for the current language only. Prayer times are calculated daily with the JAKIM method for Batu Caves, Selangor (zone SGR01). Sunrise today: '+fmtHM(solatTimes(new Date()).sy)+'.')}</p>`
+    :(isT&&!chkFull)?chkFocus()
     :SECS().map(([key,label,range])=>{const it=sh.filter(x=>secOf(x.at)===key);if(!it.length)return '';
-      return `<div class="hsec${nowSec===key?' now':''}"><div class="hsh"><b>${label}</b><span>${range}</span>${nowSec===key?nowb():''}</div>${it.map(x=>{const ok=d.chk[x.id];
-        const no=d.miss?.[x.id];return `<div class="hab${ok?' ok':''}${no?' no':''}${nxt===x?' nx':''}" style="--c:${COL[x.a]||'#9fd8ff'}"><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}<em>${ok>1?`<b class="ts">✓ ${fmtT(ok)}</b>`:no>1?`<b class="tx">✗ ${L('Tak buat','Missed')} · ${fmtT(no)}</b>`:nxt===x?`<b class="nxl">${L('Seterusnya','Next')}</b>`:esc(aspName(x.a,1))}</em></span><button class="mk y${ok?' on':''}" data-h="${x.id}" aria-pressed="${!!ok}" aria-label="${L('Siap','Done')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="mk n${no?' on':''}" data-hx="${x.id}" aria-pressed="${!!no}" aria-label="${L('Tak buat','Missed')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>`}).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
+      return `<div class="hsec${nowSec===key?' now':''}"><div class="hsh"><b>${label}</b><span>${range}</span>${nowSec===key?nowb():''}</div>${it.map(x=>hrow(x)).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
+  function hrow(x,pend){const ok=d.chk[x.id];
+        const no=d.miss?.[x.id];return `<div class="hab${ok?' ok':''}${no?' no':''}${nxt===x?' nx':''}" style="--c:${COL[x.a]||'#9fd8ff'}"><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}<em>${ok>1?`<b class="ts">✓ ${fmtT(ok)}</b>`:no>1?`<b class="tx">✗ ${L('Tak buat','Missed')} · ${fmtT(no)}</b>`:nxt===x?`<b class="nxl">${L('Seterusnya','Next')}</b>`:pend?`<b class="pdl">⏳ ${L('Belum mark','Not marked yet')}</b>`:esc(aspName(x.a,1))}</em></span><button class="mk y${ok?' on':''}" data-h="${x.id}" aria-pressed="${!!ok}" aria-label="${L('Siap','Done')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="mk n${no?' on':''}" data-hx="${x.id}" aria-pressed="${!!no}" aria-label="${L('Tak buat','Missed')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>`}
+  function chkFocus(){if(!sh.length)return `<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
+    const t=tmin(nA),pend=sh.filter(x=>!d.chk[x.id]&&!d.miss?.[x.id]&&tmin(x.at)<t),later=sh.filter(x=>!d.chk[x.id]&&!d.miss?.[x.id]&&tmin(x.at)>=t&&x!==nxt),done=sh.filter(x=>d.chk[x.id]||d.miss?.[x.id]);
+    const dt=(k,lab,arr)=>arr.length?`<details class="hfold" data-more="${k}"${localStorage.getItem('amelio.more.'+k)==='1'?' open':''}><summary>${lab} (${arr.length})</summary>${arr.map(x=>hrow(x)).join('')}</details>`:'';
+    let o=`<div class="hsec now"><div class="hsh"><b>🎯 ${L('Fokus sekarang','Focus now')}</b></div>`;
+    o+=pend.map(x=>hrow(x,1)).join('')+(nxt?hrow(nxt):'');
+    if(!pend.length&&!nxt)o+=`<p class="done">🤲 ${L('Semua dah mark untuk hari ni. Alhamdulillah.','Everything is marked for today. Alhamdulillah.')}</p>`;
+    return o+`</div>`+dt('later','🕒 '+L('Nanti','Later'),later)+dt('donel','✓ '+L('Dah mark','Marked'),done)}
   h+=`<div class="cols">
   <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">✅ ${L('Checklist harian','Daily checklist')}</h3><span class="note" title="${L('hari berturut (≥ separuh checklist)','day streak (≥ half the checklist)')}">🔥 ${streak()} ${L('hari','days')} · ${nd}/${nh}</span></div>
    <div class="track" style="--c:var(--acc);margin:0 0 14px"><div style="width:${p*100}%"></div></div>${chk}
-   <div class="row"><button id="d-hed">${hEdit?L('Siap ubah','Done editing'):L('Ubah senarai','Edit list')}</button></div></div>
+   <div class="row">${isT&&!hEdit?`<button id="d-hfull">${chkFull?L('Mod fokus','Focus mode'):L('Senarai penuh','Full list')}</button>`:''}<button id="d-hed">${hEdit?L('Siap ubah','Done editing'):L('Ubah senarai','Edit list')}</button></div></div>
   </div>`;
   h+=actCard(k,d);
   const mo=localStorage.getItem('amelio.more.dash')==='1';
@@ -2254,6 +2264,7 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(D.md!=null){const n=+D.md;dM=n?addM(curM(),n):null;if(dM&&dM>=ymOf(today()))dM=null;dash();return}
   if(D.gd){dtab='today';dD=D.gd>=today()?null:D.gd;dash();$('dash').scrollTop=0;return}
   if(b.id==='d-hed'){hEdit=!hEdit;dash();return}
+  if(b.id==='d-hfull'){chkFull=!chkFull;localStorage.setItem('amelio.chkfull',chkFull?'1':'0');dash();return}
   if(b.id==='d-open'){const f=day(k).focus;if(f&&find(f)[0])goNode(f);return}
   push();
   if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else{const hb=S.habits.find(x=>x.id===D.h),bx=hb&&xpCalc();d.chk[D.h]=Date.now();if(d.miss)delete d.miss[D.h];if(hb)xpToast(bx,hb.a,10)}}
