@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carta Amelioration</title>
+<title>Lukman, hamba Allah</title>
 <meta name="claude:search" content="Versi tema angkasa (space) yang interaktif dan boleh edit untuk The Amelioration Chart, boleh tukar bahasa antara Manglish (Bahasa Malaysia campur English) dan English asal, peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Ada dashboard harian, mingguan dan bulanan: fokus hari ni, checklist habit, streak, mood, muhasabah malam, pattern 7 hari, radar markah bulanan dan panduan harian. Zoom dan gerak carta kotak kaca bercahaya dan anak panah biru muda atas gambar angkasa sebenar (nebula, galaksi dan planet), lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
@@ -1099,7 +1099,7 @@ const L=(bm,en)=>lang==='en'?en:bm;
 const name=n=>lang==='en'?(n.en??n.e??n.t):n.t;
 const TX=k=>lang==='en'?k+'En':k;
 const rulesOf=()=>S[TX('rules')]||[];
-function i18n(){document.documentElement.lang=L('ms','en');document.title=L('Carta Amelioration','The Amelioration Chart');
+function i18n(){document.documentElement.lang=L('ms','en');document.title='Lukman, hamba Allah';if(S&&S.tree&&/Amelioration/.test(S.tree.t+(S.tree.e||'')+(S.tree.en||''))){S.tree.t='Lukman, hamba Allah';S.tree.e=S.tree.en='Lukman, hamba Allah'}
   document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.bm==null)el.dataset.bm=el.textContent;el.textContent=lang==='en'?el.dataset.en:el.dataset.bm});
   document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.bmAria==null)el.dataset.bmAria=el.getAttribute('aria-label');el.setAttribute('aria-label',lang==='en'?el.dataset.enAria:el.dataset.bmAria)});
   document.querySelectorAll('#b-lang span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang))}
