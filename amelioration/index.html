@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carta Amelioration</title>
-<meta name="claude:search" content="Versi tema angkasa (space) yang interaktif dan boleh edit untuk The Amelioration Chart dalam Manglish (Melayu campur English), peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Zoom dan gerak carta kotak kaca bercahaya dan anak panah biru muda atas gambar angkasa sebenar (nebula, galaksi dan planet), lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
+<meta name="claude:search" content="Versi tema angkasa (space) yang interaktif dan boleh edit untuk The Amelioration Chart, boleh tukar bahasa antara Manglish (Bahasa Malaysia campur English) dan English asal, peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Zoom dan gerak carta kotak kaca bercahaya dan anak panah biru muda atas gambar angkasa sebenar (nebula, galaksi dan planet), lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +26,9 @@ textarea{resize:vertical;min-height:80px}
 header{display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw);border-bottom:1px solid rgba(159,216,255,.15);flex-wrap:wrap;background:rgba(6,9,20,.55);backdrop-filter:blur(6px)}
 header h1{font-size:clamp(20px,2.6vw,30px);line-height:1.05;margin:0;flex:1 1 auto;font-weight:800;color:#fff;text-shadow:0 0 18px rgba(159,216,255,.45)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
+#b-lang{display:flex;align-items:center;gap:2px;padding:0 4px;font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.04em}
+#b-lang span{padding:5px 8px;border-radius:7px;opacity:.6}
+#b-lang span.on{background:linear-gradient(180deg,#bfe6ff,var(--cy));color:#0b0f1a;opacity:1}
 main{flex:1;position:relative;overflow:hidden}
 .view{position:absolute;inset:0;display:none}
 .view.show{display:flex}
@@ -110,13 +113,14 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 </head>
 <body>
 <header>
-  <h1>Carta Amelioration</h1>
+  <h1 data-en="The Amelioration Chart">Carta Amelioration</h1>
   <nav>
-    <button id="t-map" class="on" data-v="map">Carta</button>
+    <button id="t-map" class="on" data-v="map" data-en="Chart">Carta</button>
     <button id="t-prog" data-v="prog">Progress</button>
-    <button id="t-rules" data-v="rules">Peraturan & legend</button>
-    <button id="b-undo" title="Undo">Undo balik</button>
-    <button id="b-data">Simpan / buka</button>
+    <button id="t-rules" data-v="rules" data-en="Rules & legend">Peraturan & legend</button>
+    <button id="b-undo" title="Undo" data-en="Undo">Undo balik</button>
+    <button id="b-data" data-en="Save / load">Simpan / buka</button>
+    <button id="b-lang" aria-label="Tukar bahasa / Switch language"><span data-l="bm">BM</span><span data-l="en">EN</span></button>
   </nav>
 </header>
 <main>
@@ -124,8 +128,8 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
     <div class="bar" id="focus"></div>
     <div id="vp">
       <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fd8ff"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
-      <div class="hint">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
-      <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin">⤢</button></div>
+      <div class="hint" data-en="Drag to move, scroll or pinch to zoom. Tap a box to edit, score or add. The layout matches the original picture; switch to the tree layout to fold branches.">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
+      <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin" data-en-aria="Fit to screen">⤢</button></div>
     </div>
     <aside id="ed"></aside>
   </section>
@@ -133,17 +137,17 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
   <section id="rules" class="view page"><div class="wrap" id="rulesw"></div></section>
 </main>
 <dialog id="dlg">
-  <h3 class="serif" style="margin-top:0">Simpan atau buka carta kau</h3>
-  <p class="note">Semua perubahan kau auto simpan dalam browser ni. Nak pindah ke device lain, copy text ni dan paste kat sana, atau pilih file .json yang dah simpan.</p>
+  <h3 class="serif" style="margin-top:0" data-en="Save or load your chart">Simpan atau buka carta kau</h3>
+  <p class="note" data-en="All your changes save automatically in this browser. To move to another device, copy this text and paste it there, or pick a saved .json file.">Semua perubahan kau auto simpan dalam browser ni. Nak pindah ke device lain, copy text ni dan paste kat sana, atau pilih file .json yang dah simpan.</p>
   <textarea id="dt" spellcheck="false"></textarea>
   <div class="row" style="margin-top:10px">
     <button id="d-copy">Copy</button>
-    <button id="d-load">Buka text yang di-paste</button>
+    <button id="d-load" data-en="Load pasted text">Buka text yang di-paste</button>
     <label style="margin:0;display:flex;align-items:center"><input type="file" id="d-file" accept=".json,application/json,text/plain" style="font-size:14px"></label>
   </div>
   <div class="row" style="margin-top:10px">
-    <button id="d-reset" class="danger">Reset ke carta asal</button>
-    <button id="d-close">Tutup</button>
+    <button id="d-reset" class="danger" data-en="Reset to the original chart">Reset ke carta asal</button>
+    <button id="d-close" data-en="Close">Tutup</button>
   </div>
   <p class="note" id="d-msg"></p>
 </dialog>
@@ -890,7 +894,7 @@ function parse(src){
   return root;
 }
 function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
-const fresh=()=>({v:4,tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND});
+const fresh=()=>({v:5,tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -904,9 +908,19 @@ if(S.v===2){const en=parse(SRC_EN),ms=parse(SRC);
   if(JSON.stringify(S.rules)===JSON.stringify(RULES_EN))S.rules=JSON.parse(JSON.stringify(RULES));
   if(S.about===ABOUT_EN)S.about=ABOUT;if(S.legend===LEGEND_EN)S.legend=LEGEND;S.v=3;}
 if(S.v===3){const d=withE(parse(SRC));(function z(a,b){if(!b)return;if(a.e&&a.e===b.e)a.b=b.b;a.c.forEach((k,i)=>z(k,b.c[i]))})(S.tree,d);S.v=4;save0();}
+if(S.v===4){if(!S.rulesEn)S.rulesEn=JSON.parse(JSON.stringify(RULES_EN));if(S.aboutEn==null)S.aboutEn=ABOUT_EN;if(S.legendEn==null)S.legendEn=LEGEND_EN;S.v=5;save0();}
 }
 mig();
 window.claude?.hot?.snapshot?.(()=>S);
+let lang=(()=>{try{return localStorage.getItem('amelio.lang')||'bm'}catch(e){return 'bm'}})();
+const L=(bm,en)=>lang==='en'?en:bm;
+const name=n=>lang==='en'?(n.en??n.e??n.t):n.t;
+const TX=k=>lang==='en'?k+'En':k;
+const rulesOf=()=>S[TX('rules')]||[];
+function i18n(){document.documentElement.lang=L('ms','en');document.title=L('Carta Amelioration','The Amelioration Chart');
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.bm==null)el.dataset.bm=el.textContent;el.textContent=lang==='en'?el.dataset.en:el.dataset.bm});
+  document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.bmAria==null)el.dataset.bmAria=el.getAttribute('aria-label');el.setAttribute('aria-label',lang==='en'?el.dataset.enAria:el.dataset.bmAria)});
+  document.querySelectorAll('#b-lang span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang))}
 const hist=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
@@ -938,9 +952,9 @@ function drawTree(){
   const {pos}=layout();const m=new Map(pos.map(p=>[p.n.id,p]));let h='',e='';let mx=0,my=0;
   for(const p of pos){const n=p.n,st=stats(n),isH=p.pn<=2,big=p.pn===0;
     const c=colOf(n,null,p.pn);mx=Math.max(mx,p.x+W);my=Math.max(my,p.y+H);
-    const bd=BADGE[n.e]&&p.pn===1?`<span class="badges" title="Kiri: berapa banyak A2. Kanan: berapa banyak A3.">${BADGE[n.e].map(b=>`<i>${b}</i>`).join('')}</span>`:'';
+    const bd=BADGE[n.e]&&p.pn===1?`<span class="badges" title="${L('Kiri: berapa banyak A2. Kanan: berapa banyak A3.','Left: number of A2. Right: number of A3.')}">${BADGE[n.e].map(b=>`<i>${b}</i>`).join('')}</span>`:'';
     h+=`<div class="nd${isH?' h':''}${big?' root':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" style="--w:${W}px;--h:${H}px;left:${p.x}px;top:${p.y}px;border-color:${c};--gl:${p.pn<=2?c:'transparent'}">
-      <span>${esc(n.t)}</span>${bd}${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}${n.c.length?`<b class="tg" data-t="${n.id}">${n.o?'−':'+'}</b>`:''}</div>`;
+      <span>${esc(name(n))}</span>${bd}${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}${n.c.length?`<b class="tg" data-t="${n.id}">${n.o?'−':'+'}</b>`:''}</div>`;
     if(n.o)for(const k of n.c){const q=m.get(k.id);if(!q)continue;const x1=p.x+W,y1=p.y+H/2,x2=q.x,y2=q.y+H/2,mid=x1+(x2-x1)/2;
       e+=`<path d="M${x1} ${y1}H${mid}V${y2}H${x2-2}" fill="none" stroke="#9fd8ff" stroke-opacity=".7" stroke-width="1.4" marker-end="url(#ar)"/>`}}
   nds.innerHTML=h;lg.innerHTML=e;ln.setAttribute('width',mx+40);ln.setAttribute('height',my+40);
@@ -954,25 +968,26 @@ function picRects(){const out=[],used=new Set(),extra=new Map(),mine=new Map();
     const o={n,x:pr.x+22,y:pr.y+pr.h+12+i*48,w:Math.max(pr.w-22,96),h:40,pn:d,nw:1,par:pr};out.push(o);mine.set(n.id,o)});
   return out}
 function blk(x,y,w,h,html,fs,cls=''){return `<div class="pt ${cls}" data-fit="${fs}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div>${html}</div></div>`}
-function panels(){const R=S.rules||[],L=(S.legend||'').split(/\n\s*\n/).map(t=>t.trim());
+function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).map(t=>t.trim());
   const nums=r=>r?r.items.map((t,i)=>`${(r.n||1)+i}. ${esc(t)}`):[];
   const inl=r=>`<p>${nums(r).join(' ')}</p>`,par=r=>nums(r).map(t=>`<p>${t}</p>`).join('');
-  const lbl=['Aspek Utama (A1 atau A2)','Sub-Sub Aspek (A4/5/dll)','Sub-Sub Aspek (A4/5/dll)','Sub-Sub Aspek (A4/5/dll)','Sub Aspek (A3)','Sub-Sub Aspek (A4/5/dll)','Sub Aspek (A3)','Sub-Sub Aspek (A4/5/dll)'];
+  const A1=L('Aspek Utama (A1 atau A2)','Main Aspect (A1 or A2)'),A3=L('Sub Aspek (A3)','Sub Aspect (A3)'),A4=L('Sub-Sub Aspek (A4/5/dll)','Sub-Sub Aspect (A4/5/etc)');
+  const lbl=[A1,A4,A4,A4,A3,A4,A3,A4];
   return `<div class="tb" style="left:1666px;top:6px;width:680px;height:202px"></div>`+
-   blk(1690,40,632,80,esc(S.tree.t),60,'ttl')+blk(1846,134,330,58,esc(CREDIT),12)+
+   blk(1690,40,632,80,esc(name(S.tree)),60,'ttl')+blk(1846,134,330,58,esc(L(CREDIT,CREDIT_EN)),12)+
    blk(47,1710,202,22,esc(R[0]?.h||''),15,'hd')+blk(47,1738,203,182,inl(R[0]),10)+
    blk(267,1710,166,22,esc(R[1]?.h||''),15,'hd')+blk(267,1738,167,182,par(R[1]),10)+
    blk(447,1710,166,22,esc(R[2]?.h||''),15,'hd')+blk(447,1738,167,182,par(R[2]),10)+
    blk(626,1722,158,80,esc((R[3]?.h||'').toUpperCase()),30,'big')+blk(626,1806,158,114,par(R[3]),10)+
-   blk(787,1708,312,214,`<p>${esc(S.about||'')}</p>`,10)+
-   blk(2908,1714,130,34,'LEGEND',30,'hd big')+blk(2906,1764,122,166,`<p>${esc(L[0]||'')}</p>`,10)+
-   blk(3176,1800,104,34,`<p>${esc(L[5]||'')}</p>`,10,'ctr')+blk(3386,1876,86,36,`<p>${esc(L[1]||'')}</p>`,7)+
-   blk(3704,1814,68,62,`<p>${esc(L[2]||'')}</p>`,7)+blk(3842,1712,112,24,`<p>${esc(L[4]||'')}</p>`,7,'ctr')+
-   blk(3846,1802,106,124,`<p>${esc(L[3]||'')}</p>`,8)+
+   blk(787,1708,312,214,`<p>${esc(S[TX('about')]||'')}</p>`,10)+
+   blk(2908,1714,130,34,'LEGEND',30,'hd big')+blk(2906,1764,122,166,`<p>${esc(LG[0]||'')}</p>`,10)+
+   blk(3176,1800,104,34,`<p>${esc(LG[5]||'')}</p>`,10,'ctr')+blk(3386,1876,86,36,`<p>${esc(LG[1]||'')}</p>`,7)+
+   blk(3704,1814,68,62,`<p>${esc(LG[2]||'')}</p>`,7)+blk(3842,1712,112,24,`<p>${esc(LG[4]||'')}</p>`,7,'ctr')+
+   blk(3846,1802,106,124,`<p>${esc(LG[3]||'')}</p>`,8)+
    LEGB.map((b,i)=>`<div class="lb" data-fit="${i?13:22}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]+1}px;height:${b[3]+1}px"><span>${lbl[i]}</span></div>`).join('')}
 function drawPic(){const R=picRects();let h='',e='';
   for(const r of R){if(r.dup)continue;const n=r.n,st=stats(n),c=colOf(n,null,r.pn);
-    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(n.t)}</span>${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
+    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
     if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#9fd8ff" stroke-opacity=".8" stroke-width="2" marker-end="url(#ar)"/>`}}
   nds.innerHTML=`<div class="pn" style="left:6px;top:1686px;width:1120px;height:260px"></div><div class="pn" style="left:2886px;top:1686px;width:1100px;height:260px"></div><img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',FH);fitAll()}
 function fitAll(){const els=[...nds.querySelectorAll('[data-fit]')],todo=[];
@@ -1015,35 +1030,35 @@ nds.addEventListener('keydown',ev=>{const nd=ev.target.closest('.nd');if(!nd)ret
 function toggle(id){const [n]=find(id);if(!n||!n.c.length)return;n.o=!n.o;save();draw()}
 function pick(id){sel=id;draw();editor();center(id)}
 
-function focusBar(){const items=[['root','Semua carta','#9fd8ff'],...S.tree.c.map(n=>[n.id,n.t,COL[n.e]||'#e9e9e9'])];
+function focusBar(){const items=[['root',L('Semua carta','Whole chart'),'#9fd8ff'],...S.tree.c.map(n=>[n.id,name(n),COL[n.e]||'#e9e9e9'])];
   $('focus').innerHTML=items.map(([id,t,c])=>`<button data-f="${id}" class="${focusId===id?'on':''}"><i class="dot" style="background:${c}"></i>${esc(t)}</button>`).join('')+
-  `<input type="search" id="q" placeholder="Cari kotak" aria-label="Cari kotak"><button id="b-mode">${mode==='pic'?'Tukar ke susunan tree':'Tukar ke susunan gambar asal'}</button>`+(mode==='pic'?'':`<button id="b-open">Buka semua</button><button id="b-close">Lipat semua</button>`);}
+  `<input type="search" id="q" placeholder="${L('Cari kotak','Search boxes')}" aria-label="${L('Cari kotak','Search boxes')}"><button id="b-mode">${mode==='pic'?L('Tukar ke susunan tree','Switch to tree layout'):L('Tukar ke susunan gambar asal','Switch to original picture layout')}</button>`+(mode==='pic'?'':`<button id="b-open">${L('Buka semua','Expand all')}</button><button id="b-close">${L('Lipat semua','Collapse all')}</button>`);}
 $('focus').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.f){focusId=b.dataset.f;const [n]=find(focusId);if(n)n.o=true;focusBar();draw();fit();return}
   if(b.id==='b-mode'){mode=mode==='pic'?'tree':'pic';try{localStorage.setItem('amelio.mode',mode)}catch(e){}focusBar();draw();fit();return}
   const [r]=find(focusId);if(b.id==='b-open'){walk(r,n=>n.o=true);save();draw();fit()}
   if(b.id==='b-close'){walk(r,(n,p,d)=>n.o=d<1);save();draw();fit()}});
 $('focus').addEventListener('input',ev=>{if(ev.target.id!=='q')return;const q=ev.target.value.trim().toLowerCase();hits=new Set();
-  if(q.length>1){walk(S.tree,n=>{if(n.t.toLowerCase().includes(q)||(n.n||'').toLowerCase().includes(q)){hits.add(n.id);path(n.id).slice(0,-1).forEach(a=>a.o=true)}})}
+  if(q.length>1){walk(S.tree,n=>{if([n.t,n.e,n.en].some(x=>x&&x.toLowerCase().includes(q))||(n.n||'').toLowerCase().includes(q)){hits.add(n.id);path(n.id).slice(0,-1).forEach(a=>a.o=true)}})}
   draw();const first=[...hits][0];if(first&&find(focusId)[0]&&path(first).some(a=>a.id===focusId))center(first);else if(first){focusId='root';focusBar();$('q').value=q;$('q').focus();draw();center(first)}});
 
 // ---- editor
 function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.remove('open');return}
   const p=path(n.id),st=stats(n),own=typeof n.s==='number';
-  ed.innerHTML=`<button class="x" id="e-x" aria-label="Tutup">✕</button>
-  <div class="crumb">${p.slice(0,-1).map(a=>esc(a.t)).join(' › ')||'Atas sekali carta'}</div>
-  <h2>${esc(n.t)}</h2>
-  ${n.c.length?`<div class="note">${n.c.length} kotak bawah dia, ${st.tot-1} dalam satu cabang${st.avg!=null?`. Purata cabang <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> dari ${st.cnt} yang dah bagi markah`:''}</div>`:''}
-  <label for="e-t">Nama</label><input type="text" id="e-t" value="${esc(n.t)}">
-  <label for="e-s">Markah aku untuk bahagian ni: <b id="e-sv">${own?n.s:'belum bagi markah'}</b></label>
+  ed.innerHTML=`<button class="x" id="e-x" aria-label="${L('Tutup','Close')}">✕</button>
+  <div class="crumb">${p.slice(0,-1).map(a=>esc(name(a))).join(' › ')||L('Atas sekali carta','Top of the chart')}</div>
+  <h2>${esc(name(n))}</h2>
+  ${n.c.length?`<div class="note">${L(`${n.c.length} kotak bawah dia, ${st.tot-1} dalam satu cabang`,`${n.c.length} boxes under it, ${st.tot-1} in the whole branch`)}${st.avg!=null?L(`. Purata cabang <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> dari ${st.cnt} yang dah bagi markah`,`. Branch average <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> from ${st.cnt} scored`):''}</div>`:''}
+  <label for="e-t">${L('Nama','Name')}</label><input type="text" id="e-t" value="${esc(name(n))}">
+  <label for="e-s">${L('Markah aku untuk bahagian ni','My score for this part')}: <b id="e-sv">${own?n.s:L('belum bagi markah','not scored yet')}</b></label>
   <input type="range" id="e-s" min="0" max="10" step="1" value="${own?n.s:5}">
-  <div class="row"><button id="e-sc">${own?'Padam markah':'Letak markah 5'}</button></div>
-  <label for="e-n">Nota, goal & tindakan</label><textarea id="e-n" placeholder="Apa kau nak buat atau tinggal untuk ni?">${esc(n.n||'')}</textarea>
-  <label>Ubah carta</label>
-  <div class="row"><button id="e-add">Tambah kotak bawah</button>${par?'<button id="e-sib">Tambah kotak sebelah</button>':''}</div>
-  ${par?`<div class="row" style="margin-top:6px"><button id="e-up">Naik atas</button><button id="e-dn">Turun bawah</button><button id="e-out">Keluar satu level</button></div>
-  <div class="row" style="margin-top:6px"><button id="e-dup">Duplicate</button><button id="e-del" class="danger">Padam${n.c.length?' sekali cabang':''}</button></div>`:''}
-  ${n.c.length?`<label>Bawah dia</label><div class="row">${n.c.map(k=>`<button data-go="${k.id}">${esc(k.t)}</button>`).join('')}</div>`:''}`;
+  <div class="row"><button id="e-sc">${own?L('Padam markah','Clear score'):L('Letak markah 5','Set score to 5')}</button></div>
+  <label for="e-n">${L('Nota, goal & tindakan','Notes, goals & actions')}</label><textarea id="e-n" placeholder="${L('Apa kau nak buat atau tinggal untuk ni?','What will you do or quit for this?')}">${esc(n.n||'')}</textarea>
+  <label>${L('Ubah carta','Change the chart')}</label>
+  <div class="row"><button id="e-add">${L('Tambah kotak bawah','Add box below')}</button>${par?`<button id="e-sib">${L('Tambah kotak sebelah','Add box beside')}</button>`:''}</div>
+  ${par?`<div class="row" style="margin-top:6px"><button id="e-up">${L('Naik atas','Move up')}</button><button id="e-dn">${L('Turun bawah','Move down')}</button><button id="e-out">${L('Keluar satu level','Out one level')}</button></div>
+  <div class="row" style="margin-top:6px"><button id="e-dup">Duplicate</button><button id="e-del" class="danger">${n.c.length?L('Padam sekali cabang','Delete with branch'):L('Padam','Delete')}</button></div>`:''}
+  ${n.c.length?`<label>${L('Bawah dia','Under it')}</label><div class="row">${n.c.map(k=>`<button data-go="${k.id}">${esc(name(k))}</button>`).join('')}</div>`:''}`;
   ed.classList.add('open');
 }
 let typing=null;
@@ -1051,7 +1066,7 @@ const ed=$('ed');
 ed.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea')&&!typing){push();typing=ev.target}});
 ed.addEventListener('focusout',()=>{typing=null});
 ed.addEventListener('input',ev=>{const [n]=find(sel);if(!n)return;const t=ev.target;
-  if(t.id==='e-t'){n.t=t.value;save();draw()}
+  if(t.id==='e-t'){if(lang==='en')n.en=t.value;else n.t=t.value;save();draw();if(n===S.tree||path(n.id).length===2)focusBar()}
   if(t.id==='e-n'){n.n=t.value;save();draw()}
   if(t.id==='e-s'){n.s=+t.value;$('e-sv').textContent=t.value;save();draw()}});
 ed.addEventListener('change',ev=>{if(ev.target.id==='e-s')editor()});
@@ -1060,8 +1075,8 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
   if(b.dataset.go){pick(b.dataset.go);return}
   push();const i=par?par.c.indexOf(n):0;
   if(b.id==='e-sc'){if(typeof n.s==='number')delete n.s;else n.s=5}
-  if(b.id==='e-add'){const k={id:nid(),t:'Kotak baru',c:[],o:true};n.c.push(k);n.o=true;sel=k.id}
-  if(b.id==='e-sib'){const k={id:nid(),t:'Kotak baru',c:[],o:true};par.c.splice(i+1,0,k);sel=k.id}
+  if(b.id==='e-add'){const k={id:nid(),t:'Kotak baru',en:'New box',c:[],o:true};n.c.push(k);n.o=true;sel=k.id}
+  if(b.id==='e-sib'){const k={id:nid(),t:'Kotak baru',en:'New box',c:[],o:true};par.c.splice(i+1,0,k);sel=k.id}
   if(b.id==='e-up'&&i>0){par.c.splice(i,1);par.c.splice(i-1,0,n)}
   if(b.id==='e-dn'&&i<par.c.length-1){par.c.splice(i,1);par.c.splice(i+1,0,n)}
   if(b.id==='e-out'){const [gp]=find(path(par.id).at(-2)?.id||'');if(gp){par.c.splice(i,1);gp.c.splice(gp.c.indexOf(par)+1,0,n)}}
@@ -1072,33 +1087,33 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
 
 // ---- progress
 function prog(){const secs=S.tree.c;const all=stats(S.tree);
-  $('progw').innerHTML=`<h2>${all.cnt?`Keseluruhan ${all.avg.toFixed(1)} dari 10`:'Bagi markah kat diri sendiri untuk tengok progress'}</h2>
-  <p class="lead">${all.cnt?`${all.cnt} dari ${all.tot-1} bahagian dah bagi markah.`:'Buka carta, tekan mana-mana kotak dan bagi markah 0 hingga 10.'} Markah satu cabang ialah purata semua kotak yang ada markah dalam dia. Tekan nama untuk buka kat carta.</p>
-  ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(s.t)}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':'belum bagi markah'}</span></h3>
-    ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(k.t):'Seluruh aspek'}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
+  $('progw').innerHTML=`<h2>${all.cnt?L(`Keseluruhan ${all.avg.toFixed(1)} dari 10`,`Overall ${all.avg.toFixed(1)} out of 10`):L('Bagi markah kat diri sendiri untuk tengok progress','Score yourself to see your progress')}</h2>
+  <p class="lead">${all.cnt?L(`${all.cnt} dari ${all.tot-1} bahagian dah bagi markah.`,`${all.cnt} of ${all.tot-1} parts scored.`):L('Buka carta, tekan mana-mana kotak dan bagi markah 0 hingga 10.','Open the chart, tap any box and give it a score from 0 to 10.')} ${L('Markah satu cabang ialah purata semua kotak yang ada markah dalam dia. Tekan nama untuk buka kat carta.','A branch score is the average of every scored box inside it. Tap a name to open it on the chart.')}</p>
+  ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(name(s))}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':L('belum bagi markah','not scored yet')}</span></h3>
+    ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(name(k)):L('Seluruh aspek','Whole aspect')}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
 $('progw').addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(!g)return;show('map');const p=path(g.dataset.go);p.forEach(a=>a.o=true);focusId=p[1]?.id||'root';focusBar();sel=g.dataset.go;draw();editor();setTimeout(()=>center(sel),30)});
 
 // ---- rules
 let redit=false;
 function rules(){const w=$('rulesw');let k=0;
-  if(!redit){w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Peraturan & undang-undang</h2><button id="r-ed" style="flex:none">Edit text</button></div>
-   <p class="lead" style="margin-top:10px">Peraturan dari carta, dalam Manglish. Tekan Edit text untuk ubah.</p>
-   <div class="cols">${S.rules.map(r=>`<div class="card"><h3>${esc(r.h)}</h3><ol start="${r.n||k+1}">${r.items.map(i=>(k++,`<li>${esc(i)}</li>`)).join('')}</ol></div>`).join('')}</div>
-   <div class="card" style="margin-top:18px"><h3>The Amelioration Project</h3><p>${esc(S.about)}</p><p class="note">${esc(CREDIT)}</p></div>
-   <div class="card" style="margin-top:18px"><h3>Legend (Petunjuk)</h3>
-    <div class="lvl"><div>Aspek Utama<br>(A1 atau A2)</div><span>→</span><div>Sub Aspek<br>(A3)</div><span>→</span><div>Sub-Sub Aspek<br>(A4/5/dll)</div><span class="badges"><i>1</i><i>1</i></span></div>
-    <p>${esc(S.legend)}</p>
-    <div class="lvl">${S.tree.c.filter(n=>COL[n.e]).map(n=>[n.t,COL[n.e]]).map(([t,c])=>`<span style="display:flex;gap:6px;align-items:center;color:var(--ink)"><i class="dot" style="background:${c}"></i>${esc(t)}</span>`).join('')}</div></div>`;return}
-  w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Edit text</h2><button id="r-done" class="on" style="flex:none">Siap</button></div>
-   <p class="lead" style="margin-top:10px">Satu peraturan satu perenggan. Tinggal satu baris kosong antara peraturan.</p>
-   <div class="cols edit">${S.rules.map((r,i)=>`<div class="card"><input type="text" data-h="${i}" value="${esc(r.h)}" style="margin-bottom:8px" aria-label="Tajuk"><textarea data-r="${i}" rows="14" aria-label="${esc(r.h)}">${esc(r.items.join('\n\n'))}</textarea></div>`).join('')}</div>
-   <div class="card edit" style="margin-top:18px"><h3>The Amelioration Project</h3><textarea id="r-about" rows="12">${esc(S.about)}</textarea></div>
-   <div class="card edit" style="margin-top:18px"><h3>Legend (Petunjuk)</h3><textarea id="r-leg" rows="10">${esc(S.legend)}</textarea></div>`;}
+  if(!redit){w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${L('Peraturan & undang-undang','Rules and laws')}</h2><button id="r-ed" style="flex:none">Edit text</button></div>
+   <p class="lead" style="margin-top:10px">${L('Peraturan dari carta, dalam Manglish. Tekan Edit text untuk ubah. Versi English disimpan berasingan.','Rules from the chart, in the original English. Press Edit text to change them. The Manglish version is kept separately.')}</p>
+   <div class="cols">${rulesOf().map(r=>`<div class="card"><h3>${esc(r.h)}</h3><ol start="${r.n||k+1}">${r.items.map(i=>(k++,`<li>${esc(i)}</li>`)).join('')}</ol></div>`).join('')}</div>
+   <div class="card" style="margin-top:18px"><h3>The Amelioration Project</h3><p>${esc(S[TX('about')])}</p><p class="note">${esc(L(CREDIT,CREDIT_EN))}</p></div>
+   <div class="card" style="margin-top:18px"><h3>${L('Legend (Petunjuk)','Legend')}</h3>
+    <div class="lvl"><div>${L('Aspek Utama<br>(A1 atau A2)','Main Aspect<br>(A1 or A2)')}</div><span>→</span><div>${L('Sub Aspek<br>(A3)','Sub Aspect<br>(A3)')}</div><span>→</span><div>${L('Sub-Sub Aspek<br>(A4/5/dll)','Sub-Sub Aspect<br>(A4/5/etc)')}</div><span class="badges"><i>1</i><i>1</i></span></div>
+    <p>${esc(S[TX('legend')])}</p>
+    <div class="lvl">${S.tree.c.filter(n=>COL[n.e]).map(n=>[name(n),COL[n.e]]).map(([t,c])=>`<span style="display:flex;gap:6px;align-items:center;color:var(--ink)"><i class="dot" style="background:${c}"></i>${esc(t)}</span>`).join('')}</div></div>`;return}
+  w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Edit text (${L('Manglish','English')})</h2><button id="r-done" class="on" style="flex:none">${L('Siap','Done')}</button></div>
+   <p class="lead" style="margin-top:10px">${L('Satu peraturan satu perenggan. Tinggal satu baris kosong antara peraturan.','One rule per paragraph. Leave a blank line between rules.')}</p>
+   <div class="cols edit">${rulesOf().map((r,i)=>`<div class="card"><input type="text" data-h="${i}" value="${esc(r.h)}" style="margin-bottom:8px" aria-label="${L('Tajuk','Heading')}"><textarea data-r="${i}" rows="14" aria-label="${esc(r.h)}">${esc(r.items.join('\n\n'))}</textarea></div>`).join('')}</div>
+   <div class="card edit" style="margin-top:18px"><h3>The Amelioration Project</h3><textarea id="r-about" rows="12">${esc(S[TX('about')])}</textarea></div>
+   <div class="card edit" style="margin-top:18px"><h3>${L('Legend (Petunjuk)','Legend')}</h3><textarea id="r-leg" rows="10">${esc(S[TX('legend')])}</textarea></div>`;}
 $('rulesw').addEventListener('click',ev=>{if(ev.target.id==='r-ed'){push();redit=true;rules()}if(ev.target.id==='r-done'){redit=false;rules()}});
 $('rulesw').addEventListener('input',ev=>{const t=ev.target;
-  if(t.dataset.h)S.rules[t.dataset.h].h=t.value;
-  if(t.dataset.r)S.rules[t.dataset.r].items=t.value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
-  if(t.id==='r-about')S.about=t.value;if(t.id==='r-leg')S.legend=t.value;save()});
+  if(t.dataset.h)rulesOf()[t.dataset.h].h=t.value;
+  if(t.dataset.r)rulesOf()[t.dataset.r].items=t.value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if(t.id==='r-about')S[TX('about')]=t.value;if(t.id==='r-leg')S[TX('legend')]=t.value;save()});
 $('rulesw').addEventListener('focusout',()=>{if(mode==='pic')draw()});
 
 // ---- views & data
@@ -1110,17 +1125,18 @@ $('b-undo').onclick=()=>{const h=hist.pop();if(!h)return;S=JSON.parse(h);if(sel&
 const dlg=$('dlg');
 $('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal()};
 $('d-close').onclick=()=>dlg.close();
-$('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('dt').value);$('d-msg').textContent='Dah copy.'}catch(e){$('dt').select();$('d-msg').textContent='Select semua text dan copy.'}};
-function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);if(!o.v)S.v=1;mig();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Dah buka.'}catch(e){$('d-msg').textContent='Text tu bukan carta yang disimpan.'}}
+$('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('dt').value);$('d-msg').textContent=L('Dah copy.','Copied.')}catch(e){$('dt').select();$('d-msg').textContent=L('Select semua text dan copy.','Select all the text and copy it.')}};
+function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);if(!o.v)S.v=1;mig();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent=L('Dah buka.','Loaded.')}catch(e){$('d-msg').textContent=L('Text tu bukan carta yang disimpan.','That text is not a saved chart.')}}
 $('d-load').onclick=()=>load($('dt').value);
 $('d-file').onchange=ev=>{const f=ev.target.files[0];if(f)f.text().then(t=>{$('dt').value=t;load(t)})};
 let armed=0;
-$('d-reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('d-msg').textContent='Tekan reset sekali lagi untuk tukar carta kau ke yang asal. Undo boleh bawa balik.';return}
-  push();S=fresh();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Dah balik ke carta asal.'};
+$('d-reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('d-msg').textContent=L('Tekan reset sekali lagi untuk tukar carta kau ke yang asal. Undo boleh bawa balik.','Press reset again to turn your chart back to the original. Undo can bring it back.');return}
+  push();S=fresh();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent=L('Dah balik ke carta asal.','Back to the original chart.')};
 document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='z'&&!ev.target.matches('input,textarea')){ev.preventDefault();$('b-undo').click()}
   if(ev.key==='Escape'&&sel&&!dlg.open){sel=null;ed.classList.remove('open');draw()}});
 
-focusBar();draw();
+$('b-lang').onclick=()=>{lang=lang==='en'?'bm':'en';try{localStorage.setItem('amelio.lang',lang)}catch(e){}i18n();refresh()};
+i18n();focusBar();draw();
 document.fonts?.ready?.then(()=>{FC.clear();if(mode==='pic')draw()});
 const ro=new ResizeObserver(()=>{if(!ro.done){ro.done=1;fit()}});ro.observe(vp);
 }
