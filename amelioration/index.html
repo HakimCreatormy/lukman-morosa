@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Amelioration Chart</title>
-<meta name="claude:search" content="An interactive, editable version of The Amelioration Chart, a self-improvement mind map with five aspects: Spiritual, Mental, Physical, Social, and Action and Quitting. Pan and zoom the dark box-and-arrow tree, fold branches, rename, add or delete boxes, write notes and score each area from 0 to 10. Also holds a progress overview and the chart's Rules and Laws and Legend. Like a mind map, org chart or personal development tracker.">
+<title>Carta Amelioration</title>
+<meta name="claude:search" content="Versi interaktif dan boleh edit The Amelioration Chart dalam Manglish (Melayu campur English), peta minda self-improvement dengan lima aspek: Rohani, Mental, Fizikal, Sosial, dan Buat &amp; Tinggal. Zoom dan gerak carta kotak dan anak panah yang gelap, lipat cabang, tukar nama, tambah atau padam kotak, tulis nota dan bagi markah 0 hingga 10. Ada juga page progress dan Peraturan &amp; Legend. Macam mind map, org chart atau personal development tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -92,13 +92,13 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 </head>
 <body>
 <header>
-  <h1>The Amelioration Chart</h1>
+  <h1>Carta Amelioration</h1>
   <nav>
-    <button id="t-map" class="on" data-v="map">Chart</button>
+    <button id="t-map" class="on" data-v="map">Carta</button>
     <button id="t-prog" data-v="prog">Progress</button>
-    <button id="t-rules" data-v="rules">Rules and legend</button>
-    <button id="b-undo" title="Undo">Undo</button>
-    <button id="b-data">Save / load</button>
+    <button id="t-rules" data-v="rules">Peraturan & legend</button>
+    <button id="b-undo" title="Undo">Undo balik</button>
+    <button id="b-data">Simpan / buka</button>
   </nav>
 </header>
 <main>
@@ -106,8 +106,8 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
     <div class="bar" id="focus"></div>
     <div id="vp">
       <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e9e9e9"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
-      <div class="hint">Drag to move, wheel or pinch to zoom. Tap a box to edit, score or add to it. The circle on a box folds its branch.</div>
-      <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fit to screen">⤢</button></div>
+      <div class="hint">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Bulatan kat kotak untuk lipat cabang dia.</div>
+      <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin">⤢</button></div>
     </div>
     <aside id="ed"></aside>
   </section>
@@ -115,17 +115,17 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
   <section id="rules" class="view page"><div class="wrap" id="rulesw"></div></section>
 </main>
 <dialog id="dlg">
-  <h3 class="serif" style="margin-top:0">Save or load your chart</h3>
-  <p class="note">Your changes are kept in this browser automatically. To move them to another device, copy this text and paste it there, or pick a saved .json file.</p>
+  <h3 class="serif" style="margin-top:0">Simpan atau buka carta kau</h3>
+  <p class="note">Semua perubahan kau auto simpan dalam browser ni. Nak pindah ke device lain, copy text ni dan paste kat sana, atau pilih file .json yang dah simpan.</p>
   <textarea id="dt" spellcheck="false"></textarea>
   <div class="row" style="margin-top:10px">
     <button id="d-copy">Copy</button>
-    <button id="d-load">Load pasted text</button>
+    <button id="d-load">Buka text yang di-paste</button>
     <label style="margin:0;display:flex;align-items:center"><input type="file" id="d-file" accept=".json,application/json,text/plain" style="font-size:14px"></label>
   </div>
   <div class="row" style="margin-top:10px">
-    <button id="d-reset" class="danger">Reset to the original chart</button>
-    <button id="d-close">Close</button>
+    <button id="d-reset" class="danger">Reset ke carta asal</button>
+    <button id="d-close">Tutup</button>
   </div>
   <p class="note" id="d-msg"></p>
 </dialog>
@@ -134,7 +134,7 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 const COL={Spiritual:'#4a63ff',Mental:'#2fbf4a',Physical:'#d9c62a',Social:'#e08a2c','Action & Quitting':'#e2453a'};
 const SUBCOL={'Heart States: Character':'#1f9e74','Ilm':'#1f9e74','Output (Cognitive Strength)':'#c8c62a','External':'#c8b72a','Internal':'#c8b72a',"Action's Itself":'#9b5cf0','Influence':'#c8701f','Connection':'#c8701f','Etiquette (Adab)':'#c89a1f','Contribution (Value)':'#c89a1f','Action factors':'#b3261e',"Heart's Actions":'#3046c9','Iman (Heart\'s Belief)':'#3046c9'};
 const BADGE={Spiritual:[4,12],Mental:[3,3],Physical:[2,9],Social:[4,8],'Action & Quitting':[2,4]};
-const SRC=`Spiritual
+const SRC_EN=`Spiritual
   Iman (Heart's Belief)
     Allah's
     His Books
@@ -465,8 +465,339 @@ Action & Quitting
           Efficiency
           Consistency
       Monitoring`;
+const SRC=`Rohani (Spiritual)
+  Iman (Kepercayaan Hati)
+    Allah
+    Kitab-kitab Dia
+    Rasul-rasul Dia
+    Hari Akhirat
+  Amalan Hati
+    Mujahadah (Struggle)
+    Solat
+      Kualiti (Khusyuk)
+        Focus kat Allah
+        Faham
+          Maksud Arab
+      Kuantiti
+        Fardhu
+        Sunat
+        Tahajud + lain-lain
+    Zikir
+      Lidah
+        Yang dah ditetapkan
+          Quran
+          Pagi / Petang
+          Lepas Solat
+        Ulang-ulang
+        Ikut situasi
+          Taubat
+          Doa
+      Hati
+      Tafakur (Reflect)
+        Ciptaan
+        Akhirat
+        Muhasabah diri
+        Tadabbur Quran
+  Keadaan Hati: Akhlak
+    Dengan Allah
+      Sedar (Awareness)
+      Ikhlas
+      Takwa
+      Tunduk / Patuh
+      Hormat & gerun
+      Dekat, Cinta, Setia
+      Harap & Takut
+      Tawakal
+      Redha / Puas hati
+    Kelelakian (Masculinity)
+      Semangat (Vitality)
+        Kuat / Berani
+        Maruah / Hormat
+        Yakin diri
+        Gentleman (Chivalry)
+        Cemerlang
+        Redha / Puas hati
+        Tenang
+        Relax / Tak stress
+      Struktur
+        Disiplin / Usaha
+        Jujur / Amanah
+        Tanggungjawab / Kawal diri
+        Sabar / Tenang
+        Adil
+        Rendah diri
+    Ikut Keadaan
+      Syukur (masa senang)
+      Sabar (masa susah)
+      Teguh (masa tertekan)
+      Zuhud (dunia)
+Mental
+  Ilmu
+    Akidah
+    Quran / Hadis
+    Fiqah
+  Input (Masuk)
+    Luar
+      Sedar (Awareness)
+      Teliti / Perhati
+      Perhatian (Focus)
+        Sumber
+          Betul ke tak
+          Boleh guna (Kualiti)
+          Pelbagai (Kuantiti)
+        Stabil
+        Laju
+    Dalam
+  Proses
+    Fikiran
+      Emosi
+      Kecerdasan
+        Kenal pasti
+        Selaras
+        Jaga
+          Was-was
+          Fikiran yang merosakkan
+        Renung balik
+      Kawal
+        Arahkan
+        Ubah arah
+        Mindset (cara fikir)
+          Kepercayaan (apa yang kita anggap fakta)
+          Jangkaan
+          Tafsiran
+  Output (Kekuatan Otak)
+    Ingatan
+      Ulang secara aktif
+      Ingat secara aktif
+    Belajar
+      Kualiti input
+      Faham
+      Gabung / Integrate
+      Praktik / Apply
+    Berfikir
+      Analitikal
+      Kreatif
+      Buat keputusan
+Fizikal
+  Dalam
+    Kesihatan Metabolik (Pencernaan)
+      Diet (Makanan)
+        Makronutrien
+          Protein
+          Karbo
+          Lemak
+        Mikronutrien
+          Vitamin
+          Mineral
+        Kualiti (Halal + Natural)
+        Kuantiti (Berat)
+      Cara makan
+        Masa / Timing
+        Selera
+    Recovery (Tidur)
+      Kualiti
+      Kuantiti
+      Masa / Timing
+    Hormon (Seksual)
+      Fungsi androgen
+      Recovery & Membesar
+      Kawalan metabolik
+      Respon stress
+      Fungsi tiroid
+    Struktur (Tulang)
+      Postur / Bentuk badan
+      Kepadatan tulang
+    Kekuatan (Otot)
+      Kumpulan otot
+        Rantai stabil
+        Rantai belakang
+        Rantai depan
+      Secara umum (Semua otot)
+        Jenis otot (Twitch)
+          Laju
+            Kekuatan
+            Power
+          Perlahan
+        Fleksibel
+        Saiz
+    Stamina (Kardio)
+      Stamina
+      Pernafasan
+    Ketahanan (Tahan lasak)
+    Koordinasi (Saraf)
+      Mata ke tangan/kaki
+      Masa / Timing
+      Skil motor
+        Kasar
+        Halus
+  Luar
+    Kebersihan
+      Sekeliling
+        Tempat tinggal (Rumah)
+      Badan
+        Rambut / Bulu
+          Janggut
+          Kepala
+          Bulu mata & kening
+        Kulit
+        Mulut & gigi
+        Bau badan
+        Pakaian
+          Kualiti kain & jahitan
+          Gaya
+            Tailoring (Kemas & Sopan)
+            Estetik (warna, budaya, dll.)
+          Fungsi
+    Persekitaran (Cantik)
+      Kawasan fizikal
+        Kena alam semula jadi
+        Tempat tinggal (Rumah)
+      Faktor kawasan
+        Kualiti semula jadi
+          Cahaya
+          Kualiti udara
+          Toksin
+        Kualiti ruang
+          Ruang
+          Fungsi
+          Cantik / Estetik / Seni bina
+Sosial
+  Sumbangan (Value)
+    Kewangan
+      Pelaburan
+        Alat-alat
+          Benda fizikal
+            Duit tunai
+            Hartanah (Tanah)
+            Komoditi
+            Barang berguna
+          Pinjaman / Bon
+          Saham / Ekuiti
+        Prosesnya
+          Perangai / Behaviour
+          Pilih
+          Agih
+          Urus cukai / fee
+      Bisnes
+        Berkat
+        Value
+          Kawal
+          Cara masuk
+          Keperluan
+          Masa
+          Skala
+        Operasi
+          Logistik
+          Cekap
+          Tersusun
+          Sumber
+        Marketing
+          Promosi
+          Harga
+          Branding
+        Boleh adapt
+          Peluang
+          Inovasi
+          Selesai masalah
+          Respon market
+          Tahan lama
+    Khidmat (Service)
+  Adab
+    Cakap
+      Analisa dulu
+      Susunan isi
+        Jelas
+        Sedap dengar / Cantik
+        Bahasa & Perkataan
+      Cara sebut
+        Volume & Nada
+        Sebutan & Loghat
+        Laju & Berhenti
+    Badan
+      Postur / Gerak badan
+        Muka / Badan
+        Tangan
+        Eye contact
+  Hubungan
+    Keluarga
+      Isteri
+      Mak ayah
+      Anak-anak
+      Saudara dekat
+      Nafkah
+      Ambil berat / Teman
+      Ada bersama
+    Ukhuwah (Brotherhood)
+      Ambil berat / Teman
+      Ada bersama
+  Pengaruh
+    Terus
+      Kepimpinan
+        Reputasi
+        Boleh harap
+        Bersatu
+        Bagi tugas
+        Autoriti
+        Bimbing
+        Suruh buat baik
+        Cegah mungkar
+        Tanggungjawab
+    Tak terus
+Buat & Tinggal
+  Faktor tindakan
+    Pattern tindakan
+      Buat sekali je
+      Tabiat
+        Kadang-kadang
+        Selalu
+      Terpaksa / Ketagih
+      Identiti
+      Respon
+        Konsisten
+        Bangkit balik
+        Momentum
+    Mindset tindakan
+      Untuk benda baik
+        Elak
+        Nak tunjuk (Riak)
+        Malas tapi buat jugak
+        Auto (Mekanikal)
+        Berharap / Yakin
+        Suka buat
+      Untuk benda buruk
+        Tak sedar
+        Bagi alasan
+        Teringin (Gian)
+        Biasa je (Casual)
+        Tak suka
+        Benci
+  Tindakan itu sendiri
+    Tindakan
+      Tinggal benda buruk
+        Nafsu syahwat
+        Malas
+        Cari stimulasi
+        Tamak
+        Dan lain-lain
+      Buat benda baik
+        Tengok semua tindakan bawah semua aspek
+    Perancangan
+      Matlamat
+        Spesifik
+        Boleh buat
+        Boleh ukur
+        Relevan
+          Hyperfocus
+          Maintain
+      Susun urutan
+        Masa
+        Jadual
+          Kelajuan
+          Cekap
+          Konsisten
+      Pantau`;
 
-const RULES=[
+const RULES_EN=[
  {h:'The Foundational',n:1,items:[
   "There is no victory without Allah Almighty. Depend on him and not this chart. All of these things may be worked on ruthlessly, however if Allah does not want it to be, you will never have it. Thus you must focus on connecting with him. For the purpose of IA, 2 benefits may be taken. First: He almighty is the best amplifier. people can work exactly the same, but if 1 has Allah, his progress will be realistically, much higher. after all, he owns everything including what you seek to improve. the second is that systematically, all aspects are null if he almighty isn't taken into consideration at all. even if one managed to achieve optimal amelioration ( which is impossible without Allah, but rolling with it ) for his 80 year life, after death is a infinite amount of time. thus: the chart does not work to its full extent without this focus.",
   "Allah comes before the self, you are not ameliorating for you, rather for Allah and his pleasure. This will grant you the true rewards of amelioration.",
@@ -484,9 +815,9 @@ const RULES=[
   "Every aspect will have actions that harm and benefit the amelioration of itself. You must quit actions that harm and act on actions that help. This is the true meaning of application in regards to aspects amelioration.",
   "You are the only one that can truly help yourself. If you are not willing to take the opportunities Allah almighty give's you, through whatever means, you will not be helped. Allah gave you a will for you to use. Don't wait for a period of time. Simply start the actions that will help you, and Quit the ones that harm you."]}
 ];
-const CREDIT=`This chart was compiled by Ubaidullah ibn Imran ibn Iylas Luqman. His profile is Ayn. This chart is explained on a youtube channel: The Amelioration Project. This chart is updated on the discord. This chart was checked by ulima before release, using their sources. Please Pray for the project. This may not be reproduced, reposted, or reused under any other name. Attribution is a requirement for usage`;
-const ABOUT=`The Amelioration Project ( AP ), is a mission and initiative to help man attain a status being described what is known through the few that have attained this state out of all humankind. A man that is of the blessed of humankind, chosen by god, that attained most success in all aspects that make a man successful ( Islam being that format, as it is proven true by all logical standpoints.). AP's goal is to help organize Islam's Amelioration practices and aspect's, which as proven by God's Men before, allows these types of men to gain rapid and tremendous success individually and collectively. not to mention the best success after death, which tramples any success in this world comparative to level. Such success they had, changed and can change history. This Chart, is simply a tool to help men organize what Islam already has told us ( Using scholars and their sources in each respect and regard), allowing men to make goals based on the chart, and take actions on those goals as mentioned with the chart. This chart is for those men who want to ascend beyond their comprehension of what's possible, Shattering the limits placed. This chart will make a attempt to show you what matters, thus what you need to work on, and thus what your entire life should be geared towards getting. what your limited time needs to be spent on, and what aspects you need to pool 100% on attaining. This is not a medium for self improvement, mixed with other ideologies. No this is not red pill, or black pill, or any other pills. We don't need to take pills. We need Allah Almighty. It is on the border of what is Spiritually, Mentally, Physically, and Socially possible. Islam is simple, but never claimed to be easy. This chart's goal is to help you navigate your path to becoming the BEST man amongst men. Chosen by Allah. That is a goal by definition, harder then any other path. I ask Allah that this helps the men of the future who, want what Allah wants for man, and who Allah has chosen, Attain this status. This is all entirely dependent on Allah. There is no victory without Allah. He gave us this honour of life, thus it is foolish to not be bent on using it correctly.`;
-const LEGEND=`Aspects ( A, with a number after it ) are the improvable part of another aspect. They are not meant to be anatomy, rather a improvable focus of the aspect it is connected to above. Take for example, Business. it is a A3, and it has a variety of A4s and A5s. It is under the Financial A2, which is under the Social A1. This means if you improve yourself in business, you will fulfill a part of improving yourself financially, which will fulfill a part of improving Socially. Although in order to complete the Financial A2, you will need to improve the Investment A3, which is deemed a "Twin Aspect" of Business A3. And then, further on, you will need to complete the other A2's and the further A'3 under those A2's in order too have gained a significant level of success in the social aspect.
+const CREDIT_EN=`This chart was compiled by Ubaidullah ibn Imran ibn Iylas Luqman. His profile is Ayn. This chart is explained on a youtube channel: The Amelioration Project. This chart is updated on the discord. This chart was checked by ulima before release, using their sources. Please Pray for the project. This may not be reproduced, reposted, or reused under any other name. Attribution is a requirement for usage`;
+const ABOUT_EN=`The Amelioration Project ( AP ), is a mission and initiative to help man attain a status being described what is known through the few that have attained this state out of all humankind. A man that is of the blessed of humankind, chosen by god, that attained most success in all aspects that make a man successful ( Islam being that format, as it is proven true by all logical standpoints.). AP's goal is to help organize Islam's Amelioration practices and aspect's, which as proven by God's Men before, allows these types of men to gain rapid and tremendous success individually and collectively. not to mention the best success after death, which tramples any success in this world comparative to level. Such success they had, changed and can change history. This Chart, is simply a tool to help men organize what Islam already has told us ( Using scholars and their sources in each respect and regard), allowing men to make goals based on the chart, and take actions on those goals as mentioned with the chart. This chart is for those men who want to ascend beyond their comprehension of what's possible, Shattering the limits placed. This chart will make a attempt to show you what matters, thus what you need to work on, and thus what your entire life should be geared towards getting. what your limited time needs to be spent on, and what aspects you need to pool 100% on attaining. This is not a medium for self improvement, mixed with other ideologies. No this is not red pill, or black pill, or any other pills. We don't need to take pills. We need Allah Almighty. It is on the border of what is Spiritually, Mentally, Physically, and Socially possible. Islam is simple, but never claimed to be easy. This chart's goal is to help you navigate your path to becoming the BEST man amongst men. Chosen by Allah. That is a goal by definition, harder then any other path. I ask Allah that this helps the men of the future who, want what Allah wants for man, and who Allah has chosen, Attain this status. This is all entirely dependent on Allah. There is no victory without Allah. He gave us this honour of life, thus it is foolish to not be bent on using it correctly.`;
+const LEGEND_EN=`Aspects ( A, with a number after it ) are the improvable part of another aspect. They are not meant to be anatomy, rather a improvable focus of the aspect it is connected to above. Take for example, Business. it is a A3, and it has a variety of A4s and A5s. It is under the Financial A2, which is under the Social A1. This means if you improve yourself in business, you will fulfill a part of improving yourself financially, which will fulfill a part of improving Socially. Although in order to complete the Financial A2, you will need to improve the Investment A3, which is deemed a "Twin Aspect" of Business A3. And then, further on, you will need to complete the other A2's and the further A'3 under those A2's in order too have gained a significant level of success in the social aspect.
 
 The number on the left tells you how many A2's, beside it on the right tells you how many A3's there are in a main aspect.
 
@@ -498,6 +829,38 @@ Most important to least, left to right: SP, ME, PH, SO, A/Q. ( Red is a exceptio
 
 This space will be used for Phase 2 and 3.`;
 
+
+const RULES=[
+ {h:'Asas (The Foundational)',n:1,items:[
+  "Takde kemenangan tanpa Allah Almighty. Bergantung kat Dia, bukan kat chart ni. Semua benda dalam ni boleh kau kerjakan habis-habisan, tapi kalau Allah tak nak, memang kau takkan dapat. Sebab tu kau kena focus sambung hubungan dengan Dia. Untuk tujuan IA, ada 2 benefit boleh ambil. Pertama: Dia Almighty adalah amplifier paling power. Orang boleh kerja sama banyak, tapi kalau sorang tu ada Allah, progress dia realistically jauh lebih tinggi. Lagipun, Dia yang miliki semua benda, termasuk apa yang kau nak improve. Kedua, secara sistem, semua aspek jadi kosong kalau Dia Almighty tak diambil kira langsung. Walaupun ada orang berjaya capai amelioration paling optimum (yang mustahil tanpa Allah, tapi anggap je la) untuk hidup 80 tahun dia, lepas mati tu masa yang infinite. Jadi: chart ni tak berfungsi sepenuhnya tanpa focus ni.",
+  "Allah dulu, baru diri sendiri. Kau bukan ameliorate untuk diri kau, tapi untuk Allah dan redha Dia. Ni yang akan bagi kau ganjaran sebenar amelioration.",
+  "Suruhan dan saranan Nabi kita kena ikut tanpa ragu-ragu.",
+  "Mati boleh datang bila-bila masa, dan masa kau tu la hidup kau.",
+  "Cabaran mesti ada dengan kau, thrive dengan dia. Ni semua dikenali sebagai 5 peraturan asas chart ni."]},
+ {h:'Aspek (The Aspects)',n:6,items:[
+  "Aspek-aspek ni tak berdiri sendiri. Tindakan kat satu belah chart boleh improve yang lain, dan semua aspek kerja sama-sama. Jangan langsung abaikan satu belah semata-mata nak improve yang lain. Kalau satu aspek tak di-improve, dia akan effect yang lain, walaupun nampak tak berkaitan. Contoh: kurang Kuantiti A4 > Tidur A3 > Dalam A2 > Fizikal A1, boleh effect semua benda sebab badan penat.",
+  "Jangan focus semua benda serentak. Orang habiskan seumur hidup nak optimize sebahagian A3 yang disebut ni, apatah lagi seluruh chart. Sebaliknya, kau kena bina amelioration dalam A1. Nota: beginner boleh focus semua A1 serentak dan masih nampak improvement. Tapi kalau nak capai level paling tinggi dalam satu A1, A2, atau A3, yang lain kena maintain je pada satu tahap, dan perlu Hyper focus. Tempoh hyper focus kat satu Aspek tu bukan untuk kekal selama-lamanya."]},
+ {h:'Tindakan (The Action\'s)',n:7,items:[
+  "Kalau kau nak buat sesuatu, atau nak tinggal sesuatu, kau kena buat la, atau tinggal la. Takde benda lain yang akan buat atau tak buat untuk kau. Planning pun useless kalau tak apply. Ni la yang buat chart ni betul-betul jalan untuk sesiapa pun: Application.",
+  "Kau kena layan kuantiti dan kualiti sesuatu tindakan sama penting. Jangan korbankan satu untuk yang lain. Tindakan kena buat dengan dua-dua pada level paling tinggi, dan jangan tengok dua benda ni macam bertentangan, tapi macam partner yang bagi result lagi baik bila kerja sama-sama.",
+  "Takde tindakan yang susah. Yang ada cuma yang selesa dan yang tak selesa. Kau kena pisahkan rasa seronok dan selesa, atau sakit dan tak selesa, daripada nilai sesuatu tindakan. Tengok nilai tindakan tu je. Cara pandang ni akan buat kau lagi senang tinggal dan buat sesuatu."]},
+ {h:'Peraturan & Undang-undang',n:10,items:[
+  "Setiap aspek ada tindakan yang merosakkan dan yang memberi manfaat kepada amelioration aspek tu sendiri. Kau kena tinggal yang merosakkan dan buat yang membantu. Ni la maksud sebenar application dalam amelioration aspek.",
+  "Kau sorang je yang betul-betul boleh tolong diri kau. Kalau kau tak nak ambil peluang yang Allah Almighty bagi, melalui apa-apa cara pun, kau takkan dapat ditolong. Allah bagi kau kehendak (will) untuk kau guna. Jangan tunggu masa tertentu. Terus je start buat benda yang tolong kau, dan Tinggal benda yang rosakkan kau."]}
+];
+const CREDIT=`Chart ni disusun oleh Ubaidullah ibn Imran ibn Iylas Luqman. Profile dia Ayn. Chart ni diterangkan kat channel youtube: The Amelioration Project. Chart ni di-update kat discord. Chart ni dah disemak oleh ulama sebelum release, guna sumber-sumber mereka. Tolong doakan projek ni. Tak boleh reproduce, repost, atau guna semula bawah nama lain. Attribution (kredit) wajib kalau nak guna.`;
+const ABOUT=`The Amelioration Project ( AP ) ni satu misi dan inisiatif untuk tolong lelaki capai satu status, yang digambarkan melalui segelintir orang yang dah capai tahap ni dari seluruh umat manusia. Lelaki dari kalangan manusia yang diberkati, dipilih oleh Tuhan, yang capai kejayaan paling tinggi dalam semua aspek yang buat seorang lelaki berjaya ( Islam la format tu, sebab dah terbukti betul dari semua sudut logik ). Goal AP ialah tolong susun amalan dan aspek Amelioration dalam Islam, yang macam dah terbukti oleh Orang-orang Allah sebelum ni, bagi lelaki macam ni dapat kejayaan yang laju dan dahsyat, secara individu dan berjemaah. Tak sebut lagi kejayaan paling best lepas mati, yang jauh mengatasi apa-apa kejayaan dunia. Kejayaan yang diorang dapat tu dah ubah, dan boleh ubah sejarah. Chart ni cuma alat untuk tolong lelaki susun apa yang Islam dah pun bagitahu kita ( guna ulama dan sumber mereka dalam setiap hal ), supaya lelaki boleh set goal ikut chart, dan ambil tindakan atas goal tu macam yang disebut dalam chart. Chart ni untuk lelaki yang nak naik melepasi apa yang diorang rasa mungkin, pecahkan limit yang ada. Chart ni cuba tunjuk apa yang penting, jadi apa yang kau kena kerjakan, dan apa yang seluruh hidup kau patut dihalakan untuk dapat. Masa kau yang terhad patut dihabiskan kat mana, dan aspek mana yang kau kena pool 100% untuk capai. Ni bukan medium self improvement yang campur dengan ideologi lain. Bukan red pill, bukan black pill, bukan pill apa-apa pun. Kita tak perlu makan pill. Kita perlu Allah Almighty. Ni di sempadan apa yang mungkin dari segi Rohani, Mental, Fizikal, dan Sosial. Islam tu simple, tapi tak pernah claim senang. Goal chart ni ialah tolong kau navigate jalan untuk jadi lelaki TERBAIK di kalangan lelaki. Dipilih oleh Allah. Goal tu, by definition, lagi susah dari jalan lain. Aku mohon kepada Allah supaya ni tolong lelaki masa depan yang nak apa yang Allah nak untuk lelaki, dan yang Allah dah pilih, capai status ni. Semua ni bergantung sepenuhnya kat Allah. Takde kemenangan tanpa Allah. Dia bagi kita penghormatan hidup ni, jadi bodoh la kalau tak bersungguh guna dia dengan betul.`;
+const LEGEND=`Aspek ( A, dengan nombor lepas tu ) ialah bahagian yang boleh di-improve dari aspek lain. Dia bukan nak jadi anatomi, tapi focus yang boleh di-improve untuk aspek yang dia sambung kat atas. Contoh, Bisnes. Dia A3, dan ada macam-macam A4 dan A5. Dia bawah Kewangan A2, yang bawah Sosial A1. Maksudnya kalau kau improve diri dalam bisnes, kau dah penuhi sebahagian improve diri dari segi kewangan, yang penuhi sebahagian improve dari segi Sosial. Tapi untuk lengkapkan Kewangan A2, kau kena improve jugak Pelaburan A3, yang dikira "Aspek Kembar" kepada Bisnes A3. Lepas tu lagi, kau kena lengkapkan A2 yang lain dan A3 bawah A2 tu untuk dapat tahap kejayaan yang signifikan dalam aspek sosial.
+
+Nombor kat kiri bagitahu berapa banyak A2, nombor sebelah kanan dia bagitahu berapa banyak A3 dalam satu aspek utama.
+
+Anak panah ke Aspek tak semestinya sambung ke setiap aspek bawah dia. Kau akan nampak kotak-kotak tu sebaris, dengan satu anak panah tuju ke semua.
+
+Ni la "Compound" utama. Ni kategori panduan untuk improvement. Semua benda nak improve duduk bawah benda-benda ni. Warna dia untuk senang tengok je, bukan sebab lain macam penting ke atau boleh banding. Aspek boleh jadi campuran warna untuk tunjuk aspek tu perlukan dua-dua compound utama dalam hubungan amelioration. Semua kerja sama-sama ( Tengok peraturan 6 ) tapi secara keseluruhan, susunan hierarki ikut sifat setiap dimensi ialah dari kiri ke kanan, tapi merah tu pengecualian sebab kau perlukan tindakan untuk semua benda. Ni tak bermaksud kau boleh banding A4 satu dengan yang lain.
+
+Paling penting ke paling kurang, kiri ke kanan: SP, ME, PH, SO, A/Q. ( Merah pengecualian sebab sifat dia )
+
+Ruang ni akan digunakan untuk Phase 2 dan 3.`;
 let uid=0;
 const nid=()=>'n'+(++uid).toString(36)+Date.now().toString(36).slice(-3);
 function parse(src){
@@ -506,14 +869,19 @@ function parse(src){
     while(st.at(-1).d>=d)st.pop();st.at(-1).n.c.push(n);st.push({d,n});}
   return root;
 }
-const fresh=()=>({v:2,tree:parse(SRC),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND});
+function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';return t}
+const fresh=()=>({v:3,tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND});
 const KEY='amelioration.v1';
-let S;
+let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.tree)S=window.claude?.hot?.data?.tree?window.claude.hot.data:fresh();
 if(S.v!==2){const fx={'Tahajjud / others':'Tahajud + others','Tasbih':'Tawbah','Fortitude / Stillness':'Forbearance / Stillness','Direction':'Dictation','Living location (Home)':'Living location (House)'};
   (function w(n){if(fx[n.t])n.t=fx[n.t];n.c.forEach(w)})(S.tree);
-  S.rules=JSON.parse(JSON.stringify(RULES));S.about=ABOUT;S.legend=LEGEND;S.v=2;}
+  S.rules=JSON.parse(JSON.stringify(RULES_EN));S.about=ABOUT_EN;S.legend=LEGEND_EN;S.v=2;}
+if(S.v===2){const en=parse(SRC_EN),ms=parse(SRC);
+  (function z(a,b,c){if(!b)return;if(a.t===b.t){a.e=b.t;a.t=c.t}a.c.forEach((k,i)=>z(k,b.c[i],c.c[i]))})(S.tree,en,ms);S.tree.t=S.tree.t==='The Amelioration Chart'?'Carta Amelioration':S.tree.t;
+  if(JSON.stringify(S.rules)===JSON.stringify(RULES_EN))S.rules=JSON.parse(JSON.stringify(RULES));
+  if(S.about===ABOUT_EN)S.about=ABOUT;if(S.legend===LEGEND_EN)S.legend=LEGEND;S.v=3;save0();}
 window.claude?.hot?.snapshot?.(()=>S);
 const hist=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -526,7 +894,7 @@ function walk(n,f,p=null,d=0){f(n,p,d);n.c.forEach(k=>walk(k,f,n,d+1))}
 function find(id){let r=null,par=null;walk(S.tree,(n,p)=>{if(n.id===id){r=n;par=p}});return [r,par]}
 function path(id){const out=[];(function go(n,a){if(n.id===id){out.push(...a,n);return true}return n.c.some(k=>go(k,[...a,n]))})(S.tree,[]);return out}
 function sec(id){const p=path(id);return p[1]?.t}
-function colOf(n,secName,pn){return SUBCOL[n.t]&&pn<=2?SUBCOL[n.t]:pn===1?COL[n.t]:pn===0?'#fff':'#e9e9e9'}
+function colOf(n,secName,pn){return SUBCOL[n.e]&&pn<=2?SUBCOL[n.e]:pn===1&&COL[n.e]?COL[n.e]:pn===0?'#fff':'#e9e9e9'}
 function stats(n){let sum=0,cnt=0,tot=0;walk(n,k=>{tot++;if(typeof k.s==='number'){sum+=k.s;cnt++}});return {avg:cnt?sum/cnt:null,cnt,tot}}
 
 // ---- map
@@ -544,7 +912,7 @@ function draw(){
   const {pos}=layout();const m=new Map(pos.map(p=>[p.n.id,p]));let h='',e='';let mx=0,my=0;
   for(const p of pos){const n=p.n,st=stats(n),isH=p.pn<=2,big=p.pn===0;
     const c=colOf(n,null,p.pn);mx=Math.max(mx,p.x+W);my=Math.max(my,p.y+H);
-    const bd=BADGE[n.t]&&p.pn===1?`<span class="badges" title="Left: number of A2s. Right: number of A3s.">${BADGE[n.t].map(b=>`<i>${b}</i>`).join('')}</span>`:'';
+    const bd=BADGE[n.e]&&p.pn===1?`<span class="badges" title="Kiri: berapa banyak A2. Kanan: berapa banyak A3.">${BADGE[n.e].map(b=>`<i>${b}</i>`).join('')}</span>`:'';
     h+=`<div class="nd${isH?' h':''}${big?' root':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" style="--w:${W}px;--h:${H}px;left:${p.x}px;top:${p.y}px;border-color:${c}">
       <span>${esc(n.t)}</span>${bd}${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}${n.c.length?`<b class="tg" data-t="${n.id}">${n.o?'−':'+'}</b>`:''}</div>`;
     if(n.o)for(const k of n.c){const q=m.get(k.id);if(!q)continue;const x1=p.x+W,y1=p.y+H/2,x2=q.x,y2=q.y+H/2,mid=x1+(x2-x1)/2;
@@ -579,9 +947,9 @@ nds.addEventListener('keydown',ev=>{const nd=ev.target.closest('.nd');if(!nd)ret
 function toggle(id){const [n]=find(id);if(!n||!n.c.length)return;n.o=!n.o;save();draw()}
 function pick(id){sel=id;draw();editor();center(id)}
 
-function focusBar(){const items=[['root','Whole chart','#fff'],...S.tree.c.map(n=>[n.id,n.t,COL[n.t]||'#e9e9e9'])];
+function focusBar(){const items=[['root','Semua carta','#fff'],...S.tree.c.map(n=>[n.id,n.t,COL[n.e]||'#e9e9e9'])];
   $('focus').innerHTML=items.map(([id,t,c])=>`<button data-f="${id}" class="${focusId===id?'on':''}"><i class="dot" style="background:${c}"></i>${esc(t)}</button>`).join('')+
-  `<input type="search" id="q" placeholder="Search boxes" aria-label="Search boxes"><button id="b-open">Open all</button><button id="b-close">Fold all</button>`;}
+  `<input type="search" id="q" placeholder="Cari kotak" aria-label="Cari kotak"><button id="b-open">Buka semua</button><button id="b-close">Lipat semua</button>`;}
 $('focus').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.f){focusId=b.dataset.f;const [n]=find(focusId);if(n)n.o=true;focusBar();draw();fit();return}
   const [r]=find(focusId);if(b.id==='b-open'){walk(r,n=>n.o=true);save();draw();fit()}
@@ -593,20 +961,20 @@ $('focus').addEventListener('input',ev=>{if(ev.target.id!=='q')return;const q=ev
 // ---- editor
 function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.remove('open');return}
   const p=path(n.id),st=stats(n),own=typeof n.s==='number';
-  ed.innerHTML=`<button class="x" id="e-x" aria-label="Close">✕</button>
-  <div class="crumb">${p.slice(0,-1).map(a=>esc(a.t)).join(' › ')||'Top of the chart'}</div>
+  ed.innerHTML=`<button class="x" id="e-x" aria-label="Tutup">✕</button>
+  <div class="crumb">${p.slice(0,-1).map(a=>esc(a.t)).join(' › ')||'Atas sekali carta'}</div>
   <h2>${esc(n.t)}</h2>
-  ${n.c.length?`<div class="note">${n.c.length} boxes under it, ${st.tot-1} in its whole branch${st.avg!=null?`. Branch average <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> from ${st.cnt} scored`:''}</div>`:''}
-  <label for="e-t">Name</label><input type="text" id="e-t" value="${esc(n.t)}">
-  <label for="e-s">My score for this area: <b id="e-sv">${own?n.s:'not scored'}</b></label>
+  ${n.c.length?`<div class="note">${n.c.length} kotak bawah dia, ${st.tot-1} dalam satu cabang${st.avg!=null?`. Purata cabang <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> dari ${st.cnt} yang dah bagi markah`:''}</div>`:''}
+  <label for="e-t">Nama</label><input type="text" id="e-t" value="${esc(n.t)}">
+  <label for="e-s">Markah aku untuk bahagian ni: <b id="e-sv">${own?n.s:'belum bagi markah'}</b></label>
   <input type="range" id="e-s" min="0" max="10" step="1" value="${own?n.s:5}">
-  <div class="row"><button id="e-sc">${own?'Clear score':'Set score to 5'}</button></div>
-  <label for="e-n">Notes, goals and actions</label><textarea id="e-n" placeholder="What will you do or quit for this?">${esc(n.n||'')}</textarea>
-  <label>Change the chart</label>
-  <div class="row"><button id="e-add">Add box under</button>${par?'<button id="e-sib">Add box beside</button>':''}</div>
-  ${par?`<div class="row" style="margin-top:6px"><button id="e-up">Move up</button><button id="e-dn">Move down</button><button id="e-out">Move out a level</button></div>
-  <div class="row" style="margin-top:6px"><button id="e-dup">Duplicate</button><button id="e-del" class="danger">Delete${n.c.length?' with branch':''}</button></div>`:''}
-  ${n.c.length?`<label>Under it</label><div class="row">${n.c.map(k=>`<button data-go="${k.id}">${esc(k.t)}</button>`).join('')}</div>`:''}`;
+  <div class="row"><button id="e-sc">${own?'Padam markah':'Letak markah 5'}</button></div>
+  <label for="e-n">Nota, goal & tindakan</label><textarea id="e-n" placeholder="Apa kau nak buat atau tinggal untuk ni?">${esc(n.n||'')}</textarea>
+  <label>Ubah carta</label>
+  <div class="row"><button id="e-add">Tambah kotak bawah</button>${par?'<button id="e-sib">Tambah kotak sebelah</button>':''}</div>
+  ${par?`<div class="row" style="margin-top:6px"><button id="e-up">Naik atas</button><button id="e-dn">Turun bawah</button><button id="e-out">Keluar satu level</button></div>
+  <div class="row" style="margin-top:6px"><button id="e-dup">Duplicate</button><button id="e-del" class="danger">Padam${n.c.length?' sekali cabang':''}</button></div>`:''}
+  ${n.c.length?`<label>Bawah dia</label><div class="row">${n.c.map(k=>`<button data-go="${k.id}">${esc(k.t)}</button>`).join('')}</div>`:''}`;
   ed.classList.add('open');
 }
 let typing=null;
@@ -623,8 +991,8 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
   if(b.dataset.go){pick(b.dataset.go);return}
   push();const i=par?par.c.indexOf(n):0;
   if(b.id==='e-sc'){if(typeof n.s==='number')delete n.s;else n.s=5}
-  if(b.id==='e-add'){const k={id:nid(),t:'New box',c:[],o:true};n.c.push(k);n.o=true;sel=k.id}
-  if(b.id==='e-sib'){const k={id:nid(),t:'New box',c:[],o:true};par.c.splice(i+1,0,k);sel=k.id}
+  if(b.id==='e-add'){const k={id:nid(),t:'Kotak baru',c:[],o:true};n.c.push(k);n.o=true;sel=k.id}
+  if(b.id==='e-sib'){const k={id:nid(),t:'Kotak baru',c:[],o:true};par.c.splice(i+1,0,k);sel=k.id}
   if(b.id==='e-up'&&i>0){par.c.splice(i,1);par.c.splice(i-1,0,n)}
   if(b.id==='e-dn'&&i<par.c.length-1){par.c.splice(i,1);par.c.splice(i+1,0,n)}
   if(b.id==='e-out'){const [gp]=find(path(par.id).at(-2)?.id||'');if(gp){par.c.splice(i,1);gp.c.splice(gp.c.indexOf(par)+1,0,n)}}
@@ -635,28 +1003,28 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
 
 // ---- progress
 function prog(){const secs=S.tree.c;const all=stats(S.tree);
-  $('progw').innerHTML=`<h2>${all.cnt?`Overall ${all.avg.toFixed(1)} out of 10`:'Score yourself to see your progress'}</h2>
-  <p class="lead">${all.cnt?`${all.cnt} of ${all.tot-1} areas scored.`:'Open the chart, tap any box and set a score from 0 to 10.'} A branch's score is the average of every scored box inside it. Tap a name to open it on the chart.</p>
-  ${secs.map(s=>{const c=COL[s.t]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(s.t)}${BADGE[s.t]?`<span class="badges">${BADGE[s.t].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':'not scored'}</span></h3>
-    ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(k.t):'Whole aspect'}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
+  $('progw').innerHTML=`<h2>${all.cnt?`Keseluruhan ${all.avg.toFixed(1)} dari 10`:'Bagi markah kat diri sendiri untuk tengok progress'}</h2>
+  <p class="lead">${all.cnt?`${all.cnt} dari ${all.tot-1} bahagian dah bagi markah.`:'Buka carta, tekan mana-mana kotak dan bagi markah 0 hingga 10.'} Markah satu cabang ialah purata semua kotak yang ada markah dalam dia. Tekan nama untuk buka kat carta.</p>
+  ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(s.t)}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':'belum bagi markah'}</span></h3>
+    ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(k.t):'Seluruh aspek'}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
 $('progw').addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(!g)return;show('map');const p=path(g.dataset.go);p.forEach(a=>a.o=true);focusId=p[1]?.id||'root';focusBar();sel=g.dataset.go;draw();editor();setTimeout(()=>center(sel),30)});
 
 // ---- rules
 let redit=false;
 function rules(){const w=$('rulesw');let k=0;
-  if(!redit){w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Rules and laws</h2><button id="r-ed" style="flex:none">Edit text</button></div>
-   <p class="lead" style="margin-top:10px">The rules exactly as written on the chart. Use Edit text to change them.</p>
+  if(!redit){w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Peraturan & undang-undang</h2><button id="r-ed" style="flex:none">Edit text</button></div>
+   <p class="lead" style="margin-top:10px">Peraturan dari carta, dalam Manglish. Tekan Edit text untuk ubah.</p>
    <div class="cols">${S.rules.map(r=>`<div class="card"><h3>${esc(r.h)}</h3><ol start="${r.n||k+1}">${r.items.map(i=>(k++,`<li>${esc(i)}</li>`)).join('')}</ol></div>`).join('')}</div>
    <div class="card" style="margin-top:18px"><h3>The Amelioration Project</h3><p>${esc(S.about)}</p><p class="note">${esc(CREDIT)}</p></div>
-   <div class="card" style="margin-top:18px"><h3>Legend</h3>
-    <div class="lvl"><div>Main Aspect<br>(A1 or A2)</div><span>→</span><div>Sub Aspect<br>(A3)</div><span>→</span><div>Sub-Sub Aspect<br>(A4/5/etc)</div><span class="badges"><i>1</i><i>1</i></span></div>
+   <div class="card" style="margin-top:18px"><h3>Legend (Petunjuk)</h3>
+    <div class="lvl"><div>Aspek Utama<br>(A1 atau A2)</div><span>→</span><div>Sub Aspek<br>(A3)</div><span>→</span><div>Sub-Sub Aspek<br>(A4/5/dll)</div><span class="badges"><i>1</i><i>1</i></span></div>
     <p>${esc(S.legend)}</p>
-    <div class="lvl">${Object.entries(COL).map(([t,c])=>`<span style="display:flex;gap:6px;align-items:center;color:var(--ink)"><i class="dot" style="background:${c}"></i>${esc(t)}</span>`).join('')}</div></div>`;return}
-  w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Editing the text</h2><button id="r-done" class="on" style="flex:none">Done</button></div>
-   <p class="lead" style="margin-top:10px">One rule per paragraph. Leave a blank line between rules.</p>
-   <div class="cols edit">${S.rules.map((r,i)=>`<div class="card"><input type="text" data-h="${i}" value="${esc(r.h)}" style="margin-bottom:8px" aria-label="Heading"><textarea data-r="${i}" rows="14" aria-label="${esc(r.h)}">${esc(r.items.join('\n\n'))}</textarea></div>`).join('')}</div>
+    <div class="lvl">${S.tree.c.filter(n=>COL[n.e]).map(n=>[n.t,COL[n.e]]).map(([t,c])=>`<span style="display:flex;gap:6px;align-items:center;color:var(--ink)"><i class="dot" style="background:${c}"></i>${esc(t)}</span>`).join('')}</div></div>`;return}
+  w.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Edit text</h2><button id="r-done" class="on" style="flex:none">Siap</button></div>
+   <p class="lead" style="margin-top:10px">Satu peraturan satu perenggan. Tinggal satu baris kosong antara peraturan.</p>
+   <div class="cols edit">${S.rules.map((r,i)=>`<div class="card"><input type="text" data-h="${i}" value="${esc(r.h)}" style="margin-bottom:8px" aria-label="Tajuk"><textarea data-r="${i}" rows="14" aria-label="${esc(r.h)}">${esc(r.items.join('\n\n'))}</textarea></div>`).join('')}</div>
    <div class="card edit" style="margin-top:18px"><h3>The Amelioration Project</h3><textarea id="r-about" rows="12">${esc(S.about)}</textarea></div>
-   <div class="card edit" style="margin-top:18px"><h3>Legend</h3><textarea id="r-leg" rows="10">${esc(S.legend)}</textarea></div>`;}
+   <div class="card edit" style="margin-top:18px"><h3>Legend (Petunjuk)</h3><textarea id="r-leg" rows="10">${esc(S.legend)}</textarea></div>`;}
 $('rulesw').addEventListener('click',ev=>{if(ev.target.id==='r-ed'){push();redit=true;rules()}if(ev.target.id==='r-done'){redit=false;rules()}});
 $('rulesw').addEventListener('input',ev=>{const t=ev.target;
   if(t.dataset.h)S.rules[t.dataset.h].h=t.value;
@@ -672,13 +1040,13 @@ $('b-undo').onclick=()=>{const h=hist.pop();if(!h)return;S=JSON.parse(h);if(sel&
 const dlg=$('dlg');
 $('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal()};
 $('d-close').onclick=()=>dlg.close();
-$('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('dt').value);$('d-msg').textContent='Copied.'}catch(e){$('dt').select();$('d-msg').textContent='Select all of the text and copy it.'}};
-function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Loaded.'}catch(e){$('d-msg').textContent='That text is not a saved chart.'}}
+$('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('dt').value);$('d-msg').textContent='Dah copy.'}catch(e){$('dt').select();$('d-msg').textContent='Select semua text dan copy.'}};
+function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Dah buka.'}catch(e){$('d-msg').textContent='Text tu bukan carta yang disimpan.'}}
 $('d-load').onclick=()=>load($('dt').value);
 $('d-file').onchange=ev=>{const f=ev.target.files[0];if(f)f.text().then(t=>{$('dt').value=t;load(t)})};
 let armed=0;
-$('d-reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('d-msg').textContent='Press reset again to replace your chart with the original. Undo can bring it back.';return}
-  push();S=fresh();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Back to the original chart.'};
+$('d-reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('d-msg').textContent='Tekan reset sekali lagi untuk tukar carta kau ke yang asal. Undo boleh bawa balik.';return}
+  push();S=fresh();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent='Dah balik ke carta asal.'};
 document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='z'&&!ev.target.matches('input,textarea')){ev.preventDefault();$('b-undo').click()}
   if(ev.key==='Escape'&&sel&&!dlg.open){sel=null;ed.classList.remove('open');draw()}});
 
