@@ -1880,7 +1880,23 @@ function focusOpts(cur,wf){let h=`<option value="">${L('— pilih satu kotak —
     walk(a,(n,p,d)=>{h+=`<option value="${n.id}"${n.id===cur?' selected':''}>${'   '.repeat(d)}${d?'› ':''}${esc(name(n))}</option>`});h+='</optgroup>'}
   return h}
 const banner=(t,tab,btn)=>`<div class="card ban"><span>${t}</span><button class="on" data-dt="${tab}">${btn}</button></div>`;
-function dash(){const tabs=[['today','☀️ '+L('Hari ini','Today')],['week','📈 '+L('Minggu','Week')],['month','🗓️ '+L('Bulan','Month')],['guide','📖 '+L('Panduan','Guide')]];
+function solatTimes(dt){ // JAKIM method, Batu Caves (SGR01), UTC+8
+  const lat=3.2379,lng=101.6840,tz=8,r=Math.PI/180;
+  const y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();
+  const A=Math.floor((14-m)/12),Y=y+4800-A,M=m+12*A-3;
+  const jd=d+Math.floor((153*M+2)/5)+365*Y+Math.floor(Y/4)-Math.floor(Y/100)+Math.floor(Y/400)-32045-0.5-lng/360;
+  const sun=t=>{const D=jd+t/24-2451545,g=(357.529+0.98560028*D)%360,q=(280.459+0.98564736*D)%360,Lm=(q+1.915*Math.sin(g*r)+0.020*Math.sin(2*g*r))%360,e=23.439-0.00000036*D;
+    const RA=Math.atan2(Math.cos(e*r)*Math.sin(Lm*r),Math.cos(Lm*r))/r/15,dec=Math.asin(Math.sin(e*r)*Math.sin(Lm*r));let eq=q/15-((RA%24)+24)%24;eq-=24*Math.round(eq/24);return{dec,eq}};
+  const noon=t=>12-sun(t).eq;
+  const ha=(a,t)=>{const s=sun(t);return Math.acos((-Math.sin(a*r)-Math.sin(s.dec)*Math.sin(lat*r))/(Math.cos(s.dec)*Math.cos(lat*r)))/r/15};
+  const asr=t=>{const s=sun(t),alt=-Math.atan(1/(1+Math.tan(Math.abs(lat*r-s.dec))))/r;return noon(t)+ha(alt,t)};
+  const z=noon(12),off=tz-lng/15;
+  const T={p1:z-ha(20,5),sy:z-ha(0.833,6),p2:z,p3:asr(15),p4:z+ha(0.833,18),p5:z+ha(18,20)};
+  const add={p1:2,sy:-2,p2:2,p3:2,p4:2,p5:2},o={};
+  for(const k in T){let mn=Math.ceil((T[k]+off)*60)+add[k];o[k]=String(Math.floor(mn/60)).padStart(2,'0')+':'+String(mn%60).padStart(2,'0')}
+  return o}
+function syncSolat(){const t=solatTimes(new Date());for(const h of S.habits||[])if(t[h.id])h.at=t[h.id];return t}
+function dash(){syncSolat();const tabs=[['today','☀️ '+L('Hari ini','Today')],['week','📈 '+L('Minggu','Week')],['month','🗓️ '+L('Bulan','Month')],['guide','📖 '+L('Panduan','Guide')]];
   $('dashw').innerHTML=`<div class="tabs">${tabs.map(([k,t])=>`<button data-dt="${k}" class="${dtab===k?'on':''}">${t}</button>`).join('')}</div>`+
     (dtab==='week'?dWeek():dtab==='month'?dMonth():dtab==='guide'?dGuide():dToday())}
 
@@ -2005,7 +2021,7 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   const sh=sortedHab(),nA=nowAt(),nowSec=isT?secOf(nA):null,nxt=isT?sh.find(x=>!d.chk[x.id]&&!d.miss?.[x.id]&&tmin(x.at)>=tmin(nA)):null;
   const chk=hEdit?`<div class="work"><span>💼 ${L('Waktu kerja','Work hours')}</span><input type="time" id="d-ws" value="${S.work.s}" aria-label="${L('Mula kerja','Work starts')}"><span class="dash">–</span><input type="time" id="d-we" value="${S.work.e}" aria-label="${L('Habis kerja','Work ends')}"></div>`+
       sh.map(x=>`<div class="hrow"><input type="time" data-hat="${x.id}" value="${x.at||'12:00'}" aria-label="${L('Masa','Time')}"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
-      `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Senarai tersusun ikut masa sendiri. Nama ditukar untuk bahasa sekarang je. Waktu solat ni anggaran untuk KL; tukar ikut zon kau, dan dia berubah sikit ikut musim.','The list sorts itself by time. Names change for the current language only. Prayer times are estimates for Kuala Lumpur; change them for your zone, they shift slightly through the year.')}</p>`
+      `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Senarai tersusun ikut masa sendiri. Nama ditukar untuk bahasa sekarang je. Waktu solat dikira automatik setiap hari ikut kaedah JAKIM untuk Batu Caves, Selangor (zon SGR01). Syuruk hari ni: '+fmtHM(solatTimes(new Date()).sy)+'.','The list sorts itself by time. Names change for the current language only. Prayer times are calculated daily with the JAKIM method for Batu Caves, Selangor (zone SGR01). Sunrise today: '+fmtHM(solatTimes(new Date()).sy)+'.')}</p>`
     :SECS().map(([key,label,range])=>{const it=sh.filter(x=>secOf(x.at)===key);if(!it.length)return '';
       return `<div class="hsec${nowSec===key?' now':''}"><div class="hsh"><b>${label}</b><span>${range}</span>${nowSec===key?nowb():''}</div>${it.map(x=>{const ok=d.chk[x.id];
         const no=d.miss?.[x.id];return `<div class="hab${ok?' ok':''}${no?' no':''}${nxt===x?' nx':''}" style="--c:${COL[x.a]||'#9fd8ff'}"><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}<em>${ok>1?`<b class="ts">✓ ${fmtT(ok)}</b>`:no>1?`<b class="tx">✗ ${L('Tak buat','Missed')} · ${fmtT(no)}</b>`:nxt===x?`<b class="nxl">${L('Seterusnya','Next')}</b>`:esc(aspName(x.a,1))}</em></span><button class="mk y${ok?' on':''}" data-h="${x.id}" aria-pressed="${!!ok}" aria-label="${L('Siap','Done')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="mk n${no?' on':''}" data-hx="${x.id}" aria-pressed="${!!no}" aria-label="${L('Tak buat','Missed')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>`}).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
