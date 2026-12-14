@@ -1973,6 +1973,7 @@ const KW=[
  ['Surroundings>Living location (House)','kemas_rumah kemas_bilik cuci_rumah sapu laundry basuh_baju clean_house'],
  ['Nature Exposure','pantai beach outdoor hutan'],['Light Exposure','matahari sunlight'],
  ['pk:work','kerja office meeting mesyuarat produksi production kilang boss bos'],
+ ['Connection>Family>Care / Companionship','gf girlfriend awek makwe date dating tunang dinner'],
  ['en:TikTok content (consistent)','content tiktok video live posting edit shooting reels konten'],
  ['en:Sofa production','sofa upholstery tukang'],['en:Systems for the company','sistem system sop'],
  ['pk:trade','trade trading xauusd gold scalp scalping entry tp sl forex chart backtest intraday'],
@@ -1986,7 +1987,7 @@ const KW=[
  ['Lust','porn lucah nafsu'],['Sloth','malas lazy procrastinate tangguh'],
  ['Stimulation','scroll_tiktok scroll_ig scroll_fb tengok_tiktok main_tiktok scroll youtube game gaming netflix phone rokok vape smoke instagram facebook'],['Greed','tamak judi'],
  ['Goals','goal target sasaran'],['Scheduling','jadual schedule planning'],['Monitoring','track review journal']];
-const STOP=new Set('dan atau yang untuk dari dengan ini itu the and for with of to a an in on at my aku saya buat do did done tak tidak dah sudah minit min jam hour hours hari ni lagi pun je ke kat dalam'.split(' '));
+const STOP=new Set('dan atau yang untuk dari dengan ini itu the and for with of to a an in on at my aku saya buat do did done tak tidak dah sudah minit min jam hour hours hari ni lagi pun je ke kat dalam nak nk jap kejap sat baru tadi sikit la lah dgn pergi gi nanti mahu'.split(' '));
 const normT=s=>(s||'').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
 function kwTarget(spec){if(spec.startsWith('pk:')){let r=null;walk(S.tree,n=>{if(!r&&n.pk===spec.slice(3))r=n});return r}
   if(spec.startsWith('en:')){let r=null;walk(S.tree,n=>{if(!r&&n.en===spec.slice(3))r=n});return r}
