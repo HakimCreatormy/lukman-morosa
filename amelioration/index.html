@@ -113,6 +113,11 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .actl .lnk{font-size:12px;text-decoration:none;color:var(--mute);display:inline-flex;gap:6px;align-items:center;text-align:left}
 .actl .danger{min-height:36px;width:40px;padding:0}
 #ed .actl{grid-template-columns:auto minmax(0,1fr)}
+.aid{margin:0 0 10px 0;padding:10px 12px;border-radius:12px;background:rgba(123,92,214,.14);border:1px solid rgba(159,216,255,.2)}
+.aid summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}
+.aitext{white-space:pre-wrap;margin-top:8px;font-size:15px;line-height:1.55}
+.think{color:var(--acc);animation:pul 1.2s ease-in-out infinite}@keyframes pul{50%{opacity:.45}}
+#ed .aitext{font-size:13px;color:var(--mute);margin:2px 0 6px}
 #b-lang{display:flex;align-items:center;gap:2px;padding:0 4px;font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.04em}
 #b-lang span{padding:5px 8px;border-radius:7px;opacity:.6}
 #b-lang span.on{background:linear-gradient(180deg,#bfe6ff,var(--cy));color:#0b0f1a;opacity:1}
@@ -1187,7 +1192,7 @@ function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.r
   <div class="row"><button id="e-add">${L('Tambah kotak bawah','Add box below')}</button>${par?`<button id="e-sib">${L('Tambah kotak sebelah','Add box beside')}</button>`:''}</div>
   ${par?`<div class="row" style="margin-top:6px"><button id="e-up">${L('Naik atas','Move up')}</button><button id="e-dn">${L('Turun bawah','Move down')}</button><button id="e-out">${L('Keluar satu level','Out one level')}</button></div>
   <div class="row" style="margin-top:6px"><button id="e-dup">Duplicate</button><button id="e-del" class="danger">${n.c.length?L('Padam sekali cabang','Delete with branch'):L('Padam','Delete')}</button></div>`:''}
-  ${n.acts?.length?`<label>✍️ ${L('Log aktiviti','Activity log')} (${n.acts.length})</label>${n.acts.slice(-12).reverse().map(a=>`<div class="actl"><time>${fmtDT(a.ts)}</time><span>${esc(a.x)}</span></div>`).join('')}`:''}
+  ${n.acts?.length?`<label>✍️ ${L('Log aktiviti','Activity log')} (${n.acts.length})</label>${n.acts.slice(-12).reverse().map(a=>`<div class="actl"><time>${fmtDT(a.ts)}</time><span>${esc(a.x)}${a.ai?`<details><summary class="note">🤖 ${L('Nasihat AI','AI advice')}</summary><div class="aitext">${esc(a.ai)}</div></details>`:''}</span></div>`).join('')}`:''}
   ${n.c.length?`<label>${L('Bawah dia','Under it')}</label><div class="row">${n.c.map(k=>`<button data-go="${k.id}">${esc(name(k))}</button>`).join('')}</div>`:''}`;
   ed.classList.add('open');
 }
@@ -1361,16 +1366,56 @@ function actSugg(text){const m=detect(text);if(!text.trim())return `<p class="no
   const pick=actPick&&find(actPick)[0]?actPick:m[0].id;
   return `<p class="note">${L('Akan disimpan ke','Will be saved to')}:</p><div class="chips">${m.map(n=>`<button data-ap="${n.id}" class="chip${n.id===pick?' on':''}"><i class="dot" style="background:${aspCol(n)}"></i>${crumb(n)}</button>`).join('')}</div>
    <details class="other"><summary>${L('Bukan ni? Pilih kotak lain','Not these? Pick another box')}</summary><select id="act-sel">${focusOpts(m.some(n=>n.id===pick)?null:pick,null)}</select></details>`}
-function saveAct(){const inp=$('act-in');const x=inp.value.trim();if(!x)return;const m=detect(x);const id=(actPick&&find(actPick)[0]&&actPick)||m[0]?.id;
+let SAMPLE=null;
+(function getAI(tries=0){const c=window.claude;if(c&&typeof c.use==='function'){c.use('sample').then(s=>{SAMPLE=s||null;if(SAMPLE&&$('dash').classList.contains('show')&&!document.activeElement?.matches('input,textarea,select'))dash()}).catch(()=>{});return}if(tries<20)setTimeout(()=>getAI(tries+1),500)})();
+function parseJSON(t){if(t&&typeof t==='object')return t;const s=String(t||''),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('no json');return JSON.parse(s.slice(a,b+1))}
+async function askAI(x){const nodes=[];walk(S.tree,(n,p,d)=>{if(d)nodes.push(n)});
+  const lines=nodes.map((n,i)=>`${i}|${path(n.id).slice(1).map(a=>a.t).join(' > ')}${(n.en||n.e)&&(n.en||n.e)!==n.t?` [${n.en||n.e}]`:''}`).join('\n');
+  const wf=S.weeks[wkStart(today())]?.focus,habs=sortedHab().map(h=>`${h.at} ${hname(h)}`).join('; ');
+  const prompt=`You help a Muslim man in Malaysia use his self-improvement chart ("The Amelioration Chart": aspects Spiritual, Mental, Physical, Social, Action & Quitting). The chart's first rule: no success without Allah; one focus at a time; action beats planning; nothing is hard, only uncomfortable.
+He works 8am-5pm (sofa production and TikTok content) and trades XAUUSD after Maghrib.
+He just wrote this activity / note for today (${fmtD(today())}, now ${fmtT(Date.now())}):
+"""${x}"""
+Weekly focus aspect: ${wf||'none'}. His current daily checklist: ${habs}.
+
+Chart boxes (index|path [english name]):
+${lines}
+
+Tasks:
+1. Pick the single most specific box this activity belongs to. Something he wants to stop belongs under Action & Quitting > Quitting bad actions (e.g. lust/masturbation -> Lust, scrolling -> Stimulation). Learning or reading ABOUT a topic still belongs to the topic's box if he is working on it, and Learning is a good secondary.
+2. Up to 3 other relevant box indexes.
+3. Advice: answer any question he asks and give concrete next steps (3-6 short lines, each starting with "• "). Warm, practical, never shaming; for sins mention tawbah and that Allah loves those who return, plus practical triggers/environment changes. ${lang==='en'?'Write in English.':'Write in casual Malaysian Malay mixed with English (Manglish), use "kau" and "aku".'}
+4. Optionally one daily checklist habit that would help (null if none needed): short name in Malay and English, best time HH:MM (24h) that fits his schedule, aspect.
+
+Reply with ONLY this JSON, no other text:
+{"node":<index>,"others":[<index>,...],"advice":"• ...\\n• ...","habit":null or {"t":"...","en":"...","at":"HH:MM","aspect":"Spiritual|Mental|Physical|Social|Action & Quitting"}}`;
+  let r;try{r=await SAMPLE.json(prompt,{modelTier:'default'})}catch(e){if(e&&(e.code==='not_granted'||e.code==='rate_limited'))throw e;const t=await SAMPLE(prompt,{modelTier:'default'});r=t.text}
+  r=parseJSON(r);const pick=i=>nodes[+i]?.id;
+  const hab=r.habit&&r.habit.t&&/^\d{1,2}:\d{2}$/.test(r.habit.at||'')?{t:String(r.habit.t).slice(0,80),en:String(r.habit.en||r.habit.t).slice(0,80),at:r.habit.at.padStart(5,'0'),a:ASP.includes(r.habit.aspect)?r.habit.aspect:'Spiritual'}:null;
+  return {node:pick(r.node),others:(r.others||[]).map(pick).filter(Boolean).slice(0,3),advice:String(r.advice||'').slice(0,1500),habit:hab}}
+async function saveAct(){const inp=$('act-in');const x=inp.value.trim();if(!x||saveAct.busy)return;
+  const m=detect(x);let id=(actPick&&find(actPick)[0]&&actPick)||null,ai=null;
+  if(SAMPLE){saveAct.busy=1;$('act-go').disabled=true;inp.disabled=true;$('act-sg').innerHTML=`<p class="think">🤖 ${L('AI tengah baca dan fikir…','AI is reading and thinking…')}</p>`;
+    try{ai=await askAI(x)}catch(e){console.warn('AI',e);$('act-sg').innerHTML=`<p class="note">${L('AI tak dapat jawab sekarang, guna teka kata kunci.','AI could not answer right now, using keyword guess.')}</p>`}
+    saveAct.busy=0;$('act-go').disabled=false;inp.disabled=false}
+  id=id||ai?.node||m[0]?.id;
   if(!id){$('act-sg').innerHTML=actSugg(x);return}
-  push();const ts=Date.now(),[n]=find(id),d=day(curD(),true);(n.acts=n.acts||[]).push({ts,x,d:curD()});n.u=ts;(d.acts=d.acts||[]).push({ts,x,id});save();actPick=null;dash();
-  const f=$('act-in');if(f)f.focus()}
+  push();const ts=Date.now(),[n]=find(id),d=day(curD(),true);
+  const e={ts,x,id};if(ai){e.ai=ai.advice;e.alt=[...new Set([...(ai.others||[]),...m.map(k=>k.id)])].filter(k=>k!==id).slice(0,4);if(ai.habit)e.hab=ai.habit}else e.alt=m.slice(1).map(k=>k.id);
+  (n.acts=n.acts||[]).push({ts,x,d:curD(),ai:e.ai});n.u=ts;(d.acts=d.acts||[]).push(e);save();actPick=null;dash();
+  $('act-in')?.focus()}
+function moveAct(ts,to){const d=day(curD(),true),a=(d.acts||[]).find(x=>x.ts===ts);if(!a||!find(to)[0])return;push();
+  const [o]=find(a.id);let rec={ts,x:a.x,d:curD(),ai:a.ai};if(o&&o.acts){const r=o.acts.find(x=>x.ts===ts);if(r)rec=r;o.acts=o.acts.filter(x=>x.ts!==ts)}
+  const [n]=find(to);(n.acts=n.acts||[]).push(rec);n.u=Date.now();a.alt=[a.id,...(a.alt||[])].filter(k=>k!==to).slice(0,4);a.id=to;save();dash()}
 function actCard(k,d){const list=(d.acts||[]).slice().reverse();
   return `<div class="card actc"><h3>✍️ ${L('Tulis aktiviti','Log an activity')}</h3>
-  <p class="note" style="margin-top:-4px">${L('Tulis apa-apa yang kau buat. App cari sendiri kotak carta yang sesuai dan simpan kat situ.','Write anything you did. The app finds the right chart box and saves it there.')}</p>
+  <p class="note" style="margin-top:-4px">${SAMPLE?'🤖 '+L('AI aktif. Tulis apa-apa: aktiviti, masalah atau soalan. AI cari kotak carta yang sesuai, simpan kat situ dan bagi langkah seterusnya.','AI is on. Write anything: an activity, a struggle or a question. AI finds the right chart box, saves it there and suggests next steps.'):L('Tulis apa-apa yang kau buat. App cari sendiri kotak carta yang sesuai dan simpan kat situ.','Write anything you did. The app finds the right chart box and saves it there.')}</p>
   <div class="actrow"><input type="text" id="act-in" autocomplete="off" placeholder="${L('Apa kau buat? contoh: gym 45 minit','What did you do? e.g. gym 45 minutes')}" aria-label="${L('Aktiviti','Activity')}"><button id="act-go" class="on">${L('Simpan','Save')}</button></div>
   <div id="act-sg">${actSugg('')}</div>
-  ${list.length?`<label>${L('Aktiviti','Activities')} ${k===today()?L('hari ni','today'):fmtS(k)} (${list.length})</label>${list.map(a=>{const n=find(a.id)[0];return `<div class="actl"><time>${fmtT(a.ts)}</time><span>${esc(a.x)}${n?`<button class="lnk" data-gn="${n.id}"><i class="dot" style="background:${aspCol(n)}"></i> ${crumb(n)}</button>`:''}</span><button class="danger" data-ad="${a.ts}" aria-label="${L('Padam','Delete')}">✕</button></div>`}).join('')}`:''}</div>`}
+  ${list.length?`<label>${L('Aktiviti','Activities')} ${k===today()?L('hari ni','today'):fmtS(k)} (${list.length})</label>${list.map((a,ix)=>{const n=find(a.id)[0],alt=(a.alt||[]).map(k=>find(k)[0]).filter(Boolean),hb=a.hab,had=hb&&S.habits.some(h=>h.t===hb.t);return `<div class="actl"><time>${fmtT(a.ts)}</time><span>${esc(a.x)}${n?`<button class="lnk" data-gn="${n.id}"><i class="dot" style="background:${aspCol(n)}"></i> ${crumb(n)}</button>`:''}</span><button class="danger" data-ad="${a.ts}" aria-label="${L('Padam','Delete')}">✕</button></div>
+   ${a.ai||alt.length||hb?`<details class="aid"${ix===0?' open':''}><summary>${a.ai?'🤖 '+L('Apa nak buat','What to do'):L('Pindah ke kotak lain','Move to another box')}</summary>${a.ai?`<div class="aitext">${esc(a.ai)}</div>`:''}
+   ${hb?`<div class="row" style="margin:8px 0"><button data-hab="${a.ts}"${had?' disabled':''}>${had?'✓ '+L('Dah ada dalam checklist','Already in checklist'):'+ '+L('Tambah ke checklist','Add to checklist')}: ${esc(lang==='en'?hb.en:hb.t)} · ${fmtHM(hb.at)}</button></div>`:''}
+   ${alt.length?`<div class="note" style="margin-top:6px">${L('Salah kotak? Pindah ke:','Wrong box? Move to:')}</div><div class="chips">${alt.map(k=>`<button class="chip" data-mv="${a.ts}|${k.id}"><i class="dot" style="background:${aspCol(k)}"></i>${crumb(k)}</button>`).join('')}</div>`:''}</details>`:''}`}).join('')}`:''}</div>`}
 function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(d.focus)[0],wf=S.weeks[wkStart(k)]?.focus,yn=S.log[addD(k,-1)]?.note;
   const ph=phase(),nh=S.habits.length,nd=S.habits.filter(x=>d.chk[x.id]).length,p=pct(k)||0;let h='';
   if(!S.seenGuide)h+=`<div class="card ban"><span>👋 <b>${L('Baru mula?','Just starting?')}</b> ${L('Baca Panduan dulu, 2 minit je. Dia terangkan apa nak buat pagi, siang, malam, hari Ahad dan hujung bulan.','Read the Guide first, it takes 2 minutes. It explains what to do in the morning, daytime, night, on Sunday and at month end.')}</span><div class="row" style="flex:none"><button class="on" data-dt="guide">${L('Buka panduan','Open the guide')}</button><button id="dg-hide">${L('Dah faham','Got it')}</button></div></div>`;
@@ -1544,6 +1589,8 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(b.id==='act-go'){saveAct();return}
   if(D.ap){actPick=D.ap;$('act-sg').innerHTML=actSugg($('act-in').value);return}
   if(D.gn){goNode(D.gn);return}
+  if(D.mv){const [ts,to]=D.mv.split('|');moveAct(+ts,to);return}
+  if(D.hab){const a=(day(k).acts||[]).find(x=>x.ts===+D.hab);if(a?.hab&&!S.habits.some(h=>h.t===a.hab.t)){push();S.habits.push({id:'h'+Date.now().toString(36),...a.hab});save();dash()}return}
   if(D.ad){push();const ts=+D.ad,d=day(k,true),a=(d.acts||[]).find(x=>x.ts===ts);d.acts=(d.acts||[]).filter(x=>x.ts!==ts);if(a){const [n]=find(a.id);if(n&&n.acts)n.acts=n.acts.filter(x=>x.ts!==ts)}save();dash();return}
   if(D.dt){dtab=D.dt;hEdit=false;dash();$('dash').scrollTop=0;return}
   if(D.dd!=null){const n=+D.dd;dD=n?addD(k,n):null;if(dD&&dD>=today())dD=null;dash();return}
