@@ -21,7 +21,7 @@ button{background:var(--soft);border:1px solid rgba(159,216,255,.28);border-radi
 button:hover{border-color:var(--cy);background:rgba(36,49,94,.85)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,.nd:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.on{background:linear-gradient(180deg,#bfe6ff,var(--cy));color:#0b0f1a;border-color:var(--cy)}
-input[type=text],input[type=search],textarea{background:rgba(6,9,20,.75);border:1px solid rgba(159,216,255,.28);border-radius:10px;padding:9px 11px;font-size:16px;width:100%}
+input[type=text],input[type=search],input[type=time],textarea{background:rgba(6,9,20,.75);border:1px solid rgba(159,216,255,.28);border-radius:10px;padding:9px 11px;font-size:16px;width:100%}
 textarea{resize:vertical;min-height:80px}
 header{display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw);border-bottom:1px solid rgba(159,216,255,.15);flex-wrap:wrap;background:rgba(6,9,20,.55);backdrop-filter:blur(6px)}
 header h1{font-size:clamp(20px,2.6vw,30px);line-height:1.05;margin:0;flex:1 1 auto;font-weight:800;color:#fff;text-shadow:0 0 18px rgba(159,216,255,.45)}
@@ -69,7 +69,7 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .cd.now{outline:2px solid var(--acc);outline-offset:-2px}
 .steps{padding-left:1.3em;margin:0}
 .steps li{margin-bottom:12px}
-@media(max-width:700px){header h1{font-size:19px}.clk b{font-size:18px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}nav button{flex:none}.dnav{grid-template-columns:44px 1fr 44px}.dnav>button:nth-child(4){grid-column:1/-1}.dnav b{font-size:15px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:14px;padding:0 4px}.stat{gap:8px}.stat div{padding:8px 10px}.stat b{font-size:19px}}
+@media(max-width:700px){header{gap:8px}header h1{font-size:16px}.clk b{font-size:17px}.clk span{font-size:11px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}nav button{flex:none}.dnav{grid-template-columns:44px 1fr 44px}.dnav>button:nth-child(4){grid-column:1/-1}.dnav b{font-size:15px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:14px;padding:0 4px}.stat{gap:8px}.stat div{padding:8px 10px}.stat b{font-size:19px}}
 .clk{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;text-align:right;flex:none}
 .clk b{font-family:Orbitron,sans-serif;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 14px rgba(159,216,255,.5);font-variant-numeric:tabular-nums}
 .clk b small{font-size:13px;color:var(--cy);margin-left:2px}
@@ -79,6 +79,17 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .card.nowc{border-color:var(--acc);box-shadow:0 0 26px rgba(255,213,154,.22)}
 .nowb{display:inline-block;font-family:"Exo 2",sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;background:var(--acc);color:#0b0f1a;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
 .hab em.ts{color:var(--acc)}
+.hsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px;font-size:13px;color:var(--mute)}
+.hsh:first-child{margin-top:0}
+.hsh b{color:#fff;font-weight:600;font-size:15px}
+.hsec.now .hsh b{color:var(--acc)}
+.hab time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--cy);min-width:5.6em;flex:none}
+.hab.nx{outline:2px solid var(--acc);outline-offset:1px}
+.hab em.nxl{color:var(--acc);font-weight:600}
+.hrow{grid-template-columns:7.5em minmax(0,1fr) minmax(0,8em) 44px!important}
+.hrow input[type=time]{padding:8px 6px}
+.work{display:grid;grid-template-columns:auto 7.5em auto 7.5em;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
+@media(max-width:700px){.hrow{grid-template-columns:8.4em minmax(0,1fr) 44px!important}.hrow input[type=time]{padding:8px 4px;font-size:15px}.hrow input[type=text]{grid-column:1/-1;grid-row:2}.hrow{margin-bottom:12px}.work{grid-template-columns:1fr 1fr}.work>span:first-child{grid-column:1/-1}.work>span.dash{display:none}}
 #b-lang{display:flex;align-items:center;gap:2px;padding:0 4px;font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.04em}
 #b-lang span{padding:5px 8px;border-radius:7px;opacity:.6}
 #b-lang span.on{background:linear-gradient(180deg,#bfe6ff,var(--cy));color:#0b0f1a;opacity:1}
@@ -950,9 +961,9 @@ function parse(src){
   return root;
 }
 function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
-const HABITS=[['Solat 5 waktu','Pray 5 times','Spiritual'],['Quran atau zikir pagi petang','Quran or morning & evening dhikr','Spiritual'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical'],['Tidur sebelum 12 malam','Sleep before midnight','Physical'],['Buat baik atau contact family','Do good or contact family','Social'],['Tak scroll phone lepas 11 malam','No phone scrolling after 11pm','Action & Quitting']];
-const freshHab=()=>HABITS.map(([t,en,a],i)=>({id:'h'+i,t,en,a}));
-const fresh=()=>({v:6,habits:freshHab(),log:{},weeks:{},months:{},tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
+const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Tak scroll phone lepas 11 malam','No phone scrolling after 11pm','Action & Quitting','23:00','h6'],['Tidur sebelum 12 malam','Sleep before midnight','Physical','23:30','h4']];
+const freshHab=()=>HABITS.map(([t,en,a,at,id])=>({id,t,en,a,at}));
+const fresh=()=>({v:7,habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -968,6 +979,11 @@ if(S.v===2){const en=parse(SRC_EN),ms=parse(SRC);
 if(S.v===3){const d=withE(parse(SRC));(function z(a,b){if(!b)return;if(a.e&&a.e===b.e)a.b=b.b;a.c.forEach((k,i)=>z(k,b.c[i]))})(S.tree,d);S.v=4;save0();}
 if(S.v===4){if(!S.rulesEn)S.rulesEn=JSON.parse(JSON.stringify(RULES_EN));if(S.aboutEn==null)S.aboutEn=ABOUT_EN;if(S.legendEn==null)S.legendEn=LEGEND_EN;S.v=5;save0();}
 if(S.v===5){S.habits=S.habits||freshHab();S.log=S.log||{};S.weeks=S.weeks||{};S.months=S.months||{};S.v=6;save0();}
+if(S.v===6){const def=Object.fromEntries(freshHab().map(h=>[h.id,h])),out=[];
+  for(const h of S.habits||[]){if(h.id==='h0'&&/^Solat 5 waktu$/i.test(h.t)){['p1','p2','p3','p4','p5'].forEach(id=>out.push({...def[id]}));continue}
+    if(h.id==='h1'&&h.t==='Quran atau zikir pagi petang'){h.t=def.h1.t;h.en=def.h1.en}
+    if(!h.at)h.at=def[h.id]?.at||'12:00';out.push(h)}
+  S.habits=out;S.work=S.work||{s:'08:00',e:'17:00'};S.v=7;save0();}
 }
 mig();
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1198,6 +1214,12 @@ const tm=(ts,full)=>ts?`<span class="tm">🕒 ${full?fmtDT(ts):fmtT(ts)}</span>`
 const phase=()=>{const h=new Date().getHours();return h>=4&&h<11?'am':h>=11&&h<19?'mid':'pm'};
 const PH={am:['Waktu pagi','Morning'],mid:['Waktu siang','Daytime'],pm:['Waktu malam','Night']};
 const nowb=()=>`<span class="nowb">${L('SEKARANG','NOW')}</span>`;
+const tmin=at=>{const [h,m]=(at||'12:00').split(':').map(Number);const v=h*60+m;return v<240?v+1440:v};
+const fmtHM=at=>{const [h,m]=(at||'12:00').split(':').map(Number);return fmtT(new Date(2000,0,1,h,m).getTime())};
+const nowAt=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const sortedHab=()=>[...S.habits].sort((a,b)=>tmin(a.at)-tmin(b.at));
+const secOf=at=>{const v=tmin(at),ws=tmin(S.work?.s||'08:00'),we=tmin(S.work?.e||'17:00');return v<ws?'am':v<we?'work':v<Math.max(we,tmin('19:00'))?'after':'night'};
+const SECS=()=>{const ws=S.work?.s||'08:00',we=S.work?.e||'17:00';return [['am','🌅 '+L('Subuh & sebelum kerja','Fajr & before work'),L('sebelum ','before ')+fmtHM(ws)],['work','💼 '+L('Waktu kerja','Work hours'),fmtHM(ws)+' – '+fmtHM(we)],['after','🌇 '+L('Lepas kerja','After work'),fmtHM(we)+' – '+fmtHM('19:00')],['night','🌙 '+L('Malam','Night'),L('lepas ','after ')+fmtHM('19:00')]]};
 const ASP=['Spiritual','Mental','Physical','Social','Action & Quitting'];
 const MO=['😞','😕','😐','🙂','😄'];
 const FDV={y:1,h:.5,n:0};
@@ -1230,9 +1252,13 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   if(isT&&addD(k,1).endsWith('-01'))h+=banner('🗓️ '+L('Hari terakhir bulan: masa untuk review bulan (15 minit).','Last day of the month: time for the monthly review (15 minutes).'),'month',L('Review bulan','Review month'));
   h+=`<div class="dnav"><button data-dd="-1" aria-label="${L('Hari sebelum','Previous day')}">‹</button><b>${isT?L('Hari ini','Today')+' · ':''}${fmtD(k)}</b><button data-dd="1" aria-label="${L('Hari lepas','Next day')}"${isT?' disabled':''}>›</button>${isT?'':`<button data-dd="0">${L('Balik hari ini','Back to today')}</button>`}</div>`;
   h+=`<div class="stat">${statBox('🔥 '+streak(),L('hari berturut (≥ separuh checklist)','day streak (≥ half the checklist)'))}${statBox(nd+'/'+nh,L('checklist siap','checklist done'))}${statBox(wf?esc(aspName(wf,1)):'–',L('fokus minggu ni','this week’s focus'))}${statBox('💪 '+(d.win||0),L('kali menang lawan malas','times you beat laziness'))}</div>`;
-  const chk=hEdit?S.habits.map(x=>`<div class="hrow"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
-      `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Nama ditukar untuk bahasa sekarang je. Cadangan: 4 hingga 8 benda. Terlalu banyak nanti jadi beban.','Names change for the current language only. Suggested: 4 to 8 items. Too many becomes a burden.')}</p>`
-    :S.habits.map(x=>{const ok=d.chk[x.id];return `<button class="hab${ok?' ok':''}" data-h="${x.id}" style="--c:${COL[x.a]||'#9fd8ff'}" aria-pressed="${!!ok}"><i class="bx">${ok?'✓':''}</i><span>${esc(hname(x))}</span>${ok>1?`<em class="ts">✓ ${fmtT(ok)}</em>`:`<em>${esc(aspName(x.a,1))}</em>`}</button>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
+  const sh=sortedHab(),nA=nowAt(),nowSec=isT?secOf(nA):null,nxt=isT?sh.find(x=>!d.chk[x.id]&&tmin(x.at)>=tmin(nA)):null;
+  const chk=hEdit?`<div class="work"><span>💼 ${L('Waktu kerja','Work hours')}</span><input type="time" id="d-ws" value="${S.work.s}" aria-label="${L('Mula kerja','Work starts')}"><span class="dash">–</span><input type="time" id="d-we" value="${S.work.e}" aria-label="${L('Habis kerja','Work ends')}"></div>`+
+      sh.map(x=>`<div class="hrow"><input type="time" data-hat="${x.id}" value="${x.at||'12:00'}" aria-label="${L('Masa','Time')}"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
+      `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Senarai tersusun ikut masa sendiri. Nama ditukar untuk bahasa sekarang je. Waktu solat ni anggaran untuk KL; tukar ikut zon kau, dan dia berubah sikit ikut musim.','The list sorts itself by time. Names change for the current language only. Prayer times are estimates for Kuala Lumpur; change them for your zone, they shift slightly through the year.')}</p>`
+    :SECS().map(([key,label,range])=>{const it=sh.filter(x=>secOf(x.at)===key);if(!it.length)return '';
+      return `<div class="hsec${nowSec===key?' now':''}"><div class="hsh"><b>${label}</b><span>${range}</span>${nowSec===key?nowb():''}</div>${it.map(x=>{const ok=d.chk[x.id];
+        return `<button class="hab${ok?' ok':''}${nxt===x?' nx':''}" data-h="${x.id}" style="--c:${COL[x.a]||'#9fd8ff'}" aria-pressed="${!!ok}"><i class="bx">${ok?'✓':''}</i><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}</span>${ok>1?`<em class="ts">✓ ${fmtT(ok)}</em>`:nxt===x?`<em class="nxl">${L('Seterusnya','Next')}</em>`:`<em>${esc(aspName(x.a,1))}</em>`}</button>`}).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
   h+=`<div class="cols">
   <div class="card${isT&&ph==='am'?' nowc':''}"><h3>🌅 ${L('Pagi: niat & fokus','Morning: intention & focus')}${isT&&ph==='am'?nowb():''}${tm(d.ta)}</h3>
    <p class="q">“${L('Untuk Allah, satu benda apa aku nak perbaiki hari ni?','For Allah, what one thing will I improve today?')}”</p>
@@ -1397,7 +1423,7 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   push();
   if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else d.chk[D.h]=Date.now()}
   if(D.hd)S.habits=S.habits.filter(x=>x.id!==D.hd);
-  if(b.id==='d-hadd')S.habits.push({id:'h'+Date.now().toString(36),t:'Benda baru',en:'New item',a:'Spiritual'});
+  if(b.id==='d-hadd')S.habits.push({id:'h'+Date.now().toString(36),t:'Benda baru',en:'New item',a:'Spiritual',at:nowAt()});
   if(b.id==='d-win'){const d=day(k,true);d.win=(d.win||0)+1;d.tw=Date.now()}
   if(b.id==='d-winm'){const d=day(k,true);d.win=Math.max(0,(d.win||0)-1)}
   if(D.fd){const d=day(k,true);d.tp=Date.now();if(d.fd===D.fd)delete d.fd;else d.fd=D.fd}
@@ -1405,7 +1431,7 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(D.wf){const w=wk(curW(),true);w.t=Date.now();if(w.focus===D.wf)delete w.focus;else w.focus=D.wf}
   if(D.wfn){const w=wk(addD(curW(),7),true);if(w.focus===D.wfn)delete w.focus;else w.focus=D.wfn}
   if(b.id==='dg-hide')S.seenGuide=true;
-  save();dash();if(b.id==='d-hadd'){const i=dw.querySelectorAll('[data-hn]');i[i.length-1]?.select()}});
+  save();dash();if(b.id==='d-hadd'){const x=S.habits.at(-1);dw.querySelector(`[data-hn="${x.id}"]`)?.select()}});
 dw.addEventListener('input',ev=>{const t=ev.target,D=t.dataset,k=curD();
   if(t.id==='d-a'){const d=day(k,true);d.act=t.value;d.ta=Date.now()}
   if(t.id==='d-n'){const d=day(k,true);d.note=t.value;d.tp=Date.now()}
@@ -1417,17 +1443,19 @@ dw.addEventListener('input',ev=>{const t=ev.target,D=t.dataset,k=curD();
 dw.addEventListener('change',ev=>{const t=ev.target,D=t.dataset;
   if(t.id==='d-f'){push();const d=day(curD(),true);d.ta=Date.now();if(t.value)d.focus=t.value;else delete d.focus;save();dash()}
   if(D.ha){push();const x=S.habits.find(x=>x.id===D.ha);if(x)x.a=t.value;save();dash()}
+  if(D.hat&&t.value){push();const x=S.habits.find(x=>x.id===D.hat);if(x)x.at=t.value;save();dash()}
+  if((t.id==='d-ws'||t.id==='d-we')&&t.value){push();S.work=S.work||{};S.work[t.id==='d-ws'?'s':'e']=t.value;save();dash()}
   if(D.ms)dash()});
 
 // ---- clock
-let lastPh=phase(),lastDay=today();
+let lastPh=phase(),lastDay=today(),lastSec=null;
 function tick(){const d=new Date(),h=d.getHours(),h12=h%12||12;
   $('clk-t').innerHTML=`${h12}:${pad(d.getMinutes())}<small>:${pad(d.getSeconds())} ${L(h<12?'PG':h<19?'PTG':'MLM',h<12?'AM':'PM')}</small>`;
   $('clk-d').innerHTML=`${L(DAYB,DAYE)[d.getDay()]}, ${fmtS(dk(d))} · <i>${L(...PH[phase()])}</i>`;
   $('clk-u').textContent=S.updated?`${L('Update terakhir','Last update')}: ${rel(S.updated)}`:L('Belum ada update','No updates yet');
-  const ph=phase(),t=today();
-  if((ph!==lastPh||t!==lastDay)&&$('dash').classList.contains('show')&&!document.activeElement?.matches('input,textarea,select'))dash();
-  lastPh=ph;lastDay=t}
+  const ph=phase(),t=today(),sc=secOf(nowAt())+'|'+(sortedHab().find(x=>tmin(x.at)>=tmin(nowAt()))?.id||'');
+  if((ph!==lastPh||t!==lastDay||(lastSec&&sc!==lastSec))&&$('dash').classList.contains('show')&&!document.activeElement?.matches('input,textarea,select'))dash();
+  lastPh=ph;lastDay=t;lastSec=sc}
 // ---- views & data
 function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id===v));document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   try{localStorage.setItem('amelio.view',v)}catch(e){}
