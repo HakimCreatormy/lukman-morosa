@@ -113,6 +113,8 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;font-size:14px;padding:0 12px;border-radius:20px}
 .chip.on{background:linear-gradient(180deg,#ffe6bd,var(--acc));color:#0b0f1a;border-color:var(--acc)}
 .other{margin-top:8px;font-size:13px;color:var(--mute)}.other summary{cursor:pointer;margin-bottom:6px}
+.more{margin:18px 0}.more>summary{cursor:pointer;list-style:none;border:1.5px dashed rgba(159,216,255,.35);border-radius:14px;padding:14px 18px;color:var(--mute);font-size:15px}.more>summary::-webkit-details-marker{display:none}.more>summary::before{content:'▸ ';color:var(--acc)}.more[open]>summary{margin-bottom:18px}.more[open]>summary::before{content:'▾ '}
+.more>summary small{display:block;font-size:12px;opacity:.8;margin-top:2px}
 .actl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid rgba(159,216,255,.12);font-size:15px}
 .actl time{font-size:12px;color:var(--cy);font-variant-numeric:tabular-nums}
 .actl span{display:flex;flex-direction:column;gap:2px}
@@ -487,7 +489,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
     <div class="bar" id="focus"></div>
     <div id="vp">
       <div id="cv"><svg id="ln"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e7c98a"/></marker></defs><g id="lg"></g></svg><div id="nds"></div></div>
-      <div class="hint" data-en="Drag to move, scroll or pinch to zoom. Tap a box to edit, score or add. The layout matches the original picture; switch to the tree layout to fold branches.">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk edit, bagi markah atau tambah. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
+      <div class="hint" data-en="Drag to move, scroll or pinch to zoom. Tap a box to see its score, record an activity or add a box. The layout matches the original picture; switch to the tree layout to fold branches.">Tarik untuk gerak, scroll atau pinch untuk zoom. Tekan kotak untuk tengok markah, rekod aktiviti atau tambah kotak. Susunan sama macam gambar asal; tukar ke susunan tree untuk lipat cabang.</div>
       <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Muat skrin" data-en-aria="Fit to screen">⤢</button></div>
     </div>
     <aside id="ed"></aside>
@@ -1481,7 +1483,9 @@ function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.r
   <label>${L('Markah auto (sistem)','Auto score (system)')}: <b>${own?n.s+'/10':st.avg!=null?L('purata bawah ','average below ')+st.avg.toFixed(1)+'/10':L('belum ada data','no data yet')}</b></label>
   <p class="note">${own?esc(autoWhy.get(n.id)||''):st.avg!=null?L(`Purata dari ${st.cnt} kotak bawah yang ada data.`,`Average of ${st.cnt} boxes below that have data.`):L('Markah keluar sendiri bila ada aktiviti atau checklist untuk kotak ni dalam 30 hari.','A score appears by itself once this box has activity or checklist ticks in the last 30 days.')}</p>
   <div class="row"><button id="e-foc">${day(today()).focus===n.id?'⭐ '+L('Fokus hari ni','Today’s focus'):'☆ '+L('Jadikan fokus hari ni','Make today’s focus')}</button></div>
-  <label for="e-n">${L('Nota, goal & tindakan','Notes, goals & actions')}</label><textarea id="e-n" placeholder="${L('Apa kau nak buat atau tinggal untuk ni?','What will you do or quit for this?')}">${esc(n.n||'')}</textarea>
+  <label for="e-act">✍️ ${L('Dah buat sesuatu untuk kotak ni? Rekod sini (naik markah)','Did something for this box? Record it here (raises the score)')}</label>
+  <div class="actrow"><input id="e-act" type="text" placeholder="${L('contoh: Baca 10 muka surat','e.g. Read 10 pages')}"><button id="e-actgo" class="on">+ ${L('Rekod','Record')}</button></div>
+  <label for="e-n">📝 ${L('Rancangan (tak kira markah)','Plans (not scored)')}</label><textarea id="e-n" placeholder="${L('Apa kau nak buat atau tinggal untuk ni?','What will you do or quit for this?')}">${esc(n.n||'')}</textarea>
   <div class="row" style="margin-top:10px"><button id="e-add">+ ${L('Kotak baru','New box')}</button>${par?`<button id="e-del" class="danger">${n.c.length?L('Padam sekali cabang','Delete with branch'):L('Padam','Delete')}</button>`:''}</div>
   ${par?`<p class="note">✋ ${L('Nak alih kotak? Tekan lama kotak tu dalam carta, kemudian seret ke kotak lain.','To move a box, press and hold it in the chart, then drag it onto another box.')}</p>`:''}
   ${n.acts?.length?`<label>✍️ ${L('Log aktiviti','Activity log')} (${n.acts.length})</label>${n.acts.slice(-12).reverse().map(a=>`<div class="actl"><time>${fmtDT(a.ts)}</time><span>${esc(a.x)}${a.ai?`<details><summary class="note">🤖 ${L('Nasihat AI','AI advice')}</summary><div class="aitext">${esc(a.ai)}</div></details>`:''}</span></div>`).join('')}`:''}
@@ -1497,9 +1501,15 @@ ed.addEventListener('input',ev=>{const [n]=find(sel);if(!n)return;const t=ev.tar
   if(t.id==='e-n'){n.n=t.value;save();drawSoon()}
   if(t.id==='e-s'){n.s=+t.value;$('e-sv').textContent=t.value;save();drawSoon()}});
 ed.addEventListener('change',ev=>{if(ev.target.id==='e-s')editor()});
+ed.addEventListener('keydown',ev=>{if(ev.target.id==='e-act'&&ev.key==='Enter'){ev.preventDefault();$('e-actgo')?.click()}});
+document.addEventListener('toggle',ev=>{const t=ev.target;if(t.dataset?.more)localStorage.setItem('amelio.more.'+t.dataset.more,t.open?'1':'0')},true);
+function recBox(n){const inp=$('e-act'),x=inp?.value.trim();if(!x){inp?.focus();return}
+  push();const ts=Date.now(),k=today(),d=day(k,true);(n.acts=n.acts||[]).push({ts,x,d:k});n.u=ts;(d.acts=d.acts||[]).push({ts,x,id:n.id,alt:[]});
+  save();draw();editor();$('e-act')?.focus()}
 ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const [n,par]=find(sel);if(!n)return;
   if(b.id==='e-x'){sel=null;ed.classList.remove('open');markSel();return}
   if(b.dataset.go){pick(b.dataset.go);return}
+  if(b.id==='e-actgo'){recBox(n);return}
   push();const i=par?par.c.indexOf(n):0;
   if(b.id==='e-sc'){n.u=Date.now();if(typeof n.s==='number')delete n.s;else n.s=5}
   if(b.id==='e-foc'){const d=day(today(),true);if(d.focus===n.id)delete d.focus;else d.focus=n.id}
@@ -1515,9 +1525,9 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
 
 // ---- progress
 function prog(){const secs=S.tree.c;const all=stats(S.tree);
-  $('progw').innerHTML=`<h2>${all.cnt?L(`Keseluruhan ${all.avg.toFixed(1)} dari 10`,`Overall ${all.avg.toFixed(1)} out of 10`):L('Bagi markah kat diri sendiri untuk tengok progress','Score yourself to see your progress')}</h2>
-  <p class="lead">${all.cnt?L(`${all.cnt} dari ${all.tot-1} bahagian dah bagi markah.`,`${all.cnt} of ${all.tot-1} parts scored.`):L('Buka carta, tekan mana-mana kotak dan bagi markah 0 hingga 10.','Open the chart, tap any box and give it a score from 0 to 10.')} ${L('Markah satu cabang ialah purata semua kotak yang ada markah dalam dia. Tekan nama untuk buka kat carta.','A branch score is the average of every scored box inside it. Tap a name to open it on the chart.')}</p>
-  ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(name(s))}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':L('belum bagi markah','not scored yet')}</span></h3>
+  $('progw').innerHTML=`<h2>${all.cnt?L(`Keseluruhan ${all.avg.toFixed(1)} dari 10`,`Overall ${all.avg.toFixed(1)} out of 10`):L('Belum ada markah lagi','No scores yet')}</h2>
+  <p class="lead">${all.cnt?L(`${all.cnt} dari ${all.tot-1} bahagian dah ada markah.`,`${all.cnt} of ${all.tot-1} parts have a score.`):L('Markah keluar sendiri bila kau tick checklist dan rekod aktiviti.','Scores appear by themselves when you tick the checklist and log activities.')} ${L('Markah dikira auto dari 30 hari lepas. Markah satu cabang ialah purata kotak bawah dia. Tekan nama untuk buka kat carta.','Scores are computed automatically from the last 30 days. A branch score is the average of the boxes below it. Tap a name to open it on the chart.')}</p>
+  ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(name(s))}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':L('belum ada data','no data yet')}</span></h3>
     ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(name(k)):L('Seluruh aspek','Whole aspect')}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
 $('progw').addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)goNode(g.dataset.go)});
 // ---- misi (life RPG: quests, money, levels)
@@ -1663,6 +1673,9 @@ function mQuest(){const M=MS(),mq=M.main,ws=wkStart(today()),B=M.big||{},b=B[ws]
   <div class="mgrid">
   ${card('👑 Main quest · '+L('jangka panjang','long term'),mqHTML)}
   ${card('🎯 '+L('Misi 90 hari · jangka pendek','90-day mission · short term'),mHTML+(past.length?`<details class="other" style="margin-top:14px"><summary>${L('Misi lepas','Past missions')}</summary>${past.map(x=>`<div class="actl" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.t)}</span><em style="font-style:normal">${fmtN(x.cur)} / ${fmtN(x.target)} ${esc(x.unit||'')}</em></div>`).join('')}</details>`:''))}
+  </div>
+  <details class="more" data-more="quest"${localStorage.getItem('amelio.more.quest')==='1'?' open':''}><summary>🗡️ Side quest${act.length?` (${act.length} ${L('aktif','active')})`:''} · 🪨 ${L('Langkah besar','Big move')}${SAMPLE?' · 🤖 Coach':''}<small>${L('Pilihan. Fokus utama: main quest & misi 90 hari kat atas.','Optional. The main focus: main quest & 90-day mission above.')}</small></summary>
+  <div class="mgrid">
   ${card('🗡️ Side quest',`<p class="note" style="margin-top:-6px">${L('Misi kecil, 1 hari hingga 2 minggu. Siap = dapat XP untuk bahagian tu.','Small missions, 1 day to 2 weeks. Done = XP for that area.')}</p>
     <div id="sq-list">${act.map(q=>{const od=q.due&&q.due<today();return `<div class="sq" style="--c:${aCol(q.a)}"><button class="qchk" data-sqd="${q.id}" aria-label="${L('Tanda siap','Mark done')}">✓</button><span>${esc(q.t)}<small>${AICON[q.a]||''} ${esc(aName(q.a))}${q.due?` · <i class="${od?'od':''}">${od?L('lewat · ','overdue · '):L('sebelum ','by ')}${fmtS(q.due)}</i>`:''}</small></span><em>+${q.xp} XP</em><button class="danger" data-sqx="${q.id}" aria-label="${L('Padam','Delete')}">✕</button></div>`}).join('')||`<p class="note">${L('Belum ada side quest aktif. Ambil satu.','No active side quests. Take one.')}</p>`}</div>
     <div class="sqf"><input id="sq-t" type="text" placeholder="${L('Side quest baru…','New side quest…')}"><select id="sq-a" aria-label="${L('Bahagian','Area')}">${aOpts(sqA||'Money')}</select><select id="sq-x" aria-label="XP"><option value="25">${L('Kecil','Small')} · 25 XP</option><option value="50" selected>${L('Sederhana','Medium')} · 50 XP</option><option value="100">${L('Besar','Big')} · 100 XP</option></select>${aHint(sqA||'Money','sq-a')}<label class="sqd"><span>${L('Sebelum (pilihan)','Due (optional)')}</span><input id="sq-d" type="date"></label><button id="sq-add" class="on">${L('Tambah','Add')}</button></div>
@@ -1676,7 +1689,7 @@ function mQuest(){const M=MS(),mq=M.main,ws=wkStart(today()),B=M.big||{},b=B[ws]
   ${SAMPLE?card('🤖 '+L('Coach mingguan','Weekly coach'),`<p class="note" style="margin-top:-6px">${L('AI baca 7 hari lepas, lepas tu cakap terus terang apa yang jalan dan apa yang bocor. Buat setiap hari Ahad.','The AI reads the last 7 days and tells you straight what is working and what is leaking. Do it every Sunday.')}</p>
     <div class="row" style="margin:12px 0"><button id="c-go" class="on btn-lg">${L('Minta review minggu ni','Get this week\'s review')}</button></div>
     <div id="c-out">${last?`<div class="aitext">${esc(last.text)}</div><p class="note" style="margin-top:8px">${fmtDT(last.ts)}</p>`:''}</div>
-    ${(M.coach||[]).length>1?`<details class="other"><summary>${L('Review lepas','Past reviews')}</summary>${M.coach.slice(1).map(x=>`<p class="note" style="margin:12px 0 4px">${fmtDT(x.ts)}</p><div class="aitext" style="font-size:14px;color:var(--mute)">${esc(x.text)}</div>`).join('')}</details>`:''}`,'coach'):''}`}
+    ${(M.coach||[]).length>1?`<details class="other"><summary>${L('Review lepas','Past reviews')}</summary>${M.coach.slice(1).map(x=>`<p class="note" style="margin:12px 0 4px">${fmtDT(x.ts)}</p><div class="aitext" style="font-size:14px;color:var(--mute)">${esc(x.text)}</div>`).join('')}</details>`:''}`,'coach'):''}</details>`}
 function moneyChart(ym){const ms=[];for(let i=5;i>=0;i--){const k=addM(ym,-i);ms.push([k,monSum(k)])}const mx=Math.max(1,...ms.flatMap(([,s])=>[s.in,s.out])),H=150;
   return `<div class="legend"><span><i style="background:${C_MAIN}"></i>${L('Gaji','Salary')}</span><span><i style="background:${C_SIDE}"></i>${L('Side & lain','Side & other')}</span><span><i style="background:${C_OUT}"></i>${L('Keluar','Out')}</span></div>
   <div class="mch" role="img" aria-label="${L('Duit masuk dan keluar, 6 bulan terakhir','Money in and out, last 6 months')}"><span class="mmax">${RM(mx)}</span>
@@ -1732,8 +1745,8 @@ function lifeData(){const M=MS(),X=xpCalc(),t=today(),miss={};let nd=0;
   const ms=monSum(ymOf(t)),pm=monSum(addM(ymOf(t),-1)),mq=M.main,m=M.m,st=m&&mState(m);
   const mon=s=>s.tx.length?`in RM${Math.round(s.in)} (salary RM${Math.round(s.main)}, side RM${Math.round(s.side)}), out RM${Math.round(s.out)}, left RM${Math.round(s.net)}, net trading RM${Math.round(s.trNet)}, top spending: ${Object.entries(s.byC).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,v])=>`${c} RM${Math.round(v)}`).join(', ')||'none'}`:'not logged';
   const mo=S.months[ymOf(t)]?.sc||{};
-  return `Area stats (level from XP, 30-day checklist completion, self-score 0-10 this month):
-${AREAS.map(a=>{const r=a==='Money'?null:rate30(a);return `- ${a}: Lv ${lvOf(X[a],50).l}${r==null?'':`, checklist ${Math.round(r*100)}%`}${mo[a]!=null?`, self-score ${mo[a]}`:''}`}).join('\n')}
+  return `Area stats (level from XP, 30-day checklist completion, auto score 0-10 this month):
+${AREAS.map(a=>{const r=a==='Money'?null:rate30(a);return `- ${a}: Lv ${lvOf(X[a],50).l}${r==null?'':`, checklist ${Math.round(r*100)}%`}${mo[a]!=null?`, auto score ${mo[a]}`:''}`}).join('\n')}
 Most-missed checklist items (last 30 days): ${mm}
 Main quest: ${mq?`"${mq.t}" (why: "${String(mq.why||'').slice(0,200)}"), ${(mq.ms||[]).filter(s=>s.done).length}/${(mq.ms||[]).length} steps done, target ${mq.by||'none'}. Steps: ${(mq.ms||[]).map(s=>`${s.t}${s.done?' [done]':''}`).join('; ')||'none'}`:'not set'}
 90-day mission: ${m?`"${m.t}", ${st.cur}/${m.target} ${m.unit||''}, day ${st.day}/90, ${st.diff>=0?'ahead of':'behind'} pace`:'not set'}
@@ -2063,7 +2076,6 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   if(isT&&pd(k).getDay()===0)h+=banner('📅 '+L('Hari Ahad: masa untuk review minggu ni (5 minit).','Sunday: time to review your week (5 minutes).'),'week',L('Review minggu','Review week'));
   if(isT&&addD(k,1).endsWith('-01'))h+=banner('🗓️ '+L('Hari terakhir bulan: masa untuk review bulan (15 minit).','Last day of the month: time for the monthly review (15 minutes).'),'month',L('Review bulan','Review month'));
   h+=`<div class="dnav"><button data-dd="-1" aria-label="${L('Hari sebelum','Previous day')}">‹</button><b>${isT?L('Hari ini','Today')+' · ':''}${fmtD(k)}</b><button data-dd="1" aria-label="${L('Hari lepas','Next day')}"${isT?' disabled':''}>›</button>${isT?'':`<button data-dd="0">${L('Balik hari ini','Back to today')}</button>`}</div>`;
-  h+=`<div class="stat">${statBox('🔥 '+streak(),L('hari berturut (≥ separuh checklist)','day streak (≥ half the checklist)'))}${statBox(nd+'/'+nh,L('checklist siap','checklist done'))}${statBox(wf?esc(aspName(wf,1)):'–',L('fokus minggu ni','this week’s focus'))}${statBox('💪 '+(d.win||0),L('kali menang lawan malas','times you beat laziness'))}</div>`;
   const sh=sortedHab(),nA=nowAt(),nowSec=isT?secOf(nA):null,nxt=isT?sh.find(x=>!d.chk[x.id]&&!d.miss?.[x.id]&&tmin(x.at)>=tmin(nA)):null;
   const chk=hEdit?`<div class="work"><span>💼 ${L('Waktu kerja','Work hours')}</span><input type="time" id="d-ws" value="${S.work.s}" aria-label="${L('Mula kerja','Work starts')}"><span class="dash">–</span><input type="time" id="d-we" value="${S.work.e}" aria-label="${L('Habis kerja','Work ends')}"></div>`+
       sh.map(x=>`<div class="hrow"><input type="time" data-hat="${x.id}" value="${x.at||'12:00'}" aria-label="${L('Masa','Time')}"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
@@ -2071,8 +2083,14 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
     :SECS().map(([key,label,range])=>{const it=sh.filter(x=>secOf(x.at)===key);if(!it.length)return '';
       return `<div class="hsec${nowSec===key?' now':''}"><div class="hsh"><b>${label}</b><span>${range}</span>${nowSec===key?nowb():''}</div>${it.map(x=>{const ok=d.chk[x.id];
         const no=d.miss?.[x.id];return `<div class="hab${ok?' ok':''}${no?' no':''}${nxt===x?' nx':''}" style="--c:${COL[x.a]||'#9fd8ff'}"><time>${fmtHM(x.at)}</time><span>${esc(hname(x))}<em>${ok>1?`<b class="ts">✓ ${fmtT(ok)}</b>`:no>1?`<b class="tx">✗ ${L('Tak buat','Missed')} · ${fmtT(no)}</b>`:nxt===x?`<b class="nxl">${L('Seterusnya','Next')}</b>`:esc(aspName(x.a,1))}</em></span><button class="mk y${ok?' on':''}" data-h="${x.id}" aria-pressed="${!!ok}" aria-label="${L('Siap','Done')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="mk n${no?' on':''}" data-hx="${x.id}" aria-pressed="${!!no}" aria-label="${L('Tak buat','Missed')}: ${esc(hname(x))}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>`}).join('')}</div>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
-  h+=actCard(k,d);
   h+=`<div class="cols">
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">✅ ${L('Checklist harian','Daily checklist')}</h3><span class="note" title="${L('hari berturut (≥ separuh checklist)','day streak (≥ half the checklist)')}">🔥 ${streak()} ${L('hari','days')} · ${nd}/${nh}</span></div>
+   <div class="track" style="--c:var(--acc);margin:0 0 14px"><div style="width:${p*100}%"></div></div>${chk}
+   <div class="row"><button id="d-hed">${hEdit?L('Siap ubah','Done editing'):L('Ubah senarai','Edit list')}</button></div></div>
+  </div>`;
+  h+=actCard(k,d);
+  const mo=localStorage.getItem('amelio.more.dash')==='1';
+  h+=`<details class="more" data-more="dash"${mo?' open':''}><summary>${L('Lagi: fokus pagi, lawan malas, muhasabah malam','More: morning focus, beat laziness, night review')}<small>${L('Pilihan. Yang wajib cuma checklist & rekod aktiviti kat atas.','Optional. The must-dos are just the checklist & activity log above.')}</small></summary><div class="cols">
   <div class="card${isT&&ph==='am'?' nowc':''}"><h3>🌅 ${L('Pagi: niat & fokus','Morning: intention & focus')}${isT&&ph==='am'?nowb():''}${tm(d.ta)}</h3>
    <p class="q">“${L('Untuk Allah, satu benda apa aku nak perbaiki hari ni?','For Allah, what one thing will I improve today?')}”</p>
    ${yn?`<p class="note">📝 ${L('Semalam kau tulis','Yesterday you wrote')}: “${esc(yn)}”</p>`:''}
@@ -2081,9 +2099,6 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
    <label for="d-a">${L('Satu tindakan kecil yang confirm boleh siap hari ni','One small action you can surely finish today')}</label>
    <input type="text" id="d-a" value="${esc(d.act||'')}" placeholder="${L('contoh: Baca 10 muka surat lepas Subuh','e.g. Read 10 pages after Fajr')}">
    ${f?`<div class="row" style="margin-top:10px"><button id="d-open">${L('Tengok kat carta','View on the chart')} →</button></div>`:''}</div>
-  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">✅ ${L('Checklist harian','Daily checklist')}</h3><span class="note">${nd}/${nh}</span></div>
-   <div class="track" style="--c:var(--acc);margin:0 0 14px"><div style="width:${p*100}%"></div></div>${chk}
-   <div class="row"><button id="d-hed">${hEdit?L('Siap ubah','Done editing'):L('Ubah senarai','Edit list')}</button></div></div>
   <div class="card${isT&&ph==='mid'?' nowc':''}"><h3>☀️ ${L('Siang: bila malas datang','Daytime: when laziness hits')}${isT&&ph==='mid'?nowb():''}${tm(d.tw)}</h3>
    <p class="q">“${L('Ni susah, atau cuma tak selesa?','Is this hard, or just uncomfortable?')}”</p>
    <p class="note">${L('Bila nafsu kata “penatlah”, jawab: “Ya, tak selesa. Tapi berbaloi ke tak?” Setiap kali kau pilih buat juga, tekan butang ni.','When your nafs says “I’m tired”, answer: “Yes, it’s uncomfortable. But is it worth it?” Each time you choose to do it anyway, press this.')}</p>
@@ -2095,7 +2110,7 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
    <label>Mood</label><div class="seg mood">${MO.map((m,i)=>`<button data-mood="${i+1}" class="${d.mood===i+1?'on':''}" aria-label="Mood ${i+1}">${m}</button>`).join('')}</div>
    <label for="d-n">${L('Satu ayat: apa nak betulkan esok?','One line: what will you fix tomorrow?')}</label><textarea id="d-n" rows="3">${esc(d.note||'')}</textarea>
    ${d.fd&&d.mood?`<p class="done">🤲 ${L('Siap untuk hari ni. Istighfar, tidur. Esok mula balik.','Done for today. Seek forgiveness, sleep. Start again tomorrow.')}</p>`:''}</div>
-  </div>`;
+  </div></details>`;
   return h}
 
 function dWeek(){const ws=curW(),days=[...Array(7)].map((_,i)=>addD(ws,i)),w=wk(ws),nx=S.weeks[addD(ws,7)]||{},T0=today(),isCur=ws===wkStart(T0);
@@ -2157,26 +2172,26 @@ function dMonth(){const m=curM(),M=mon(m),P=S.months[addM(m,-1)],T0=today(),isCu
 
 function dGuide(){const c=(t,items,ol=true)=>`<div class="card"><h3>${t}</h3><${ol?'ol':'ul'} class="steps">${items.map(i=>`<li>${i}</li>`).join('')}</${ol?'ol':'ul'}></div>`;
   return `<h2>${L('Panduan harian','Daily guide')}</h2>
-  <p class="lead">${L('Ringkasnya: pagi pilih satu fokus, siang tick checklist, malam muhasabah 1 minit. Hari Ahad review minggu, hujung bulan review bulan. Itu je. Tak sampai 5 minit sehari.','In short: pick one focus in the morning, tick the checklist during the day, reflect for 1 minute at night. Review the week on Sunday and the month at month end. That’s it. Under 5 minutes a day.')}</p>
+  <p class="lead">${L('Ringkasnya, kau buat 2 benda je: <b>tick checklist</b> dan <b>rekod apa kau dah buat</b>. Markah, warna carta, XP dan level semua app kira sendiri. Ahad tengok tab Minggu 5 minit. Itu je.','In short, you only do 2 things: <b>tick the checklist</b> and <b>log what you did</b>. Scores, chart colours, XP and levels are all computed by the app. On Sunday look at the Week tab for 5 minutes. That’s it.')}</p>
   <div class="cols">
   ${c('🚀 '+L('Hari pertama (setup 10 minit)','Day one (10-minute setup)'),L([
    '<b>Hari ini → Ubah senarai.</b> Tukar checklist ikut hidup kau: 4 hingga 8 benda yang kau memang nak jaga setiap hari. Setiap satu ada aspek (warna) dia.',
-   '<b>Bulan:</b> bagi markah jujur 5 aspek utama. Ni gambar “sebelum” kau.',
+   '<b>Misi:</b> tulis main quest (matlamat 1–3 tahun) dan satu misi 90 hari.',
    '<b>Minggu:</b> pilih SATU aspek untuk fokus minggu ni. Pilih yang paling rendah, atau yang paling banyak effect yang lain (selalunya Rohani atau tidur).',
    '<b>Kat phone:</b> Share → Add to Home Screen, supaya sekali tekan terus buka.'],[
    '<b>Today → Edit list.</b> Change the checklist to fit your life: 4 to 8 things you really want to keep every day. Each has an aspect (colour).',
-   '<b>Month:</b> honestly score the 5 main aspects. This is your “before” picture.',
+   '<b>Misi:</b> write your main quest (1–3 year goal) and one 90-day mission.',
    '<b>Week:</b> pick ONE aspect to focus on this week. Pick the lowest, or the one that affects the others most (often Spiritual or sleep).',
    '<b>On your phone:</b> Share → Add to Home Screen, so it opens in one tap.']))}
   ${c('📅 '+L('Setiap hari','Every day'),L([
-   '<b>🌅 Lepas Subuh (1 minit):</b> baca apa kau tulis semalam. Pilih satu kotak dari carta sebagai fokus hari ni, sebaik-baiknya dalam aspek fokus minggu ⭐. Tulis satu tindakan kecil yang confirm boleh siap hari ni.',
    '<b>✅ Sepanjang hari:</b> tick checklist terus bila siap. Jangan tunggu malam, nanti lupa.',
-   '<b>☀️ Bila malas datang:</b> tanya “Ni susah, atau cuma tak selesa?” Buat juga, lepas tu tekan 💪.',
-   '<b>🌙 Sebelum tidur (1 minit):</b> tanda fokus Buat / Separuh / Tak, pilih mood, tulis satu ayat apa nak betulkan esok. Istighfar, tidur.'],[
-   '<b>🌅 After Fajr (1 minute):</b> read what you wrote yesterday. Pick one box from the chart as today’s focus, ideally inside the week’s focus aspect ⭐. Write one small action you can surely finish today.',
+   '<b>✍️ Bila dah buat sesuatu:</b> tulis kat “Tulis aktiviti” (atau tekan kotak kat carta → Rekod). Ni yang naikkan markah & warna carta.',
+   '<b>🌅 Pilihan (bawah “Lagi”):</b> fokus pagi, butang lawan malas, muhasabah malam.',
+   '<b>💰 Duit masuk/keluar:</b> rekod kat Misi → Duit.'],[
    '<b>✅ During the day:</b> tick the checklist as soon as something is done. Don’t wait for the night or you’ll forget.',
-   '<b>☀️ When laziness hits:</b> ask “Is this hard, or just uncomfortable?” Do it anyway, then press 💪.',
-   '<b>🌙 Before sleep (1 minute):</b> mark the focus Done / Half / Not done, pick your mood, write one line on what to fix tomorrow. Seek forgiveness, sleep.']))}
+   '<b>✍️ When you do something:</b> write it in “Log activity” (or tap a box on the chart → Record). This is what raises scores & chart colours.',
+   '<b>🌅 Optional (under “More”):</b> morning focus, beat-laziness button, night review.',
+   '<b>💰 Money in/out:</b> log it in Misi → Money.']))}
   ${c('📈 '+L('Setiap Ahad (5 minit)','Every Sunday (5 minutes)'),L([
    'Buka tab <b>Minggu</b>. Tengok pattern 7 hari: kotak gelap maksudnya tak buat.',
    'Tengok aspek paling lemah yang app tanda. Tanya: punca sebenar dia kat mana?',
@@ -2187,11 +2202,11 @@ function dGuide(){const c=(t,items,ol=true)=>`<div class="card"><h3>${t}</h3><${
    'Answer the 3 reflection questions. Honestly, without punishing yourself.',
    'Pick <b>next week’s focus</b>. It can stay the same if it isn’t stable yet.']))}
   ${c('🗓️ '+L('Hujung bulan (15 minit)','End of month (15 minutes)'),L([
-   'Tab <b>Bulan</b>: bagi markah semula 5 aspek.',
+   'Tab <b>Bulan</b>: tengok markah 5 aspek (app kira sendiri).',
    'Banding radar dengan bulan lepas. Naik sikit pun dah menang.',
    'Tulis pelajaran terbesar bulan ni.',
    'Set SATU goal besar untuk bulan depan. Dia akan keluar kat atas tab Bulan bulan depan.'],[
-   '<b>Month</b> tab: score the 5 aspects again.',
+   '<b>Month</b> tab: look at the 5 aspect scores (computed by the app).',
    'Compare the radar with last month. Even a small rise is a win.',
    'Write the biggest lesson of the month.',
    'Set ONE big goal for next month. It shows at the top of the Month tab next month.']))}
