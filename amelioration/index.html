@@ -455,6 +455,12 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast b{font-weight:600}
 @media(max-width:700px){.hero{gap:18px}.lvl{width:96px;height:96px}.lvl b{font-size:46px}.rank{font-size:28px}.mtabs{grid-template-columns:repeat(2,1fr)!important}.stat6{grid-template-columns:24px minmax(0,7em) minmax(0,1fr) 2.6em;gap:8px}.cbar{grid-template-columns:minmax(0,1fr) auto}.cbar .track{grid-column:1/-1;grid-row:2}.sq,.msr{gap:10px;padding:10px}}
+#dghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-130%);max-width:220px;padding:8px 14px;border-radius:14px;background:rgba(20,21,31,.92);border:1px solid #e7c98a;color:#f4dfae;font:500 14px Inter,sans-serif;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.nd.lift{opacity:.35}
+.nd.drop-in{outline:2px solid #e7c98a;outline-offset:4px}
+.nd.drop-before{box-shadow:0 -4px 0 0 #e7c98a!important}
+.nd.drop-after{box-shadow:0 4px 0 0 #e7c98a!important}
+.nd{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1409,14 +1415,28 @@ $('zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.
 $('zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
 $('zf').onclick=fit;
 vp.addEventListener('wheel',ev=>{ev.preventDefault();const r=vp.getBoundingClientRect();zoomAt(Math.exp(-ev.deltaY*.0015),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
-const pts=new Map();let moved=0,pinch=null;
+const pts=new Map();let moved=0,pinch=null,lpT=0,dragN=null,dropAt=null;
+function dropInfo(x,y){const g=$('dghost');if(g)g.style.display='none';const el=document.elementFromPoint(x,y);if(g)g.style.display='';const nd=el?.closest?.('.nd');if(!nd||!dragN)return null;
+  const id=nd.dataset.id;if(id===dragN)return null;if(path(id).some(k=>k.id===dragN))return null;
+  const r=nd.getBoundingClientRect(),f=(y-r.top)/r.height;let mode=id==='root'?'in':f<.25?'before':f>.75?'after':'in';return{nd,id,mode}}
+function markDrop(d){nds.querySelectorAll('.drop-in,.drop-before,.drop-after').forEach(e=>e.classList.remove('drop-in','drop-before','drop-after'));if(d)d.nd.classList.add('drop-'+d.mode)}
+function endDrag(ok){const d=dropAt;markDrop(null);$('dghost')?.remove();nds.querySelector('.nd.lift')?.classList.remove('lift');const id=dragN;dragN=null;dropAt=null;
+  if(!ok||!d||!id)return;const [n,par]=find(id),[t,tp]=find(d.id);if(!n||!par||!t)return;push();par.c.splice(par.c.indexOf(n),1);
+  if(d.mode==='in'){t.c.push(n);t.o=true}else{const i=tp.c.indexOf(t);tp.c.splice(d.mode==='before'?i:i+1,0,n)}
+  sel=n.id;save();draw();editor();center(n.id)}
 vp.addEventListener('pointerdown',ev=>{if(ev.target.closest('.zoom'))return;document.querySelector('.hint')?.remove();pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;vp.setPointerCapture(ev.pointerId);vp.classList.add('drag');
+  clearTimeout(lpT);const lnd=pts.size===1&&ev.target.closest('.nd');
+  if(lnd&&lnd.dataset.id!=='root'){const sx=ev.clientX,sy=ev.clientY;lpT=setTimeout(()=>{if(moved>=6||pts.size!==1)return;dragN=lnd.dataset.id;lnd.classList.add('lift');
+    const g=document.createElement('div');g.id='dghost';g.textContent=lnd.querySelector('span')?.textContent||'';g.style.left=sx+'px';g.style.top=sy+'px';document.body.appendChild(g);try{navigator.vibrate?.(25)}catch(e){}},420)}
   if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
 vp.addEventListener('pointermove',ev=>{const p=pts.get(ev.pointerId);if(!p)return;const dx=ev.clientX-p.x,dy=ev.clientY-p.y;
+  if(dragN){const g=$('dghost');if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'}dropAt=dropInfo(ev.clientX,ev.clientY);markDrop(dropAt);pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    const r=vp.getBoundingClientRect(),m=40;let ex=ev.clientX<r.left+m?8:ev.clientX>r.right-m?-8:0,ey=ev.clientY<r.top+m?8:ev.clientY>r.bottom-m?-8:0;if(ex||ey){T.x+=ex;T.y+=ey;apply()}return}
+  if(Math.abs(dx)+Math.abs(dy)>0&&moved+Math.abs(dx)+Math.abs(dy)>=6)clearTimeout(lpT);
   if(pts.size===2&&pinch){pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=vp.getBoundingClientRect();
     zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved=99;return}
   moved+=Math.abs(dx)+Math.abs(dy);T.x+=dx;T.y+=dy;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});apply()});
-const up=ev=>{const was=pts.has(ev.pointerId);pts.delete(ev.pointerId);if(pts.size<2)pinch=null;if(!pts.size)vp.classList.remove('drag');
+const up=ev=>{clearTimeout(lpT);if(dragN){pts.delete(ev.pointerId);if(!pts.size)vp.classList.remove('drag');endDrag(ev.type==='pointerup');return}const was=pts.has(ev.pointerId);pts.delete(ev.pointerId);if(pts.size<2)pinch=null;if(!pts.size)vp.classList.remove('drag');
   if(was&&moved<6&&ev.type==='pointerup'){const el=document.elementFromPoint(ev.clientX,ev.clientY);const t=el?.closest('.tg'),nd=el?.closest('.nd');
     if(t){toggle(t.dataset.t)}else if(nd){pick(nd.dataset.id)}else if(el?.closest('.pt,.lb')){show('rules')}}};
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
@@ -1450,10 +1470,8 @@ function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.r
   <input type="range" id="e-s" min="0" max="10" step="1" value="${own?n.s:5}">
   <div class="row"><button id="e-sc">${own?L('Padam markah','Clear score'):L('Letak markah 5','Set score to 5')}</button><button id="e-foc">${day(today()).focus===n.id?'⭐ '+L('Fokus hari ni','Today’s focus'):'☆ '+L('Jadikan fokus hari ni','Make today’s focus')}</button></div>
   <label for="e-n">${L('Nota, goal & tindakan','Notes, goals & actions')}</label><textarea id="e-n" placeholder="${L('Apa kau nak buat atau tinggal untuk ni?','What will you do or quit for this?')}">${esc(n.n||'')}</textarea>
-  <label>${L('Ubah carta','Change the chart')}</label>
-  <div class="row"><button id="e-add">${L('Tambah kotak bawah','Add box below')}</button>${par?`<button id="e-sib">${L('Tambah kotak sebelah','Add box beside')}</button>`:''}</div>
-  ${par?`<div class="row" style="margin-top:6px"><button id="e-up">${L('Naik atas','Move up')}</button><button id="e-dn">${L('Turun bawah','Move down')}</button><button id="e-out">${L('Keluar satu level','Out one level')}</button></div>
-  <div class="row" style="margin-top:6px"><button id="e-dup">Duplicate</button><button id="e-del" class="danger">${n.c.length?L('Padam sekali cabang','Delete with branch'):L('Padam','Delete')}</button></div>`:''}
+  <div class="row" style="margin-top:10px"><button id="e-add">+ ${L('Kotak baru','New box')}</button>${par?`<button id="e-del" class="danger">${n.c.length?L('Padam sekali cabang','Delete with branch'):L('Padam','Delete')}</button>`:''}</div>
+  ${par?`<p class="note">✋ ${L('Nak alih kotak? Tekan lama kotak tu dalam carta, kemudian seret ke kotak lain.','To move a box, press and hold it in the chart, then drag it onto another box.')}</p>`:''}
   ${n.acts?.length?`<label>✍️ ${L('Log aktiviti','Activity log')} (${n.acts.length})</label>${n.acts.slice(-12).reverse().map(a=>`<div class="actl"><time>${fmtDT(a.ts)}</time><span>${esc(a.x)}${a.ai?`<details><summary class="note">🤖 ${L('Nasihat AI','AI advice')}</summary><div class="aitext">${esc(a.ai)}</div></details>`:''}</span></div>`).join('')}`:''}
   ${n.c.length?`<label>${L('Bawah dia','Under it')}</label><div class="row">${n.c.map(k=>`<button data-go="${k.id}">${esc(name(k))}</button>`).join('')}</div>`:''}`;
   ed.classList.add('open');
