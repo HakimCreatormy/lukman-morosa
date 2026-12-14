@@ -460,7 +460,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
 <body>
 <header>
   <h1 data-en="Lukman, hamba Allah">Lukman, hamba Allah</h1>
-  <div class="clk" id="clk" aria-live="off"><b id="clk-t"></b><span id="clk-d"></span><span id="clk-u"></span><span id="sync-st"></span></div>
+  <div class="clk" id="clk" aria-live="off"><b id="clk-t"></b><span id="clk-d"></span><span id="clk-u"></span><span id="sync-st" role="button" tabindex="0" title="Backup" style="cursor:pointer"></span></div>
   <nav>
     <button id="t-dash" data-v="dash">Dashboard</button>
     <button id="t-misi" data-v="misi" data-en="Mission">Misi</button>
@@ -468,7 +468,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
     <button id="t-prog" data-v="prog">Progress</button>
     <button id="t-rules" data-v="rules" data-en="Rules">Peraturan</button>
     <button id="b-undo" title="Undo" data-en="Undo">Undo balik</button>
-    <button id="b-data" data-en="Save / load">Simpan / buka</button>
+    <button id="b-data" hidden>Backup</button>
     <button id="b-lang" aria-label="Tukar bahasa / Switch language"><span data-l="bm">BM</span><span data-l="en">EN</span></button>
   </nav>
 </header>
@@ -488,17 +488,17 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
   <section id="rules" class="view page"><div class="wrap" id="rulesw"></div></section>
 </main>
 <dialog id="dlg">
-  <h3 class="serif" style="margin-top:0" data-en="Save or load your chart">Simpan atau buka carta kau</h3>
-  <p class="note" data-en="Everything you do saves automatically to your Claude account and appears on all your devices. A full backup is also made every day. You do not need to do anything here.">Semua yang kau buat auto simpan ke akaun Claude kau dan muncul di semua device. Backup penuh pun dibuat sendiri setiap hari. Kau tak perlu buat apa-apa kat sini.</p>
-  <textarea id="dt" spellcheck="false"></textarea>
-  <div class="row" style="margin-top:10px">
+  <h3 class="serif" style="margin-top:0" data-en="Backups">Backup</h3>
+  <p class="note" data-en="Everything saves to your Claude account automatically. Pick a date below only to restore older data.">Semua auto simpan ke akaun Claude kau. Pilih tarikh di bawah hanya kalau nak pulihkan data lama.</p>
+  <textarea id="dt" spellcheck="false" hidden></textarea>
+  <div class="row" style="margin-top:10px;display:none">
     <button id="d-copy">Copy</button>
     <button id="d-load" data-en="Load pasted text">Buka text yang di-paste</button>
     <label style="margin:0;display:flex;align-items:center"><input type="file" id="d-file" accept=".json,application/json,text/plain" style="font-size:14px"></label>
   </div>
   <div id="d-bk" style="margin-top:14px"></div>
   <div class="row" style="margin-top:10px">
-    <button id="d-reset" class="danger" data-en="Reset to the original chart">Reset ke carta asal</button>
+    <button id="d-reset" class="danger" hidden data-en="Reset to the original chart">Reset ke carta asal</button>
     <button id="d-close" data-en="Close">Tutup</button>
   </div>
   <p class="note" id="d-msg"></p>
@@ -2175,11 +2175,11 @@ function dGuide(){const c=(t,items,ol=true)=>`<div class="card"><h3>${t}</h3><${
    'Terlepas sehari? Biasa. Jangan tinggal app. Streak putus tak apa, yang penting esok buka balik.',
    'Markah bukan nilai diri kau. Dia cuma peta, macam doktor tengok keadaan.',
    'Rasa terlalu banyak? Kurangkan checklist. 4 benda konsisten lagi baik dari 10 benda seminggu je.',
-   'Backup automatik: app simpan satu salinan dalam akaun Claude kau setiap hari (14 hari). Nak pulihkan: <b>Simpan / buka</b> → tekan tarikh.'],[
+   'Backup automatik: app simpan satu salinan dalam akaun Claude kau setiap hari (14 hari). Nak pulihkan: tekan <b>☁️</b> bawah jam → pilih tarikh.'],[
    'Missed a day? Normal. Don’t abandon the app. A broken streak is fine; just open it again tomorrow.',
    'Scores are not your worth. They are just a map, like a doctor checking your condition.',
    'Feels like too much? Cut the checklist. 4 consistent things beat 10 things that last a week.',
-   'Automatic backup: the app keeps one copy in your Claude account every day (14 days). To restore: <b>Save / load</b> → tap a date.']),false)}
+   'Automatic backup: the app keeps one copy in your Claude account every day (14 days). To restore: tap <b>☁️</b> under the clock → pick a date.']),false)}
   </div>
   <div class="row" style="margin-top:20px"><button class="on btn-lg" data-dt="today">${L('Mula hari ni','Start today')} →</button></div>`}
 
@@ -2318,6 +2318,7 @@ async function showBk(){const box=$('d-bk');if(!DB){box.innerHTML=`<p class="not
   try{const days=await listBackups();
     box.innerHTML=`<label>🛟 ${L('Backup automatik (sehari sekali, 14 hari terakhir)','Automatic backups (once a day, last 14 days)')}</label>`+(days.length?`<div class="row" style="flex-wrap:wrap;gap:6px">${days.map(d=>`<button data-bk="${esc(d)}">${esc(fmtD(d))}</button>`).join('')}</div><p class="note">${L('Tekan tarikh untuk pulihkan data hari tu. Undo boleh bawa balik.','Tap a date to restore that day. Undo can bring it back.')}</p>`:`<p class="note">${L('Belum ada backup. Backup pertama dibuat lepas perubahan seterusnya.','No backups yet. The first one is made after your next change.')}</p>`)}
   catch(e){box.innerHTML=`<p class="note">${L('Tak dapat buka senarai backup sekarang.','Cannot load backups right now.')}</p>`}}
+$('sync-st').onclick=()=>{if(DB)$('b-data').click()};
 $('d-bk').addEventListener('click',async ev=>{const b=ev.target.closest('[data-bk]');if(!b)return;b.disabled=true;
   try{load(await readBackup(b.dataset.bk))}catch(e){$('d-msg').textContent=L('Backup tu tak dapat dibuka.','That backup could not be opened.')}b.disabled=false});
 $('d-close').onclick=()=>dlg.close();
