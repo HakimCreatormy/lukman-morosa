@@ -304,6 +304,18 @@ aside{background:rgba(10,11,18,.94);border-color:var(--hair)}
 .track div{border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent),var(--c));box-shadow:0 0 12px -2px var(--c)}
 .pr em{font-size:12px;color:rgba(243,241,236,.45);font-variant-numeric:tabular-nums}
 @media(max-width:700px){.sec{padding:20px 18px;border-radius:22px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pr em{white-space:nowrap}.sec h3{letter-spacing:.14em}.pr .track{grid-column:1/-1;grid-row:2}}
+
+/* ===== Glass Exclusive: rules ===== */
+#rulesw .card{position:relative;padding:28px 28px 22px;border-radius:28px;overflow:hidden}
+#rulesw .card::before{content:"";position:absolute;left:28px;right:28px;top:0;height:1.5px;background:linear-gradient(90deg,transparent,#e7c98a,transparent);opacity:.8}
+#rulesw .card h3{color:#e7c98a;font-size:11px;letter-spacing:.26em;margin-bottom:20px}
+#rulesw ol{padding-left:2.1em}
+#rulesw li{font-weight:400;font-size:15px;line-height:1.75;color:rgba(243,241,236,.78);padding:0 0 16px 6px;margin:0 0 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+#rulesw li:last-child{border-bottom:0;margin-bottom:0}
+#rulesw li::marker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;font-weight:500;color:#e7c98a}
+#rulesw p{color:rgba(243,241,236,.75);line-height:1.75}
+#rulesw textarea{border-radius:18px;line-height:1.7;font-size:15px}
+@media(max-width:700px){#rulesw .card{padding:22px 18px 16px;border-radius:24px}#rulesw li{font-size:15px}}
 </style>
 </head>
 <body>
