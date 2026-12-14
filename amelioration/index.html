@@ -962,8 +962,28 @@ function parse(src){
 }
 function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
 const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Tak scroll phone lepas 11 malam','No phone scrolling after 11pm','Action & Quitting','23:00','h6'],['Tidur sebelum 12 malam','Sleep before midnight','Physical','23:30','h4']];
+const HABITS2=[['Post content TikTok sofa','Post TikTok sofa content','Social','10:00','w1'],['Follow up customer / lead','Follow up customers / leads','Social','15:00','w2'],['Semak plan trading sebelum masuk','Check trading plan before entering','Mental','19:45','t1'],['Stop trade, tulis journal & rekod P&L','Stop trading, journal & record P&L','Action & Quitting','23:15','t2']];
+HABITS.push(...HABITS2);
+const PERSONAL=[
+ {under:'Service',pk:'work',t:'Kerja: produksi sofa & content TikTok',en:'Work: sofa production & TikTok content',n:'Value aku: buat sistem untuk company dan consistent buat content promote company.\nGoal tahun ni: disiplin dapatkan customer sebanyak yang boleh.\nSkill nak improve: skill buat duit.',c:[
+  {t:'Produksi sofa',en:'Sofa production'},
+  {t:'Content TikTok (consistent)',en:'TikTok content (consistent)'},
+  {t:'Sistem untuk company',en:'Systems for the company'},
+  {t:'Dapat customer (disiplin)',en:'Getting customers (discipline)',n:'Goal: disiplin dapat customer sebanyak yang boleh. Track berapa lead dan customer setiap minggu.'},
+  {t:'Skill buat duit',en:'Money-making skill'}]},
+ {under:'Investments',pk:'trade',t:'Trading XAUUSD',en:'XAUUSD trading',n:'Pair: XAUUSD (emas)\nGaya: scalping & intraday\nStrategi: momentum\nMasa trade: lepas Maghrib sampai malam\nBroker: banyak\nGoal: consistent withdraw USD10 sehari',c:[
+  {t:'Strategi: momentum',en:'Strategy: momentum'},
+  {t:'Peraturan trading',en:'Trading rules',n:'Cadangan permulaan, tukar ikut kau:\n1. Risk tetap 1% modal setiap trade.\n2. Maksimum 3 trade sehari.\n3. Stop terus lepas 2 loss berturut.\n4. Dah capai USD10, berhenti dan withdraw.\n5. Tak trade lepas 11:15 malam.\n6. Tak tambah lot untuk kejar loss.'},
+  {t:'Risk & saiz lot',en:'Risk & lot size',n:'Sekarang: random. Tetapkan % risk yang sama untuk setiap trade.'},
+  {t:'Kelemahan: overtrade & overleverage',en:'Weakness: overtrading & overleverage',n:'Bila rasa nak masuk lagi lepas loss, itu tamak atau nak balas dendam. Rujuk Buat & Tinggal › Tamak.'},
+  {t:'Goal: withdraw USD10 sehari',en:'Goal: withdraw USD10 a day'}]},
+ {under:'Greed',pk:'greedtrade',t:'Overtrade / overleverage (trading)',en:'Overtrading / overleverage (trading)'}];
+function addPersonal(t){const pks=new Set();walk(t,n=>{if(n.pk)pks.add(n.pk)});
+  const mk=o=>{const n={id:nid(),t:o.t,en:o.en,c:(o.c||[]).map(mk),o:true};if(o.pk)n.pk=o.pk;if(o.n)n.n=o.n;return n};
+  for(const P of PERSONAL){if(pks.has(P.pk))continue;let par=null;walk(t,n=>{if(!par&&n.e===P.under)par=n});if(par){par.c.push(mk(P));par.o=true}}
+  return t}
 const freshHab=()=>HABITS.map(([t,en,a,at,id])=>({id,t,en,a,at}));
-const fresh=()=>({v:7,habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:withE(parse(SRC)),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
+const fresh=()=>({v:8,habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -984,6 +1004,7 @@ if(S.v===6){const def=Object.fromEntries(freshHab().map(h=>[h.id,h])),out=[];
     if(h.id==='h1'&&h.t==='Quran atau zikir pagi petang'){h.t=def.h1.t;h.en=def.h1.en}
     if(!h.at)h.at=def[h.id]?.at||'12:00';out.push(h)}
   S.habits=out;S.work=S.work||{s:'08:00',e:'17:00'};S.v=7;save0();}
+if(S.v===7){addPersonal(S.tree);const have=new Set(S.habits.map(h=>h.id));for(const [t,en,a,at,id] of HABITS2)if(!have.has(id))S.habits.push({id,t,en,a,at});S.v=8;save0();}
 }
 mig();
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1036,12 +1057,15 @@ function drawTree(){
 }
 
 const FW=3992,FH=1952,FC=new Map();
-function picRects(){const out=[],used=new Set(),extra=new Map(),mine=new Map();
+const PY0=2010;
+function picRects(){const out=[],used=new Set(),mine=new Map(),roots=[];
   walk(S.tree,(n,p,d)=>{if(d===0)return;const r=n.b!=null&&POS[n.b];
     if(r){const k=r.join();const o={n,x:r[0],y:r[1],w:r[2],h:r[3],pn:d,dup:used.has(k)};used.add(k);out.push(o);if(!o.dup)mine.set(n.id,o);return}
-    const pr=mine.get(p.id)||{x:1700,y:1520,w:120,h:40};const i=extra.get(p.id)||0;extra.set(p.id,i+1);
-    const o={n,x:pr.x+22,y:pr.y+pr.h+12+i*48,w:Math.max(pr.w-22,96),h:40,pn:d,nw:1,par:pr};out.push(o);mine.set(n.id,o)});
-  return out}
+    if(p.id==='root'||p.b!=null)roots.push({n,p,d,pr:mine.get(p.id)||{x:1900,y:1650,w:140,h:40}})});
+  roots.sort((a,b)=>(a.pr.x+a.pr.w/2)-(b.pr.x+b.pr.w/2));let last=-1e9,bottom=FH;
+  for(const g of roots){const gx=Math.min(FW-270,Math.max(g.pr.x+g.pr.w/2-130,last+290));last=gx;let row=0;
+    walk(g.n,(n,p,dd)=>{const o={n,x:gx+dd*22,y:PY0+row*52,w:260-dd*22,h:44,pn:g.d+dd,nw:1,par:dd?mine.get(p.id):null,grp:dd?null:g.pr};row++;out.push(o);mine.set(n.id,o);bottom=Math.max(bottom,o.y+o.h+30)},g.p,0)}
+  out.bottom=bottom;return out}
 function blk(x,y,w,h,html,fs,cls=''){return `<div class="pt ${cls}" data-fit="${fs}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div>${html}</div></div>`}
 function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).map(t=>t.trim());
   const nums=r=>r?r.items.map((t,i)=>`${(r.n||1)+i}. ${esc(t)}`):[];
@@ -1063,8 +1087,9 @@ function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).ma
 function drawPic(){const R=picRects();let h='',e='';
   for(const r of R){if(r.dup)continue;const n=r.n,st=stats(n),c=colOf(n,null,r.pn);
     h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
+    if(r.grp){const a=r.grp,sx=a.x+a.w/2,sy=a.y+a.h,tx=r.x+40,ty=r.y;e+=`<path d="M${sx} ${sy}C${sx} ${sy+300},${tx} ${ty-300},${tx} ${ty-3}" fill="none" stroke="#ffd59a" stroke-opacity=".6" stroke-width="3" stroke-dasharray="12 9" marker-end="url(#ar)"/>`}
     if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#9fd8ff" stroke-opacity=".8" stroke-width="2" marker-end="url(#ar)"/>`}}
-  nds.innerHTML=`<div class="pn" style="left:6px;top:1686px;width:1120px;height:260px"></div><div class="pn" style="left:2886px;top:1686px;width:1100px;height:260px"></div><img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',FH);fitAll()}
+  nds.innerHTML=`<div class="pn" style="left:6px;top:1686px;width:1120px;height:260px"></div><div class="pn" style="left:2886px;top:1686px;width:1100px;height:260px"></div><img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',R.bottom);fitAll()}
 function fitAll(){if(!vp.clientWidth)return;const els=[...nds.querySelectorAll('[data-fit]')],todo=[];
   for(const el of els){const k=el.dataset.fit+'|'+el.style.width+'|'+el.style.height+'|'+el.textContent;el._k=k;
     if(FC.has(k))el.style.fontSize=FC.get(k)+'px';else todo.push(el)}
@@ -1077,7 +1102,7 @@ function fitAll(){if(!vp.clientWidth)return;const els=[...nds.querySelectorAll('
 function rectsNow(){return mode==='pic'?picRects().filter(r=>!r.dup):layout().pos.map(p=>({n:p.n,x:p.x,y:p.y,w:W,h:H}))}
 const apply=()=>{cv.style.transform=`translate(${T.x}px,${T.y}px) scale(${T.k})`};
 function fit(){if(!vp.clientWidth)return;fitted=true;let x0=0,y0=0,x1,y1;
-  if(mode==='pic'&&focusId==='root'){x1=FW;y1=FH}else{const [f]=find(focusId);const ids=new Set();if(f)walk(f,n=>ids.add(n.id));const R=rectsNow().filter(r=>mode!=='pic'||ids.has(r.n.id));
+  if(mode==='pic'&&focusId==='root'){x1=FW;y1=picRects().bottom}else{const [f]=find(focusId);const ids=new Set();if(f)walk(f,n=>ids.add(n.id));const R=rectsNow().filter(r=>mode!=='pic'||ids.has(r.n.id));
     x0=Math.min(...R.map(r=>r.x));y0=Math.min(...R.map(r=>r.y));x1=Math.max(...R.map(r=>r.x+r.w));y1=Math.max(...R.map(r=>r.y+r.h))}
   const w=x1-x0,h=y1-y0,r=vp.getBoundingClientRect();const k=Math.min(mode==='pic'?2.5:1.1,Math.max(.05,Math.min((r.width-40)/w,(r.height-40)/h)));
   T={k,x:(r.width-w*k)/2-x0*k,y:Math.max(10,(r.height-h*k)/2)-y0*k};anim();apply()}
