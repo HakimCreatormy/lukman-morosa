@@ -69,7 +69,16 @@ button.lnk{min-height:0;padding:0;border:0;background:none;color:var(--cy);text-
 .cd.now{outline:2px solid var(--acc);outline-offset:-2px}
 .steps{padding-left:1.3em;margin:0}
 .steps li{margin-bottom:12px}
-@media(max-width:700px){header h1{font-size:19px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}nav button{flex:none}.dnav{grid-template-columns:44px 1fr 44px}.dnav>button:nth-child(4){grid-column:1/-1}.dnav b{font-size:15px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:14px;padding:0 4px}.stat{gap:8px}.stat div{padding:8px 10px}.stat b{font-size:19px}}
+@media(max-width:700px){header h1{font-size:19px}.clk b{font-size:18px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}nav button{flex:none}.dnav{grid-template-columns:44px 1fr 44px}.dnav>button:nth-child(4){grid-column:1/-1}.dnav b{font-size:15px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:14px;padding:0 4px}.stat{gap:8px}.stat div{padding:8px 10px}.stat b{font-size:19px}}
+.clk{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;text-align:right;flex:none}
+.clk b{font-family:Orbitron,sans-serif;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 14px rgba(159,216,255,.5);font-variant-numeric:tabular-nums}
+.clk b small{font-size:13px;color:var(--cy);margin-left:2px}
+.clk span{font-size:12px;color:var(--mute)}
+.clk span i{font-style:normal;color:var(--acc)}
+.tm{font-family:"Exo 2",sans-serif;font-size:12px;font-weight:400;color:var(--mute);margin-left:8px;white-space:nowrap;letter-spacing:0}
+.card.nowc{border-color:var(--acc);box-shadow:0 0 26px rgba(255,213,154,.22)}
+.nowb{display:inline-block;font-family:"Exo 2",sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;background:var(--acc);color:#0b0f1a;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.hab em.ts{color:var(--acc)}
 #b-lang{display:flex;align-items:center;gap:2px;padding:0 4px;font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.04em}
 #b-lang span{padding:5px 8px;border-radius:7px;opacity:.6}
 #b-lang span.on{background:linear-gradient(180deg,#bfe6ff,var(--cy));color:#0b0f1a;opacity:1}
@@ -158,6 +167,7 @@ dialog textarea{min-height:240px;font:13px/1.4 ui-monospace,monospace}
 <body>
 <header>
   <h1 data-en="The Amelioration Chart">Carta Amelioration</h1>
+  <div class="clk" id="clk" aria-live="off"><b id="clk-t"></b><span id="clk-d"></span><span id="clk-u"></span></div>
   <nav>
     <button id="t-dash" data-v="dash">Dashboard</button>
     <button id="t-map" class="on" data-v="map" data-en="Chart">Carta</button>
@@ -971,7 +981,7 @@ function i18n(){document.documentElement.lang=L('ms','en');document.title=L('Car
   document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.bmAria==null)el.dataset.bmAria=el.getAttribute('aria-label');el.setAttribute('aria-label',lang==='en'?el.dataset.enAria:el.dataset.bmAria)});
   document.querySelectorAll('#b-lang span').forEach(x=>x.classList.toggle('on',x.dataset.l===lang))}
 const hist=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -1096,7 +1106,7 @@ function editor(){const ed=$('ed');const [n,par]=find(sel);if(!n){ed.classList.r
   const p=path(n.id),st=stats(n),own=typeof n.s==='number';
   ed.innerHTML=`<button class="x" id="e-x" aria-label="${L('Tutup','Close')}">✕</button>
   <div class="crumb">${p.slice(0,-1).map(a=>esc(name(a))).join(' › ')||L('Atas sekali carta','Top of the chart')}</div>
-  <h2>${esc(name(n))}</h2>
+  <h2>${esc(name(n))}</h2>${n.u?`<div class="note">🕒 ${L('Kali terakhir update','Last updated')}: ${fmtDT(n.u)}</div>`:''}
   ${n.c.length?`<div class="note">${L(`${n.c.length} kotak bawah dia, ${st.tot-1} dalam satu cabang`,`${n.c.length} boxes under it, ${st.tot-1} in the whole branch`)}${st.avg!=null?L(`. Purata cabang <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> dari ${st.cnt} yang dah bagi markah`,`. Branch average <b style="color:var(--acc)">${st.avg.toFixed(1)}</b> from ${st.cnt} scored`):''}</div>`:''}
   <label for="e-t">${L('Nama','Name')}</label><input type="text" id="e-t" value="${esc(name(n))}">
   <label for="e-s">${L('Markah aku untuk bahagian ni','My score for this part')}: <b id="e-sv">${own?n.s:L('belum bagi markah','not scored yet')}</b></label>
@@ -1114,7 +1124,7 @@ let typing=null;
 const ed=$('ed');
 ed.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea')&&!typing){push();typing=ev.target}});
 ed.addEventListener('focusout',()=>{typing=null});
-ed.addEventListener('input',ev=>{const [n]=find(sel);if(!n)return;const t=ev.target;
+ed.addEventListener('input',ev=>{const [n]=find(sel);if(!n)return;const t=ev.target;n.u=Date.now();
   if(t.id==='e-t'){if(lang==='en')n.en=t.value;else n.t=t.value;save();draw();if(n===S.tree||path(n.id).length===2)focusBar()}
   if(t.id==='e-n'){n.n=t.value;save();draw()}
   if(t.id==='e-s'){n.s=+t.value;$('e-sv').textContent=t.value;save();draw()}});
@@ -1123,7 +1133,7 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
   if(b.id==='e-x'){sel=null;ed.classList.remove('open');draw();return}
   if(b.dataset.go){pick(b.dataset.go);return}
   push();const i=par?par.c.indexOf(n):0;
-  if(b.id==='e-sc'){if(typeof n.s==='number')delete n.s;else n.s=5}
+  if(b.id==='e-sc'){n.u=Date.now();if(typeof n.s==='number')delete n.s;else n.s=5}
   if(b.id==='e-foc'){const d=day(today(),true);if(d.focus===n.id)delete d.focus;else d.focus=n.id}
   if(b.id==='e-add'){const k={id:nid(),t:'Kotak baru',en:'New box',c:[],o:true};n.c.push(k);n.o=true;sel=k.id}
   if(b.id==='e-sib'){const k={id:nid(),t:'Kotak baru',en:'New box',c:[],o:true};par.c.splice(i+1,0,k);sel=k.id}
@@ -1181,6 +1191,13 @@ const DSB=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],DSE=['Sun','Mon','Tue','We
 const fmtD=k=>{const d=pd(k);return `${L(DAYB,DAYE)[d.getDay()]}, ${d.getDate()} ${L(MONB,MONE)[d.getMonth()]} ${d.getFullYear()}`};
 const fmtS=k=>{const d=pd(k);return `${d.getDate()} ${L(MONB,MONE)[d.getMonth()].slice(0,3)}`};
 const fmtM=m=>{const [y,mm]=m.split('-').map(Number);return `${L(MONB,MONE)[mm-1]} ${y}`};
+const fmtT=ts=>{const d=new Date(ts),h=d.getHours(),m=pad(d.getMinutes()),h12=h%12||12;return L(`${h12}:${m} ${h<12?'pagi':h<19?'ptg':'mlm'}`,`${h12}:${m} ${h<12?'am':'pm'}`)};
+const fmtDT=ts=>{const k=dk(new Date(ts)),t=today();return `${k===t?L('hari ni','today'):k===addD(t,-1)?L('semalam','yesterday'):fmtS(k)}, ${fmtT(ts)}`};
+const rel=ts=>{const s=(Date.now()-ts)/1000;return s<60?L('baru tadi','just now'):s<3600?L(`${Math.floor(s/60)} minit lepas`,`${Math.floor(s/60)} min ago`):s<86400?L(`${Math.floor(s/3600)} jam lepas`,`${Math.floor(s/3600)} h ago`):fmtDT(ts)};
+const tm=(ts,full)=>ts?`<span class="tm">🕒 ${full?fmtDT(ts):fmtT(ts)}</span>`:'';
+const phase=()=>{const h=new Date().getHours();return h>=4&&h<11?'am':h>=11&&h<19?'mid':'pm'};
+const PH={am:['Waktu pagi','Morning'],mid:['Waktu siang','Daytime'],pm:['Waktu malam','Night']};
+const nowb=()=>`<span class="nowb">${L('SEKARANG','NOW')}</span>`;
 const ASP=['Spiritual','Mental','Physical','Social','Action & Quitting'];
 const MO=['😞','😕','😐','🙂','😄'];
 const FDV={y:1,h:.5,n:0};
@@ -1207,7 +1224,7 @@ function dash(){const tabs=[['today','☀️ '+L('Hari ini','Today')],['week','�
     (dtab==='week'?dWeek():dtab==='month'?dMonth():dtab==='guide'?dGuide():dToday())}
 
 function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(d.focus)[0],wf=S.weeks[wkStart(k)]?.focus,yn=S.log[addD(k,-1)]?.note;
-  const nh=S.habits.length,nd=S.habits.filter(x=>d.chk[x.id]).length,p=pct(k)||0;let h='';
+  const ph=phase(),nh=S.habits.length,nd=S.habits.filter(x=>d.chk[x.id]).length,p=pct(k)||0;let h='';
   if(!S.seenGuide)h+=`<div class="card ban"><span>👋 <b>${L('Baru mula?','Just starting?')}</b> ${L('Baca Panduan dulu, 2 minit je. Dia terangkan apa nak buat pagi, siang, malam, hari Ahad dan hujung bulan.','Read the Guide first, it takes 2 minutes. It explains what to do in the morning, daytime, night, on Sunday and at month end.')}</span><div class="row" style="flex:none"><button class="on" data-dt="guide">${L('Buka panduan','Open the guide')}</button><button id="dg-hide">${L('Dah faham','Got it')}</button></div></div>`;
   if(isT&&pd(k).getDay()===0)h+=banner('📅 '+L('Hari Ahad: masa untuk review minggu ni (5 minit).','Sunday: time to review your week (5 minutes).'),'week',L('Review minggu','Review week'));
   if(isT&&addD(k,1).endsWith('-01'))h+=banner('🗓️ '+L('Hari terakhir bulan: masa untuk review bulan (15 minit).','Last day of the month: time for the monthly review (15 minutes).'),'month',L('Review bulan','Review month'));
@@ -1215,9 +1232,9 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   h+=`<div class="stat">${statBox('🔥 '+streak(),L('hari berturut (≥ separuh checklist)','day streak (≥ half the checklist)'))}${statBox(nd+'/'+nh,L('checklist siap','checklist done'))}${statBox(wf?esc(aspName(wf,1)):'–',L('fokus minggu ni','this week’s focus'))}${statBox('💪 '+(d.win||0),L('kali menang lawan malas','times you beat laziness'))}</div>`;
   const chk=hEdit?S.habits.map(x=>`<div class="hrow"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
       `<div class="row" style="margin:6px 0 10px"><button id="d-hadd">+ ${L('Tambah','Add')}</button></div><p class="note">${L('Nama ditukar untuk bahasa sekarang je. Cadangan: 4 hingga 8 benda. Terlalu banyak nanti jadi beban.','Names change for the current language only. Suggested: 4 to 8 items. Too many becomes a burden.')}</p>`
-    :S.habits.map(x=>{const ok=d.chk[x.id];return `<button class="hab${ok?' ok':''}" data-h="${x.id}" style="--c:${COL[x.a]||'#9fd8ff'}" aria-pressed="${!!ok}"><i class="bx">${ok?'✓':''}</i><span>${esc(hname(x))}</span><em>${esc(aspName(x.a,1))}</em></button>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
+    :S.habits.map(x=>{const ok=d.chk[x.id];return `<button class="hab${ok?' ok':''}" data-h="${x.id}" style="--c:${COL[x.a]||'#9fd8ff'}" aria-pressed="${!!ok}"><i class="bx">${ok?'✓':''}</i><span>${esc(hname(x))}</span>${ok>1?`<em class="ts">✓ ${fmtT(ok)}</em>`:`<em>${esc(aspName(x.a,1))}</em>`}</button>`}).join('')||`<p class="note">${L('Senarai kosong. Tekan Ubah senarai.','The list is empty. Press Edit list.')}</p>`;
   h+=`<div class="cols">
-  <div class="card"><h3>🌅 ${L('Pagi: niat & fokus','Morning: intention & focus')}</h3>
+  <div class="card${isT&&ph==='am'?' nowc':''}"><h3>🌅 ${L('Pagi: niat & fokus','Morning: intention & focus')}${isT&&ph==='am'?nowb():''}${tm(d.ta)}</h3>
    <p class="q">“${L('Untuk Allah, satu benda apa aku nak perbaiki hari ni?','For Allah, what one thing will I improve today?')}”</p>
    ${yn?`<p class="note">📝 ${L('Semalam kau tulis','Yesterday you wrote')}: “${esc(yn)}”</p>`:''}
    ${wf?'':`<p class="note">${L('Belum pilih fokus minggu ni.','No focus picked for this week yet.')} <button class="lnk" data-dt="week">${L('Pilih kat tab Minggu','Pick it in the Week tab')}</button></p>`}
@@ -1228,11 +1245,11 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   <div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">✅ ${L('Checklist harian','Daily checklist')}</h3><span class="note">${nd}/${nh}</span></div>
    <div class="track" style="--c:var(--acc);margin:0 0 14px"><div style="width:${p*100}%"></div></div>${chk}
    <div class="row"><button id="d-hed">${hEdit?L('Siap ubah','Done editing'):L('Ubah senarai','Edit list')}</button></div></div>
-  <div class="card"><h3>☀️ ${L('Siang: bila malas datang','Daytime: when laziness hits')}</h3>
+  <div class="card${isT&&ph==='mid'?' nowc':''}"><h3>☀️ ${L('Siang: bila malas datang','Daytime: when laziness hits')}${isT&&ph==='mid'?nowb():''}${tm(d.tw)}</h3>
    <p class="q">“${L('Ni susah, atau cuma tak selesa?','Is this hard, or just uncomfortable?')}”</p>
    <p class="note">${L('Bila nafsu kata “penatlah”, jawab: “Ya, tak selesa. Tapi berbaloi ke tak?” Setiap kali kau pilih buat juga, tekan butang ni.','When your nafs says “I’m tired”, answer: “Yes, it’s uncomfortable. But is it worth it?” Each time you choose to do it anyway, press this.')}</p>
    <div class="row"><button id="d-win" class="btn-lg">💪 ${L('Aku menang lawan malas','I beat the laziness')} · <b>${d.win||0}</b></button><button id="d-winm" aria-label="${L('Tolak satu','Minus one')}" style="flex:none">−1</button></div></div>
-  <div class="card"><h3>🌙 ${L('Malam: muhasabah','Night: self-review')}</h3>
+  <div class="card${isT&&ph==='pm'?' nowc':''}"><h3>🌙 ${L('Malam: muhasabah','Night: self-review')}${isT&&ph==='pm'?nowb():''}${tm(d.tp)}</h3>
    <p class="q">“${L('Aku buat ke tak? Apa satu benda aku nak betulkan esok?','Did I do it? What one thing will I fix tomorrow?')}”</p>
    <label>${L('Fokus hari ni','Today’s focus')}${f?`: <b style="color:#fff">${esc(name(f))}</b>`:''}${d.act?` · ${esc(d.act)}`:''}</label>
    <div class="seg">${[['y','✅',L('Buat','Done')],['h','🟡',L('Separuh','Half')],['n','❌',L('Tak','Not done')]].map(([v,i,t])=>`<button data-fd="${v}" class="${d.fd===v?'on':''}">${i} ${t}</button>`).join('')}</div>
@@ -1261,8 +1278,8 @@ function dWeek(){const ws=curW(),days=[...Array(7)].map((_,i)=>addD(ws,i)),w=wk(
   <div class="card"><h3>📈 ${L('Pattern 7 hari','7-day pattern')}</h3><div class="heat">${g}</div>
    <p class="note" style="margin-top:10px">${L('Lagi terang = lagi banyak checklist aspek tu siap. Kosong = tak buat atau belum isi.','Brighter = more of that aspect’s checklist done. Empty = not done or not filled in.')}</p>
    ${weak?`<p class="warn">⚠️ ${L('Paling lemah minggu ni','Weakest this week')}: <b style="color:${COL[weak[0]]}">${esc(aspName(weak[0],1))}</b> (${Math.round(weak[1]*100)}%). ${L('Cari punca dia. Kadang masalah sebenar kat aspek lain, contoh tidur.','Look for the root cause. Sometimes the real problem is in another aspect, like sleep.')}</p>`:''}</div>
-  <div class="card"><h3>📝 ${L('Hari-hari minggu ni','Days of this week')}</h3>${days.map(k=>{const d=S.log[k],f=d?.focus&&find(d.focus)[0];return `<button class="dayrow" data-gd="${k}"${k>T0?' disabled':''}><b>${DS[pd(k).getDay()]} ${pd(k).getDate()}</b><span>${f?esc(name(f)):'–'}${d?.act?' · '+esc(d.act):''}</span><em>${d?.fd?{y:'✅',h:'🟡',n:'❌'}[d.fd]:''}${d?.mood?MO[d.mood-1]:''}</em></button>`}).join('')}</div>
-  <div class="card"><h3>🪞 ${L('Refleksi minggu','Weekly reflection')}</h3>
+  <div class="card"><h3>📝 ${L('Hari-hari minggu ni','Days of this week')}</h3>${days.map(k=>{const d=S.log[k],f=d?.focus&&find(d.focus)[0];return `<button class="dayrow" data-gd="${k}"${k>T0?' disabled':''}><b>${DS[pd(k).getDay()]} ${pd(k).getDate()}</b><span>${f?esc(name(f)):'–'}${d?.act?' · '+esc(d.act):''}</span><em>${d?.fd?{y:'✅',h:'🟡',n:'❌'}[d.fd]:''}${d?.mood?MO[d.mood-1]:''}${d?.tp?`<span class="tm">${fmtT(d.tp)}</span>`:''}</em></button>`}).join('')}</div>
+  <div class="card"><h3>🪞 ${L('Refleksi minggu','Weekly reflection')}${tm(w.t,1)}</h3>
    ${[['good',L('Apa yang jalan minggu ni?','What worked this week?')],['bad',L('Apa yang tak jalan?','What didn’t work?')],['change',L('Apa satu benda nak ubah minggu depan?','What one thing will you change next week?')]].map(([k,t])=>`<label for="wr-${k}">${t}</label><textarea id="wr-${k}" data-wr="${k}" rows="2">${esc(w[k]||'')}</textarea>`).join('')}
    <label>${L('Fokus minggu depan','Next week’s focus')}</label>${aspBtns(nx.focus,'data-wfn')}</div>
   </div>`;
@@ -1286,7 +1303,7 @@ function dMonth(){const m=curM(),M=mon(m),P=S.months[addM(m,-1)],T0=today(),isCu
   const cal=[0,1,2,3,4,5,6].map(i=>`<span class="hd">${DS[(i+1)%7]}</span>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7)+days.map((k,i)=>{const v=pct(k),on=k<=T0&&S.log[k]&&v!=null;
     return `<button class="cd${k===T0?' now':''}" data-gd="${k}"${k>T0?' disabled':''} style="${on?mix('#ffd59a',v)+(v>.6?';color:#0b0f1a':''):''}">${i+1}</button>`}).join('');
   h+=`<div class="cols">
-  <div class="card"><h3>📊 ${L('Markah 5 aspek utama (0–10)','Score the 5 main aspects (0–10)')}</h3>
+  <div class="card"><h3>📊 ${L('Markah 5 aspek utama (0–10)','Score the 5 main aspects (0–10)')}${tm(M.t,1)}</h3>
    <p class="note">${L('Jujur. Ni bukan nilai diri kau, cuma peta. Markah ni pun masuk kat kotak aspek dalam carta.','Be honest. This is not your worth, just a map. These scores also go onto the aspect boxes in the chart.')}</p>
    ${ASP.map((e,i)=>`<label for="ms${i}"><i class="dot" style="background:${COL[e]}"></i> ${esc(aspName(e,1))}: <b data-msv="${e}" style="color:#fff">${M.sc[e]??L('belum','not yet')}</b>${P?.sc?.[e]!=null?` <span>(${L('bulan lepas','last month')}: ${P.sc[e]})</span>`:''}</label><input type="range" id="ms${i}" min="0" max="10" step="1" data-ms="${e}" value="${M.sc[e]??5}" style="accent-color:${COL[e]};height:36px">`).join('')}</div>
   <div class="card"><h3>🕸️ ${L('Bulan ni lawan bulan lepas','This month vs last month')}</h3>${radar(M.sc,P?.sc)}</div>
@@ -1378,30 +1395,39 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(b.id==='d-hed'){hEdit=!hEdit;dash();return}
   if(b.id==='d-open'){const f=day(k).focus;if(f&&find(f)[0])goNode(f);return}
   push();
-  if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else d.chk[D.h]=1}
+  if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else d.chk[D.h]=Date.now()}
   if(D.hd)S.habits=S.habits.filter(x=>x.id!==D.hd);
   if(b.id==='d-hadd')S.habits.push({id:'h'+Date.now().toString(36),t:'Benda baru',en:'New item',a:'Spiritual'});
-  if(b.id==='d-win'){const d=day(k,true);d.win=(d.win||0)+1}
+  if(b.id==='d-win'){const d=day(k,true);d.win=(d.win||0)+1;d.tw=Date.now()}
   if(b.id==='d-winm'){const d=day(k,true);d.win=Math.max(0,(d.win||0)-1)}
-  if(D.fd){const d=day(k,true);if(d.fd===D.fd)delete d.fd;else d.fd=D.fd}
-  if(D.mood){const d=day(k,true);if(d.mood===+D.mood)delete d.mood;else d.mood=+D.mood}
-  if(D.wf){const w=wk(curW(),true);if(w.focus===D.wf)delete w.focus;else w.focus=D.wf}
+  if(D.fd){const d=day(k,true);d.tp=Date.now();if(d.fd===D.fd)delete d.fd;else d.fd=D.fd}
+  if(D.mood){const d=day(k,true);d.tp=Date.now();if(d.mood===+D.mood)delete d.mood;else d.mood=+D.mood}
+  if(D.wf){const w=wk(curW(),true);w.t=Date.now();if(w.focus===D.wf)delete w.focus;else w.focus=D.wf}
   if(D.wfn){const w=wk(addD(curW(),7),true);if(w.focus===D.wfn)delete w.focus;else w.focus=D.wfn}
   if(b.id==='dg-hide')S.seenGuide=true;
   save();dash();if(b.id==='d-hadd'){const i=dw.querySelectorAll('[data-hn]');i[i.length-1]?.select()}});
 dw.addEventListener('input',ev=>{const t=ev.target,D=t.dataset,k=curD();
-  if(t.id==='d-a')day(k,true).act=t.value;
-  if(t.id==='d-n')day(k,true).note=t.value;
+  if(t.id==='d-a'){const d=day(k,true);d.act=t.value;d.ta=Date.now()}
+  if(t.id==='d-n'){const d=day(k,true);d.note=t.value;d.tp=Date.now()}
   if(D.hn){const x=S.habits.find(x=>x.id===D.hn);if(x){if(lang==='en')x.en=t.value;else x.t=t.value}}
-  if(D.wr)wk(curW(),true)[D.wr]=t.value;
-  if(D.mt)mon(curM(),true)[D.mt]=t.value;
-  if(D.ms){const v=+t.value;mon(curM(),true).sc[D.ms]=v;const n=aspNode(D.ms);if(n)n.s=v;const l=dw.querySelector(`[data-msv="${D.ms}"]`);if(l)l.textContent=v}
+  if(D.wr){const w=wk(curW(),true);w[D.wr]=t.value;w.t=Date.now()}
+  if(D.mt){const o=mon(curM(),true);o[D.mt]=t.value;o.t=Date.now()}
+  if(D.ms){const v=+t.value,o=mon(curM(),true);o.sc[D.ms]=v;o.t=Date.now();const n=aspNode(D.ms);if(n)n.s=v;const l=dw.querySelector(`[data-msv="${D.ms}"]`);if(l)l.textContent=v}
   save()});
 dw.addEventListener('change',ev=>{const t=ev.target,D=t.dataset;
-  if(t.id==='d-f'){push();const d=day(curD(),true);if(t.value)d.focus=t.value;else delete d.focus;save();dash()}
+  if(t.id==='d-f'){push();const d=day(curD(),true);d.ta=Date.now();if(t.value)d.focus=t.value;else delete d.focus;save();dash()}
   if(D.ha){push();const x=S.habits.find(x=>x.id===D.ha);if(x)x.a=t.value;save();dash()}
   if(D.ms)dash()});
 
+// ---- clock
+let lastPh=phase(),lastDay=today();
+function tick(){const d=new Date(),h=d.getHours(),h12=h%12||12;
+  $('clk-t').innerHTML=`${h12}:${pad(d.getMinutes())}<small>:${pad(d.getSeconds())} ${L(h<12?'PG':h<19?'PTG':'MLM',h<12?'AM':'PM')}</small>`;
+  $('clk-d').innerHTML=`${L(DAYB,DAYE)[d.getDay()]}, ${fmtS(dk(d))} · <i>${L(...PH[phase()])}</i>`;
+  $('clk-u').textContent=S.updated?`${L('Update terakhir','Last update')}: ${rel(S.updated)}`:L('Belum ada update','No updates yet');
+  const ph=phase(),t=today();
+  if((ph!==lastPh||t!==lastDay)&&$('dash').classList.contains('show')&&!document.activeElement?.matches('input,textarea,select'))dash();
+  lastPh=ph;lastDay=t}
 // ---- views & data
 function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id===v));document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   try{localStorage.setItem('amelio.view',v)}catch(e){}
@@ -1422,7 +1448,8 @@ $('d-reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('d-msg').
 document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key==='z'&&!ev.target.matches('input,textarea')){ev.preventDefault();$('b-undo').click()}
   if(ev.key==='Escape'&&sel&&!dlg.open){sel=null;ed.classList.remove('open');draw()}});
 
-$('b-lang').onclick=()=>{lang=lang==='en'?'bm':'en';try{localStorage.setItem('amelio.lang',lang)}catch(e){}i18n();refresh()};
+$('b-lang').onclick=()=>{lang=lang==='en'?'bm':'en';try{localStorage.setItem('amelio.lang',lang)}catch(e){}i18n();refresh();tick()};
+tick();setInterval(tick,1000);
 i18n();focusBar();draw();show((()=>{try{return localStorage.getItem('amelio.view')}catch(e){}})()||'dash');
 document.fonts?.ready?.then(()=>{FC.clear();if(mode==='pic')draw()});
 const ro=new ResizeObserver(()=>{if(!fitted&&vp.clientWidth)fit()});ro.observe(vp);
