@@ -1254,7 +1254,7 @@ function parse(src){
   return root;
 }
 function withE(t){const en=parse(SRC_EN);(function z(a,b){a.e=b.t;a.c.forEach((k,i)=>b.c[i]&&z(k,b.c[i]))})(t,en);t.t='Carta Amelioration';let k=-1;walk(t,n=>{if(k>=0)n.b=k;k++});return t}
-const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Phone tidur luar bilik','Phone sleeps outside the bedroom','Action & Quitting','23:20','h6'],['Tidur sebelum 12 malam','Sleep before midnight','Physical','23:30','h4']];
+const HABITS=[['Solat Subuh','Fajr prayer','Spiritual','06:00','p1'],['Quran atau zikir pagi','Quran or morning dhikr','Spiritual','06:15','h1'],['Gerak badan 20 minit','Move your body for 20 minutes','Physical','06:40','h3'],['Solat Zohor','Dhuhr prayer','Spiritual','13:15','p2'],['Solat Asar','Asr prayer','Spiritual','16:40','p3'],['Buat baik atau contact family','Do good or contact family','Social','18:00','h5'],['Solat Maghrib','Maghrib prayer','Spiritual','19:15','p4'],['Solat Isyak','Isha prayer','Spiritual','20:30','p5'],['Belajar atau baca 15 minit','Learn or read for 15 minutes','Mental','21:00','h2'],['Phone tidur luar bilik','Phone sleeps outside the bedroom','Action & Quitting','01:15','h6'],['Tidur sebelum 2 pagi','Sleep before 2am','Physical','01:30','h4']];
 const HABITS2=[['Post content TikTok sofa','Post TikTok sofa content','Social','10:00','w1'],['Semak plan trading sebelum masuk','Check trading plan before entering','Mental','19:45','t1'],['Stop trade, tulis journal & rekod P&L','Stop trading, journal & record P&L','Action & Quitting','23:15','t2']];
 HABITS.push(...HABITS2);
 const PERSONAL=[
@@ -1275,7 +1275,7 @@ function addPersonal(t){const pks=new Set();walk(t,n=>{if(n.pk)pks.add(n.pk)});
   for(const P of PERSONAL){if(pks.has(P.pk))continue;let par=null;walk(t,n=>{if(!par&&n.e===P.under)par=n});if(par){par.c.push(mk(P));par.o=true}}
   return t}
 const freshHab=()=>HABITS.map(([t,en,a,at,id])=>({id,t,en,a,at}));
-const fresh=()=>({v:10,misi:{},habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
+const fresh=()=>({v:11,misi:{},habits:freshHab(),work:{s:'08:00',e:'17:00'},log:{},weeks:{},months:{},tree:addPersonal(withE(parse(SRC))),rules:JSON.parse(JSON.stringify(RULES)),about:ABOUT,legend:LEGEND,rulesEn:JSON.parse(JSON.stringify(RULES_EN)),aboutEn:ABOUT_EN,legendEn:LEGEND_EN});
 const KEY='amelioration.v1';
 let S;const save0=()=>{try{localStorage.setItem('amelioration.v1',JSON.stringify(S))}catch(e){}};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -1303,6 +1303,7 @@ if(S.v===9){S.habits=(S.habits||[]).filter(h=>!(h.id==='w2'&&/customer/i.test(h.
     const i=n.c.findIndex(k=>k.en==='Getting customers (discipline)'||k.t==='Dapat customer (disiplin)');
     if(i>=0){const k=n.c[i];if(k.acts?.length)n.acts=[...(n.acts||[]),...k.acts];n.c.splice(i,1,...k.c)}});
   S.v=10;save0();}
+if(S.v===10){for(const h of S.habits||[]){if(h.id==='h4'&&/sebelum 12 malam/i.test(h.t)){h.t='Tidur sebelum 2 pagi';h.en='Sleep before 2am';h.at='01:30'}if(h.id==='h6'&&h.at==='23:20')h.at='01:15'}S.v=11;save0();}
 }
 mig();
 window.claude?.hot?.snapshot?.(()=>S);
@@ -1538,7 +1539,7 @@ const aName=a=>a==='Money'?L('Duit','Money'):a==='Action & Quitting'?L('Disiplin
 const AHINT={
  'Spiritual':[['Hubungan kau dengan Allah: solat, Quran, zikir, doa, taubat.','Your bond with Allah: prayer, Quran, dhikr, dua, repentance.'],['Apa satu benda yang boleh buat kau lebih dekat dengan Allah?','What one thing would bring you closer to Allah?'],['Solat Subuh awal waktu 7 hari berturut','Pray Fajr on time 7 days in a row']],
  'Mental':[['Fikiran, ilmu dan emosi: belajar, membaca, fokus, tenang.','Mind, knowledge and emotions: learning, reading, focus, calm.'],['Apa yang kau nak faham, kuasai, atau tenangkan dalam kepala?','What do you want to understand, master or calm in your head?'],['Baca 10 muka surat buku setiap malam','Read 10 pages of a book every night']],
- 'Physical':[['Badan kau: senaman, makan, tidur, tenaga.','Your body: exercise, food, sleep, energy.'],['Apa yang badan kau paling perlukan sekarang?','What does your body need most right now?'],['Tidur sebelum 12 malam 5 hari','Sleep before midnight for 5 days']],
+ 'Physical':[['Badan kau: senaman, makan, tidur, tenaga.','Your body: exercise, food, sleep, energy.'],['Apa yang badan kau paling perlukan sekarang?','What does your body need most right now?'],['Tidur sebelum 1 pagi 5 hari','Sleep before 1am for 5 days']],
  'Social':[['Orang sekeliling: mak ayah, keluarga, kawan, buat baik.','The people around you: parents, family, friends, kindness.'],['Siapa yang patut kau hubungi, bantu, atau luangkan masa?','Who should you call, help or spend time with?'],['Call mak ayah 3 kali minggu ni','Call your parents 3 times this week']],
  'Action & Quitting':[['Buat apa yang patut, tinggal apa yang tak patut: phone, overtrade, nafsu, malas.','Do what you should, quit what you should not: phone, overtrading, lust, laziness.'],['Apa satu tabiat buruk yang paling nak kau kurangkan?','What one bad habit do you most want to cut?'],['Phone tidur luar bilik 7 malam','Phone sleeps outside the bedroom for 7 nights']],
  'Money':[['Duit kau sendiri: simpan, hutang, duit side, trading.','Your own money: savings, debt, side income, trading.'],['Apa satu langkah yang buat duit kau lebih stabil?','What one step would make your money more stable?'],['Simpan RM10 setiap hari selama 2 minggu','Save RM10 a day for 2 weeks']]};
@@ -1557,7 +1558,7 @@ function xpCalc(){const X=Object.fromEntries(AREAS.map(a=>[a,0])),hA=Object.from
     add('Action & Quitting',(d.win||0)*5+(d.fd==='y'?20:d.fd==='h'?10:0))}
   for(const q of M.sq||[])if(q.done)add(q.a,+q.xp||50);
   if(M.main)for(const s of M.main.ms||[])if(s.done)add(M.main.a||'Money',100);
-  for(const m of [M.m,...(M.past||[])])if(m){add(m.a||'Money',new Set((m.log||[]).map(x=>dk(new Date(x.ts)))).size*20);if((+m.cur||0)>=m.target)add(m.a||'Money',300)}
+  for(const m of [M.m,...(M.past||[])])if(m){add(m.a||'Money',new Set((m.log||[]).map(x=>dayOf(x.ts))).size*20);if((+m.cur||0)>=m.target)add(m.a||'Money',300)}
   for(const o of Object.values(M.big||{}))if(o.done)add('Action & Quitting',50);
   const mon={};for(const t of M.money?.tx||[]){X.Money+=t.k==='in'&&(t.c==='trading'||t.c==='side')?12:2;const ym=t.d.slice(0,7);mon[ym]=(mon[ym]||0)+(t.k==='in'?+t.amt:-t.amt)}
   const cur=ymOf(today());for(const [ym,v] of Object.entries(mon))if(ym<cur&&v>0)X.Money+=100;
@@ -1718,7 +1719,7 @@ function mHidup(){const M=MS(),ln=lifeNow(),i40=Math.max(0,40*52-ln.idx),i63=Mat
     <div><label for="mf-good">${L('Kalau aku berubah mulai minggu ni…','If I change starting this week…')}</label><textarea id="mf-good" class="good" data-mf="good" placeholder="${L('Aku seorang yang… Setiap hari aku… Aku dah capai…','I am someone who… Every day I… I have achieved…')}">${esc(M.good||'')}</textarea></div></div>`)}
   </div>`}
 // ---- AI
-const AIX=()=>{const ln=lifeNow();return `a ${ln.y}-year-old Muslim man in Malaysia. He works 8am-5pm running sofa production and making TikTok content for his company, and trades gold (XAUUSD) after Maghrib. Known weaknesses: overtrading and overleverage, lust and late-night phone use, scrolling. He feels stuck: "I'm ${ln.y} and still at the same level." He wants to level up in every area of life. IMPORTANT: never suggest missions, quests, steps or goals about his day job (sofa production, TikTok content for the company, customers or sales). Focus only on life outside that job: faith, health, family, his own money and savings, trading discipline and personal growth.`};
+const AIX=()=>{const ln=lifeNow();return `a ${ln.y}-year-old Muslim man in Malaysia. He works 8am-5pm running sofa production and making TikTok content for his company, and trades gold (XAUUSD) after Maghrib. Known weaknesses: overtrading and overleverage, lust and late-night phone use, scrolling. He usually sleeps around 1-2am and wakes for Fajr (about 6am). He feels stuck: "I'm ${ln.y} and still at the same level." He wants to level up in every area of life. IMPORTANT: never suggest missions, quests, steps or goals about his day job (sofa production, TikTok content for the company, customers or sales). Focus only on life outside that job: faith, health, family, his own money and savings, trading discipline and personal growth.`};
 const LANGX=()=>lang==='en'?'Write in English.':'Write in casual Malaysian Malay mixed with English (Manglish), using "kau" and "aku".';
 function lifeData(){const M=MS(),X=xpCalc(),t=today(),miss={};let nd=0;
   for(let i=1;i<=30;i++){const k=addD(t,-i);if(!S.log[k])continue;nd++;const c=S.log[k].chk||{};for(const h of S.habits)if(!c[h.id])miss[h.en||h.t]=(miss[h.en||h.t]||0)+1}
@@ -1812,7 +1813,7 @@ mw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(b.id==='m-edit'){medit=true;misi();$('m-t')?.focus();return}
   if(b.id==='m-del'){if(!confirm(L('Padam misi ni? Boleh undo balik.','Delete this mission? You can undo.')))return;push();delete M.m;medit=false;save();misi();return}
   if(b.id==='m-new'){push();(M.past=M.past||[]).push({...M.m,end:today()});delete M.m;save();misi();return}
-  if(b.id==='m-go'){const v=+$('m-add').value;if(!v){$('m-add').focus();return}const bx=xpCalc(),first=!(M.m.log||[]).some(x=>dk(new Date(x.ts))===today());push();
+  if(b.id==='m-go'){const v=+$('m-add').value;if(!v){$('m-add').focus();return}const bx=xpCalc(),first=!(M.m.log||[]).some(x=>dayOf(x.ts)===today());push();
     M.m.cur=Math.round(((+M.m.cur||0)+v)*100)/100;(M.m.log=M.m.log||[]).push({ts:Date.now(),v});save();if(first||M.m.cur>=M.m.target)xpToast(bx,M.m.a||'Money',(first?20:0)+(M.m.cur>=M.m.target&&(M.m.cur-v)<M.m.target?300:0)||20);misi();return}
   if(D.ml){misi.open=true;push();const x=(M.m.log||[]).find(x=>x.ts===+D.ml);if(x){M.m.cur=Math.round(((+M.m.cur||0)-x.v)*100)/100;M.m.log=M.m.log.filter(y=>y!==x)}save();misi();return}
   // side quests
@@ -1875,7 +1876,8 @@ const pad=n=>String(n).padStart(2,'0');
 const dk=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const pd=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
-const today=()=>dk(new Date());
+const DAYH=4,dayOf=ts=>dk(new Date(ts-DAYH*3600000));
+const today=()=>dayOf(Date.now());
 const wkStart=k=>addD(k,-((pd(k).getDay()+6)%7));
 const ymOf=k=>k.slice(0,7);
 const addM=(m,n)=>{const [y,mm]=m.split('-').map(Number);const d=new Date(y,mm-1+n,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
@@ -1886,7 +1888,7 @@ const fmtD=k=>{const d=pd(k);return `${L(DAYB,DAYE)[d.getDay()]}, ${d.getDate()}
 const fmtS=k=>{const d=pd(k);return `${d.getDate()} ${L(MONB,MONE)[d.getMonth()].slice(0,3)}`};
 const fmtM=m=>{const [y,mm]=m.split('-').map(Number);return `${L(MONB,MONE)[mm-1]} ${y}`};
 const fmtT=ts=>{const d=new Date(ts),h=d.getHours(),m=pad(d.getMinutes()),h12=h%12||12;return L(`${h12}:${m} ${h<12?'pagi':h<19?'ptg':'mlm'}`,`${h12}:${m} ${h<12?'am':'pm'}`)};
-const fmtDT=ts=>{const k=dk(new Date(ts)),t=today();return `${k===t?L('hari ni','today'):k===addD(t,-1)?L('semalam','yesterday'):fmtS(k)}, ${fmtT(ts)}`};
+const fmtDT=ts=>{const k=dayOf(ts),t=today();return `${k===t?L('hari ni','today'):k===addD(t,-1)?L('semalam','yesterday'):fmtS(k)}, ${fmtT(ts)}`};
 const rel=ts=>{const s=(Date.now()-ts)/1000;return s<60?L('baru tadi','just now'):s<3600?L(`${Math.floor(s/60)} minit lepas`,`${Math.floor(s/60)} min ago`):s<86400?L(`${Math.floor(s/3600)} jam lepas`,`${Math.floor(s/3600)} h ago`):fmtDT(ts)};
 const tm=(ts,full)=>ts?`<span class="tm">🕒 ${full?fmtDT(ts):fmtT(ts)}</span>`:'';
 const phase=()=>{const h=new Date().getHours();return h>=4&&h<11?'am':h>=11&&h<19?'mid':'pm'};
