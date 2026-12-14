@@ -489,13 +489,14 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
 </main>
 <dialog id="dlg">
   <h3 class="serif" style="margin-top:0" data-en="Save or load your chart">Simpan atau buka carta kau</h3>
-  <p class="note" data-en="All your changes save automatically in this browser. To move to another device, copy this text and paste it there, or pick a saved .json file.">Semua perubahan kau auto simpan dalam browser ni. Nak pindah ke device lain, copy text ni dan paste kat sana, atau pilih file .json yang dah simpan.</p>
+  <p class="note" data-en="Everything you do saves automatically to your Claude account and appears on all your devices. A full backup is also made every day. You do not need to do anything here.">Semua yang kau buat auto simpan ke akaun Claude kau dan muncul di semua device. Backup penuh pun dibuat sendiri setiap hari. Kau tak perlu buat apa-apa kat sini.</p>
   <textarea id="dt" spellcheck="false"></textarea>
   <div class="row" style="margin-top:10px">
     <button id="d-copy">Copy</button>
     <button id="d-load" data-en="Load pasted text">Buka text yang di-paste</button>
     <label style="margin:0;display:flex;align-items:center"><input type="file" id="d-file" accept=".json,application/json,text/plain" style="font-size:14px"></label>
   </div>
+  <div id="d-bk" style="margin-top:14px"></div>
   <div class="row" style="margin-top:10px">
     <button id="d-reset" class="danger" data-en="Reset to the original chart">Reset ke carta asal</button>
     <button id="d-close" data-en="Close">Tutup</button>
@@ -2174,11 +2175,11 @@ function dGuide(){const c=(t,items,ol=true)=>`<div class="card"><h3>${t}</h3><${
    'Terlepas sehari? Biasa. Jangan tinggal app. Streak putus tak apa, yang penting esok buka balik.',
    'Markah bukan nilai diri kau. Dia cuma peta, macam doktor tengok keadaan.',
    'Rasa terlalu banyak? Kurangkan checklist. 4 benda konsisten lagi baik dari 10 benda seminggu je.',
-   'Backup seminggu sekali: <b>Simpan / buka → Copy</b>, paste dalam Notes atau WhatsApp sendiri.'],[
+   'Backup automatik: app simpan satu salinan dalam akaun Claude kau setiap hari (14 hari). Nak pulihkan: <b>Simpan / buka</b> → tekan tarikh.'],[
    'Missed a day? Normal. Don’t abandon the app. A broken streak is fine; just open it again tomorrow.',
    'Scores are not your worth. They are just a map, like a doctor checking your condition.',
    'Feels like too much? Cut the checklist. 4 consistent things beat 10 things that last a week.',
-   'Back up once a week: <b>Save / load → Copy</b>, paste it into Notes or a chat with yourself.']),false)}
+   'Automatic backup: the app keeps one copy in your Claude account every day (14 days). To restore: <b>Save / load</b> → tap a date.']),false)}
   </div>
   <div class="row" style="margin-top:20px"><button class="on btn-lg" data-dt="today">${L('Mula hari ni','Start today')} →</button></div>`}
 
@@ -2257,8 +2258,20 @@ async function pushNow(){if(!DB)return;if(pushing){pushAgain=true;return}pushing
     for(let i=0;i<parts.length;i++)if(hs[i]!==lastHash[i])await DB.doc(DBU+'/c'+i).set({s:parts[i]});
     await DB.doc(DBU+'/meta').set({n:parts.length,h:hs,ts:S.updated||Date.now(),dev:syncDev});
     lastHash=hs;syncNote(L('☁️ Sync dengan akaun','☁️ Synced to account'));
+    await autoBackup(parts);
   }catch(e){syncNote(e&&e.code==='quota_exceeded'?L('⚠️ Storan akaun penuh','⚠️ Account storage full'):L('⚠️ Belum sync, data selamat dalam device ni','⚠️ Not synced yet, data is safe on this device'))}
   pushing=false;if(pushAgain){pushAgain=false;queuePush()}}
+async function autoBackup(parts){const day=today();let done='';try{done=localStorage.getItem('amelio.bk')||''}catch(e){}if(done===day)return;
+  try{const ix=await DB.doc(DBU+'/bkidx').get(),days=(ix.exists&&Array.isArray(ix.data().days)?ix.data().days:[]).filter(d=>d!==day);
+    for(let i=0;i<parts.length;i++)await DB.doc(DBU+'/bk-'+day+'-c'+i).set({s:parts[i]});
+    await DB.doc(DBU+'/bk-'+day).set({n:parts.length,ts:Date.now()});
+    days.unshift(day);const keep=days.slice(0,14),old=days.slice(14);
+    await DB.doc(DBU+'/bkidx').set({days:keep});
+    for(const d of old){const m=await DB.doc(DBU+'/bk-'+d).get();const n=m.exists?m.data().n||1:1;for(let i=0;i<n;i++)await DB.doc(DBU+'/bk-'+d+'-c'+i).delete();await DB.doc(DBU+'/bk-'+d).delete()}
+    try{localStorage.setItem('amelio.bk',day)}catch(e){}
+  }catch(e){}}
+async function listBackups(){if(!DB)return null;const ix=await DB.doc(DBU+'/bkidx').get();return ix.exists&&Array.isArray(ix.data().days)?ix.data().days:[]}
+async function readBackup(day){const m=await DB.doc(DBU+'/bk-'+day).get();if(!m.exists)throw new Error('none');const parts=[];for(let i=0;i<(m.data().n||1);i++){const c=await DB.doc(DBU+'/bk-'+day+'-c'+i).get();if(!c.exists)throw new Error('part');parts.push(String(c.data().s||''))}return parts.join('')}
 async function pullRemote(meta){const parts=[];
   for(let i=0;i<meta.n;i++){const s=await DB.doc(DBU+'/c'+i).get();if(!s.exists)throw new Error('missing part');parts.push(String(s.data().s||''))}
   const hs=parts.map(hashS);if(meta.h&&hs.join()!==meta.h.join())throw new Error('torn');lastHash=hs;return JSON.parse(parts.join(''))}
@@ -2299,7 +2312,14 @@ async function initSync(){const c=window.claude;if(!c||typeof c.use!=='function'
 setTimeout(initSync,0);
 $('b-undo').onclick=()=>{const h=hist.pop();if(!h)return;S=JSON.parse(h);if(sel&&!find(sel)[0])sel=null;if(!find(focusId)[0])focusId='root';save();refresh()};
 const dlg=$('dlg');
-$('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal()};
+$('b-data').onclick=()=>{$('dt').value=JSON.stringify(S);$('d-msg').textContent='';dlg.showModal();showBk()};
+async function showBk(){const box=$('d-bk');if(!DB){box.innerHTML=`<p class="note">${L('Backup automatik dalam akaun Claude: tak tersedia di sini.','Automatic backups in your Claude account: not available here.')}</p>`;return}
+  box.innerHTML=`<p class="note">${L('Memuatkan backup…','Loading backups…')}</p>`;
+  try{const days=await listBackups();
+    box.innerHTML=`<label>🛟 ${L('Backup automatik (sehari sekali, 14 hari terakhir)','Automatic backups (once a day, last 14 days)')}</label>`+(days.length?`<div class="row" style="flex-wrap:wrap;gap:6px">${days.map(d=>`<button data-bk="${esc(d)}">${esc(fmtD(d))}</button>`).join('')}</div><p class="note">${L('Tekan tarikh untuk pulihkan data hari tu. Undo boleh bawa balik.','Tap a date to restore that day. Undo can bring it back.')}</p>`:`<p class="note">${L('Belum ada backup. Backup pertama dibuat lepas perubahan seterusnya.','No backups yet. The first one is made after your next change.')}</p>`)}
+  catch(e){box.innerHTML=`<p class="note">${L('Tak dapat buka senarai backup sekarang.','Cannot load backups right now.')}</p>`}}
+$('d-bk').addEventListener('click',async ev=>{const b=ev.target.closest('[data-bk]');if(!b)return;b.disabled=true;
+  try{load(await readBackup(b.dataset.bk))}catch(e){$('d-msg').textContent=L('Backup tu tak dapat dibuka.','That backup could not be opened.')}b.disabled=false});
 $('d-close').onclick=()=>dlg.close();
 $('d-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('dt').value);$('d-msg').textContent=L('Dah copy.','Copied.')}catch(e){$('dt').select();$('d-msg').textContent=L('Select semua text dan copy.','Select all the text and copy it.')}};
 function load(txt){try{const o=JSON.parse(txt);if(!o.tree||!Array.isArray(o.tree.c))throw 0;push();S=Object.assign(fresh(),o);if(!o.v)S.v=1;mig();sel=null;focusId='root';save();refresh();fit();$('d-msg').textContent=L('Dah buka.','Loaded.')}catch(e){$('d-msg').textContent=L('Text tu bukan carta yang disimpan.','That text is not a saved chart.')}}
