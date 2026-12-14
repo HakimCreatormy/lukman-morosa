@@ -1674,7 +1674,7 @@ function mDuit(){const M=MS(),ym=mM||ymOf(today()),isCur=ym===ymOf(today()),s=mo
   if(s.main&&s.side)ins.push('🛠️ '+L(`Duit side ${Math.round(s.side/s.main*100)}% daripada gaji. Sasaran jangka panjang: 100%.`,`Side income is ${Math.round(s.side/s.main*100)}% of salary. Long-term target: 100%.`));
   const tx=[...s.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts),cs=mk==='in'?CIN():COUT();
   return `<div class="dnav"><button data-mm="-1" aria-label="${L('Bulan sebelum','Previous month')}">‹</button><b>${fmtM(ym)}</b><button data-mm="1" aria-label="${L('Bulan depan','Next month')}"${isCur?' disabled':''}>›</button>${isCur?'':`<button data-mm="0">${L('Bulan ni','This month')}</button>`}</div>
-  <div class="stat">${statBox(RM(s.in),L('Duit masuk','Money in'))}${statBox(RM(s.out),L('Duit keluar','Money out'))}${statBox(`<span class="${s.net<0?'neg':''}">${RM(s.net)}</span>`,L('Baki','Left over'))}${statBox(RM(s.sideNet),L('Duit side bersih','Net side money'))}</div>
+  <div class="stat">${statBox(RM(s.in),L('Duit masuk','Money in'))}${statBox(RM(s.out),L('Duit keluar','Money out'))}${statBox(`<i class="${s.net<0?'neg':''}" style="font-style:normal">${RM(s.net)}</i>`,L('Baki','Left over'))}${statBox(RM(s.sideNet),L('Duit side bersih','Net side money'))}</div>
   <div class="mgrid">
   ${card('✍️ '+L('Rekod duit','Log money'),`<div class="seg"><button data-mk="in" class="${mk==='in'?'on':''}">＋ ${L('Duit masuk','Money in')}</button><button data-mk="out" class="${mk==='out'?'on':''}">－ ${L('Duit keluar','Money out')}</button></div>
     <div class="mtx"><div class="rmin"><span>RM</span><input id="tx-a" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="${L('Jumlah','Amount')}"></div>
