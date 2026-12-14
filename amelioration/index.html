@@ -463,7 +463,7 @@ table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;f
 .nd{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ahint{grid-column:1/-1;margin:8px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(231,201,138,.25);background:rgba(231,201,138,.06);font-size:13px;line-height:1.55;color:var(--ink)}
 .ahint b{color:#f4dfae;font-weight:500}.ahint span{color:var(--mute)}
-.nd.fill{background:color-mix(in srgb,var(--c) 72%,#0c0d16)!important;box-shadow:0 0 0 2px var(--c),0 0 34px 2px var(--c)!important}
+.nd.fill{background:color-mix(in srgb,var(--fc,var(--c)) 72%,#0c0d16)!important;border-color:var(--fc,var(--c))!important;box-shadow:0 0 0 2px var(--fc,var(--c)),0 0 34px 2px var(--fc,var(--c))!important}
 .nd.fill span{color:#fff}
 </style>
 </head>
@@ -1327,6 +1327,7 @@ const $=id=>document.getElementById(id);
 // helpers
 function walk(n,f,p=null,d=0){f(n,p,d);n.c.forEach(k=>walk(k,f,n,d+1))}
 function find(id){let r=null,par=null;walk(S.tree,(n,p)=>{if(n.id===id){r=n;par=p}});return [r,par]}
+const fillCol=n=>{const t=path(n.id)[1];return (t&&COL[t.e])||'#9fd8ff'};
 const hasC=n=>!!((n.n&&String(n.n).trim())||n.acts?.length||typeof n.s==='number');
 function path(id){const out=[];(function go(n,a){if(n.id===id){out.push(...a,n);return true}return n.c.some(k=>go(k,[...a,n]))})(S.tree,[]);return out}
 function sec(id){const p=path(id);return p[1]?.t}
@@ -1351,7 +1352,7 @@ function drawTree(){
   for(const p of pos){const n=p.n,st=stats(n),isH=p.pn<=2,big=p.pn===0;
     const c=colOf(n,null,p.pn);mx=Math.max(mx,p.x+W);my=Math.max(my,p.y+H);
     const bd=BADGE[n.e]&&p.pn===1?`<span class="badges" title="${L('Kiri: berapa banyak A2. Kanan: berapa banyak A3.','Left: number of A2. Right: number of A3.')}">${BADGE[n.e].map(b=>`<i>${b}</i>`).join('')}</span>`:'';
-    h+=`<div class="nd${isH?' h':''}${big?' root':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}${hasC(n)?' fill':''}" tabindex="0" data-id="${n.id}" style="--w:${W}px;--h:${H}px;left:${p.x}px;top:${p.y}px;--c:${c};border-color:${c};--gl:${p.pn<=2?c:'transparent'}">
+    h+=`<div class="nd${isH?' h':''}${big?' root':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}${hasC(n)?' fill':''}" tabindex="0" data-id="${n.id}" style="--w:${W}px;--h:${H}px;left:${p.x}px;top:${p.y}px;--c:${c};border-color:${c};${hasC(n)?`--fc:${fillCol(n)};`:''}--gl:${p.pn<=2?c:'transparent'}">
       <span>${esc(name(n))}</span>${bd}${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}${n.c.length?`<b class="tg" data-t="${n.id}">${n.o?'−':'+'}</b>`:''}</div>`;
     if(n.o)for(const k of n.c){const q=m.get(k.id);if(!q)continue;const x1=p.x+W,y1=p.y+H/2,x2=q.x,y2=q.y+H/2,mid=x1+(x2-x1)/2;
       e+=`<path d="M${x1} ${y1}H${mid}V${y2}H${x2-2}" fill="none" stroke="#e7c98a" stroke-opacity=".35" stroke-width="1.1" marker-end="url(#ar)"/>`}}
@@ -1395,7 +1396,7 @@ function panels(){const R=rulesOf(),LG=(S[TX('legend')]||'').split(/\n\s*\n/).ma
    LEGB.map((b,i)=>`<div class="lb" data-fit="${i?13:22}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]+1}px;height:${b[3]+1}px"><span>${lbl[i]}</span></div>`).join('')}
 function drawPic(){const R=picRects();let h='',e='';
   for(const r of R){if(r.dup)continue;const n=r.n,st=stats(n),c=colOf(n,null,r.pn);
-    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}${hasC(n)?' fill':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;--c:${c};border-color:${c};--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
+    h+=`<div class="nd${r.pn<=1?' h':''}${sel===n.id?' sel':''}${hits.has(n.id)?' hit':''}${hasC(n)?' fill':''}" tabindex="0" data-id="${n.id}" data-fit="${Math.min(40,Math.round(r.h*.34))}" style="left:${r.x}px;top:${r.y}px;width:${r.w+1}px;height:${r.h+1}px;--c:${c};border-color:${c};${hasC(n)?`--fc:${fillCol(n)};`:''}--gl:${r.pn<=2?c:'transparent'}"><span>${esc(name(n))}</span>${n.n||n.acts?.length?'<b class="nt"></b>':''}${st.avg!=null?`<b class="sc" style="width:${st.avg*10}%"></b>`:''}</div>`;
     if(r.grp){const a=r.grp,sx=a.x+a.w/2,sy=a.y+a.h,tx=r.x+40,ty=r.y;e+=`<path d="M${sx} ${sy}C${sx} ${sy+Math.min(300,(ty-sy)/2)},${tx} ${ty-Math.min(300,(ty-sy)/2)},${tx} ${ty-3}" fill="none" stroke="#e7c98a" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 8" marker-end="url(#ar)"/>`}
     if(r.nw&&r.par){const x=r.par.x+10;e+=`<path d="M${x} ${r.par.y+r.par.h}V${r.y+r.h/2}H${r.x-2}" fill="none" stroke="#e7c98a" stroke-opacity=".45" stroke-width="2" marker-end="url(#ar)"/>`}}
   nds.innerHTML=`<div class="pn" style="left:6px;top:1686px;width:1120px;height:260px"></div><div class="pn" style="left:2886px;top:1686px;width:1100px;height:260px"></div><img class="lines" src="lines.png" alt="">`+panels()+h;lg.innerHTML=e;ln.setAttribute('width',FW);ln.setAttribute('height',R.bottom);fitAll()}
