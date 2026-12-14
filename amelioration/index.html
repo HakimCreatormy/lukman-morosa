@@ -336,7 +336,7 @@ input[type=number]:focus,input[type=date]:focus{border-color:rgba(231,201,138,.5
 .two textarea.good{border-color:rgba(231,201,138,.35);background:rgba(231,201,138,.06)}
 .mt{font-size:18px;font-weight:500;color:#fff;line-height:1.35}
 .mbig{display:flex;align-items:baseline;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
-.mbig span{font-family:"Cormorant Garamond",serif;font-size:clamp(52px,8vw,72px);line-height:.9;color:#f4dfae}
+.mbig span{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-size:clamp(52px,8vw,72px);line-height:.9;color:#f4dfae}
 .mbig small{color:var(--mute);font-size:15px}
 .mtrack{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin:6px 0 12px}
 .mtrack div{height:100%;border-radius:6px;background:linear-gradient(90deg,#c9a464,#f4dfae);box-shadow:0 0 14px -2px rgba(231,201,138,.7);max-width:100%}
@@ -349,6 +349,106 @@ input[type=number]:focus,input[type=date]:focus{border-color:rgba(231,201,138,.5
 .bwd i.now{box-shadow:0 0 0 3px rgba(231,201,138,.28)}
 .coach .aitext{font-size:15.5px;line-height:1.75;font-weight:400}
 @media(max-width:700px){#misiw .card{padding:22px 18px;border-radius:24px}.lstat{gap:6px}.lstat span{letter-spacing:.05em}}
+/* ===== Misi: life RPG ===== */
+.mtabs{margin-top:8px}
+#misiw .lead{margin-bottom:20px}
+#misiw .card{margin-bottom:18px}
+.mgrid>div>.card:last-child{margin-bottom:0}
+.mgrid .card{margin-bottom:0!important}
+.mgrid>div:not(.card){display:grid;gap:18px;align-content:start}
+.hero{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.lvl{width:118px;height:118px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(231,201,138,.5);background:radial-gradient(circle at 50% 30%,rgba(231,201,138,.2),rgba(12,13,22,.6) 70%);box-shadow:0 0 50px -12px rgba(231,201,138,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.lvl span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+#misi{font-variant-numeric:lining-nums}
+.lvl b{font-family:"Cormorant Garamond",serif;font-size:58px;font-weight:500;line-height:.95;color:#f4dfae}
+.hinfo{flex:1 1 260px}
+.rank{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;color:#fff;line-height:1.1;margin-bottom:4px}
+.xpbar{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:10px}
+.xpbar div{height:100%;border-radius:8px;background:linear-gradient(90deg,#c9a464,#f4dfae);box-shadow:0 0 14px -2px rgba(231,201,138,.7);max-width:100%}
+.xpbar.sm{height:5px;margin:0}
+.stat6{display:grid;grid-template-columns:28px minmax(0,8.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.05)}
+.stat6:first-of-type{border-top:0}
+.stat6 .si{font-size:18px}
+.stat6 .sn{font-size:14px;font-weight:400;display:flex;flex-direction:column;line-height:1.25}
+.stat6 .sn em{font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--c);font-weight:500}
+.stat6 .xpbar div{background:var(--c);box-shadow:0 0 10px -2px var(--c)}
+.stat6 .sr{text-align:right;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.weak{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(231,201,138,.06);border:1px solid rgba(231,201,138,.2)}
+.weak b{font-weight:500;color:#f4dfae;font-size:14px}
+.weak span{font-size:14px;color:rgba(243,241,236,.75);line-height:1.6}
+.weak button{align-self:flex-start;margin-top:4px}
+.xpl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:13px}
+.xpl li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:6px}
+.xpl b{color:#e7c98a;font-weight:500}
+.mqt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;line-height:1.15;color:#fff}
+.mqt.sm{font-family:Inter,sans-serif;font-style:normal;font-size:17px;font-weight:500}
+.why{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:#e7c98a;margin:8px 0}
+.mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini3 b{display:block;font-weight:400;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini3 span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.neg{color:#fca5a5!important}
+.anl{display:grid;gap:10px;margin-top:14px}
+.anl div{padding:0 0 10px 12px;border-left:2px solid var(--c);border-bottom:1px solid rgba(255,255,255,.05)}
+.anl span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.anl p{margin:4px 0 0;font-size:14.5px;line-height:1.6}
+.sq,.msr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 12px;margin-bottom:8px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);position:relative}
+.sq::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:2px;border-radius:2px;background:var(--c)}
+.sq>span,.msr>span{display:flex;flex-direction:column;font-size:15px;font-weight:400;line-height:1.35}
+.sq small,.msr small{font-size:11px;color:var(--mute);margin-top:2px}
+.sq em,.msr em{font-style:normal;font-size:12px;color:#e7c98a;white-space:nowrap}
+.sq .danger,.msr .danger{min-height:34px;width:36px;padding:0}
+.sq.ok,.msr.ok{opacity:.6}
+.sq.ok>span,.msr.ok>span{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+.sq>button:not(.qchk):not(.danger){min-height:36px}
+.sq:not(:has(.qchk)){grid-template-columns:minmax(0,1fr) auto auto}
+.od{color:#fca5a5;font-style:normal}
+.sq small i{font-style:normal}
+.qchk{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:14px;color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.22);background:transparent;flex:none}
+.qchk:hover,.qchk.on{background:linear-gradient(135deg,#f4dfae,#c9a464);color:#14110a;border-color:transparent}
+.sqf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}.sqf #sq-t{grid-column:1/-1}.sqf #sq-add{grid-column:1/-1;min-height:48px}
+.sqd{display:flex;align-items:center;gap:10px;margin:0;grid-column:1/-1;font-size:13px;color:var(--mute)}.sqd span{flex:none}.sqd input{flex:1}
+.mtx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin-top:12px}
+.mtx #tx-n{grid-column:1/-1}.mtx #tx-go{grid-column:1/-1}
+.rmin{display:flex;align-items:center;border:1px solid var(--hair);border-radius:14px;background:rgba(255,255,255,.04);padding-left:12px}
+.rmin span{color:#e7c98a;font-size:14px}
+.rmin input{border:0!important;background:none!important;font-size:20px!important}
+.share{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
+.share i{display:block;min-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mch{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;padding-top:20px}
+.mmax{position:absolute;left:0;top:0;font-size:10px;color:var(--mute)}
+.mcol{display:flex;flex-direction:column;align-items:stretch}
+.mcol>span{font-size:11px;color:var(--mute);text-align:center;margin-top:6px}
+.mcol.now>span{color:#e7c98a;font-weight:500}
+.mbars{display:flex;gap:4px;align-items:flex-end;height:150px;justify-content:center;border-bottom:1px solid rgba(255,255,255,.14)}
+.mb{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;width:min(18px,40%);height:100%;cursor:default}
+.mb i{display:block;width:100%}
+.mb i:first-child{border-radius:4px 4px 0 0}
+#vtip{position:fixed;z-index:50;white-space:pre-line;pointer-events:none;background:rgba(10,11,18,.96);border:1px solid rgba(231,201,138,.3);border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#f3f1ec;box-shadow:0 10px 30px -10px #000}
+table.mtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.mtab th,.mtab td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right}
+.mtab th:first-child,.mtab td:first-child{text-align:left}
+.mtab th{color:var(--mute);font-weight:500}
+.cbar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;font-size:13.5px}
+.cbar b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ins{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ins li{font-size:15px;line-height:1.6;font-weight:400;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.ins li:last-child{border-bottom:0}
+.txr{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.05);font-size:14px}
+.txr:first-of-type{border-top:0}
+.txr time{font-size:12px;color:var(--mute)}
+.txr span{display:flex;flex-direction:column;font-weight:400}
+.txr small{font-size:11.5px;color:var(--mute)}
+.txr b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.txr b.in{color:#86efac}
+.txr .danger{min-height:32px;width:34px;padding:0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:60;pointer-events:none;text-align:center;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,rgba(244,223,174,.97),rgba(201,164,100,.97));color:#14110a;font-size:14px;line-height:1.45;box-shadow:0 14px 40px -12px rgba(231,201,138,.8);transition:opacity .25s,transform .25s;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast b{font-weight:600}
+@media(max-width:700px){.hero{gap:18px}.lvl{width:96px;height:96px}.lvl b{font-size:46px}.rank{font-size:28px}.mtabs{grid-template-columns:repeat(2,1fr)!important}.stat6{grid-template-columns:24px minmax(0,7em) minmax(0,1fr) 2.6em;gap:8px}.cbar{grid-template-columns:minmax(0,1fr) auto}.cbar .track{grid-column:1/-1;grid-row:2}.sq,.msr{gap:10px;padding:10px}}
 </style>
 </head>
 <body>
@@ -1383,10 +1483,12 @@ function prog(){const secs=S.tree.c;const all=stats(S.tree);
   ${secs.map(s=>{const c=COL[s.e]||'#e9e9e9',st=stats(s);return `<div class="sec" style="--c:${c}"><h3>${esc(name(s))}${BADGE[s.e]?`<span class="badges">${BADGE[s.e].map(b=>`<i>${b}</i>`).join('')}</span>`:''}<span class="note" style="margin-left:auto">${st.avg!=null?st.avg.toFixed(1)+' / 10':L('belum bagi markah','not scored yet')}</span></h3>
     ${[s,...s.c].map((k,j)=>{const t=stats(k);return `<div class="pr"><b data-go="${k.id}" style="${j?'':'font-weight:600'}">${j?esc(name(k)):L('Seluruh aspek','Whole aspect')}</b><div class="track"><div style="width:${(t.avg??0)*10}%"></div></div><em>${t.avg!=null?t.avg.toFixed(1):'–'} <span style="font-size:12px">(${t.cnt}/${t.tot})</span></em></div>`}).join('')}</div>`}).join('')}`;}
 $('progw').addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)goNode(g.dataset.go)});
-// ---- misi (mission)
+// ---- misi (life RPG: quests, money, levels)
 const MS=()=>{S.misi=S.misi||{};return S.misi};
 const LIFE=63;
 const fmtN=v=>(+v||0).toLocaleString(lang==='en'?'en-US':'ms-MY',{maximumFractionDigits:2});
+const RM=v=>(v<0?'−':'')+'RM'+Math.abs(+v||0).toLocaleString(lang==='en'?'en-US':'ms-MY',{maximumFractionDigits:2});
+const mid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const dobOf=()=>MS().dob||(()=>{const d=new Date();d.setFullYear(d.getFullYear()-32);return dk(d)})();
 function lifeNow(){const b=pd(dobOf()),n=new Date();let y=n.getFullYear()-b.getFullYear();const lb=new Date(b);lb.setFullYear(b.getFullYear()+y);if(lb>n){y--;lb.setFullYear(lb.getFullYear()-1)}
   const w=Math.max(0,Math.min(51,Math.floor((n-lb)/6048e5)));return {y,w,idx:y*52+w}}
@@ -1397,22 +1499,107 @@ function drawLife(){const c=$('life');if(!c||!c.clientWidth)return;const W=c.cli
     for(let w=0;w<cols;w++){const i=y*52+w;x.beginPath();x.arc(lab+w*cell+cell/2,cy,i===idx?r*1.35:r,0,7);
       if(i===idx){x.fillStyle='#fff';x.shadowColor='#e7c98a';x.shadowBlur=12;x.fill();x.shadowBlur=0}
       else{x.fillStyle=i<idx?'rgba(231,201,138,.55)':y===40?'rgba(231,201,138,.25)':'rgba(255,255,255,.09)';x.fill()}}}}
-let medit=false;
+let medit=false,mainEdit=false,mM=null,mk='out',sqA=null,mtab=(()=>{try{return localStorage.getItem('amelio.mtab')||'ring'}catch(e){return 'ring'}})();
+const AREAS=['Spiritual','Mental','Physical','Social','Action & Quitting','Money'];
+const AICON={Spiritual:'🕌',Mental:'🧠',Physical:'💪',Social:'🤝','Action & Quitting':'⚔️',Money:'💰'};
+const aCol=a=>a==='Money'?'#e7c98a':COL[a]||'#e7c98a';
+const aName=a=>a==='Money'?L('Duit','Money'):a==='Action & Quitting'?L('Disiplin','Discipline'):aspName(a,true);
+const aOpts=sel=>AREAS.map(a=>`<option value="${esc(a)}"${a===sel?' selected':''}>${AICON[a]} ${esc(aName(a))}</option>`).join('');
+const CIN=()=>[['gaji','💼',L('Gaji (main)','Salary (main)')],['trading','📈',L('Trading (withdraw)','Trading (withdrawal)')],['side','🛠️',L('Side income','Side income')],['lain','🎁',L('Lain-lain','Other')]];
+const COUT=()=>[['wajib','🏠',L('Wajib (rumah, kereta, bil)','Fixed (home, car, bills)')],['makan','🍛',L('Makan & minum','Food & drink')],['hutang','💳',L('Hutang & ansuran','Debt & instalments')],['keluarga','👨‍👩‍👧',L('Keluarga & mak ayah','Family & parents')],['sedekah','🤲',L('Sedekah & zakat','Charity & zakat')],['simpan','🏦',L('Simpan & labur','Savings & investing')],['tdep','📉',L('Deposit trading','Trading deposit')],['nak','🛍️',L('Kehendak (shopping, hiburan)','Wants (shopping, fun)')],['lain','📦',L('Lain-lain','Other')]];
+const catOf=(k,c)=>(k==='in'?CIN():COUT()).find(x=>x[0]===c)||['lain','📦',c];
+const C_MAIN='#b8913f',C_SIDE='#1f9e8f',C_OUT='#7a87ec';
+// XP & levels: computed from what you have done, so undo and edits stay honest
+const topA=id=>path(id)[1]?.e;
+const sumX=X=>Object.values(X).reduce((a,b)=>a+b,0);
+function xpCalc(){const X=Object.fromEntries(AREAS.map(a=>[a,0])),hA=Object.fromEntries(S.habits.map(h=>[h.id,h.a])),M=MS(),add=(a,v)=>{X[X[a]!=null?a:'Action & Quitting']+=v};
+  for(const d of Object.values(S.log||{})){for(const id of Object.keys(d.chk||{}))if(hA[id])add(hA[id],10);
+    for(const x of d.acts||[]){const a=topA(x.id);if(a)add(a,5)}
+    add('Action & Quitting',(d.win||0)*5+(d.fd==='y'?20:d.fd==='h'?10:0))}
+  for(const q of M.sq||[])if(q.done)add(q.a,+q.xp||50);
+  if(M.main)for(const s of M.main.ms||[])if(s.done)add(M.main.a||'Money',100);
+  for(const m of [M.m,...(M.past||[])])if(m){add(m.a||'Money',new Set((m.log||[]).map(x=>dk(new Date(x.ts)))).size*20);if((+m.cur||0)>=m.target)add(m.a||'Money',300)}
+  for(const o of Object.values(M.big||{}))if(o.done)add('Action & Quitting',50);
+  const mon={};for(const t of M.money?.tx||[]){X.Money+=t.k==='in'&&(t.c==='trading'||t.c==='side')?12:2;const ym=t.d.slice(0,7);mon[ym]=(mon[ym]||0)+(t.k==='in'?+t.amt:-t.amt)}
+  const cur=ymOf(today());for(const [ym,v] of Object.entries(mon))if(ym<cur&&v>0)X.Money+=100;
+  return X}
+const lvOf=(xp,b)=>{const l=Math.floor(Math.sqrt(Math.max(0,xp)/b))+1,lo=b*(l-1)**2,hi=b*l*l;return {l,p:(xp-lo)/(hi-lo),need:hi-xp,xp}};
+const RANKS=[[35,'Legenda','Legend'],[20,'Pahlawan','Warrior'],[10,'Pejuang','Fighter'],[5,'Pengembara','Explorer'],[1,'Pemula','Beginner']];
+const rankOf=l=>{const r=RANKS.find(r=>l>=r[0]);return L(r[1],r[2])};
+function rate30(a){const ks=Object.keys(S.log||{}).sort();if(!ks.length)return null;const t=today();let k=ks[0]>addD(t,-29)?ks[0]:addD(t,-29),n=0,s=0;
+  while(k<=t){const p=pct(k,a);if(p!=null){s+=p;n++}k=addD(k,1)}return n?s/n:null}
+function monSum(ym){const tx=(MS().money?.tx||[]).filter(t=>t.d.slice(0,7)===ym);const s={in:0,out:0,main:0,side:0,tr:0,byC:{},tx};
+  for(const t of tx){const v=+t.amt||0;if(t.k==='in'){s.in+=v;if(t.c==='gaji')s.main+=v;else if(t.c!=='lain')s.side+=v;if(t.c==='trading')s.tr+=v}else{s.out+=v;s.byC[t.c]=(s.byC[t.c]||0)+v}}
+  s.tdep=s.byC.tdep||0;s.net=s.in-s.out;s.sideNet=s.side-s.tdep;s.trNet=s.tr-s.tdep;s.save=(s.byC.simpan||0)+Math.max(0,s.net);return s}
+function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.innerHTML=h;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
+function xpToast(before,a,v){const after=xpCalc(),la=lvOf(after[a],50).l,ta=lvOf(sumX(after),150).l;
+  toast(`<b>+${v} XP</b> · ${AICON[a]||''} ${esc(aName(a))}${la>lvOf(before[a],50).l?`<br>⬆️ LEVEL UP · ${esc(aName(a))} Lv ${la}`:''}${ta>lvOf(sumX(before),150).l?`<br>🏆 ${L('Level keseluruhan','Overall level')} ${ta}`:''}`)}
 function mState(m){const d0=pd(m.start),day=Math.max(1,Math.min(90,Math.floor((Date.now()-d0)/864e5)+1)),over=Date.now()-d0>=90*864e5,cur=+m.cur||0,
   p=Math.min(1,cur/m.target),pace=day/90,diff=cur-m.target*pace,need=Math.max(0,m.target-cur)/Math.max(1,90-day+1);return {day,over,cur,p,pace,diff,need}}
-function misi(){const M=MS(),ln=lifeNow(),i40=Math.max(0,40*52-ln.idx),i63=Math.max(0,LIFE*52-ln.idx),ws=wkStart(today()),B=M.big||{},b=B[ws]||{},m=M.m,u=m?esc(m.unit||''):'';
+const card=(h,body,cls='')=>`<div class="card ${cls}"><h3>${h}</h3>${body}</div>`;
+// ---- render
+function misi(){const tabs=[['ring','🧭',L('Ringkasan','Overview')],['quest','⚔️','Quest'],['duit','💰',L('Duit','Money')],['hidup','⏳',L('Hidup','Life')]];
+  if(!tabs.some(t=>t[0]===mtab))mtab='ring';
+  $('misiw').innerHTML=`<h2>${L('Misi hidup','Life mission')}</h2>
+  <div class="tabs mtabs">${tabs.map(([k,i,t])=>`<button data-mt="${k}" class="${mtab===k?'on':''}">${i} ${t}</button>`).join('')}</div>
+  ${({ring:mRing,quest:mQuest,duit:mDuit,hidup:mHidup})[mtab]()}`;
+  if(mtab==='hidup')drawLife()}
+function mRing(){const X=xpCalc(),T=lvOf(sumX(X),150),M=MS(),ln=lifeNow(),ms=monSum(ymOf(today())),act=(M.sq||[]).filter(q=>!q.done),mq=M.main,m=M.m;
+  const rows=AREAS.map(a=>({a,v:lvOf(X[a],50),r:a==='Money'?(ms.in?Math.max(0,ms.save)/ms.in:null):rate30(a)}));
+  const weak=rows.filter(x=>x.r!=null).sort((p,q)=>p.r-q.r)[0],an=M.ana;
+  const mqDone=mq?(mq.ms||[]).filter(s=>s.done).length:0,mqTot=mq?(mq.ms||[]).length:0,st=m&&mState(m);
+  return `<div class="card hero"><div class="lvl"><span>Level</span><b>${T.l}</b></div>
+    <div class="hinfo"><div class="rank">${rankOf(T.l)}</div><div class="note">${fmtN(T.xp)} XP · ${L(`${fmtN(T.need)} XP lagi ke Level ${T.l+1}`,`${fmtN(T.need)} XP to Level ${T.l+1}`)}</div>
+    <div class="xpbar"><div style="width:${T.p*100}%"></div></div>
+    <div class="note" style="margin-top:10px">🔥 ${L(`Streak ${streak()} hari`,`${streak()}-day streak`)} · ${L(`Umur ${ln.y}`,`Age ${ln.y}`)} · ${L(`${act.length} side quest aktif`,`${act.length} active side quests`)}</div></div></div>
+  <div class="mgrid">
+  ${card('📊 '+L('Stat hidup','Life stats'),`${rows.map(({a,v,r})=>`<div class="stat6" style="--c:${aCol(a)}"><span class="si">${AICON[a]}</span><span class="sn">${esc(aName(a))}<em>Lv ${v.l}</em></span><div class="xpbar sm"><div style="width:${v.p*100}%"></div></div><span class="sr">${r==null?'–':Math.round(r*100)+'%'}</span></div>`).join('')}
+    <p class="note" style="margin-top:10px">${L('Bar = XP ke level seterusnya. % = checklist siap 30 hari lepas. Untuk Duit, % = kadar simpanan bulan ni.','Bar = XP to the next level. % = checklist done in the last 30 days. For Money, % = this month\'s savings rate.')}</p>
+    ${weak?`<div class="weak"><b>${L('Paling lemah sekarang','Weakest right now')}: ${AICON[weak.a]} ${esc(aName(weak.a))} · ${Math.round(weak.r*100)}%</b><span>${L('Ambil satu side quest untuk bahagian ni minggu ni.','Take one side quest for this area this week.')}</span><button data-sqa="${esc(weak.a)}">+ Side quest ${esc(aName(weak.a))}</button></div>`:''}
+    <details class="other" style="margin-top:12px"><summary>${L('Macam mana nak dapat XP?','How do I earn XP?')}</summary><ul class="xpl">
+      <li>✓ ${L('Checklist harian','Daily checklist')} <b>+10</b></li><li>✍️ ${L('Log aktiviti','Activity log')} <b>+5</b></li><li>💪 ${L('Menang lawan malas','Beat laziness')} <b>+5</b></li><li>🎯 ${L('Buat tindakan fokus hari ni','Do today\'s focus action')} <b>+20</b></li>
+      <li>🗡️ Side quest <b>+25 / 50 / 100</b></li><li>👑 ${L('Satu langkah main quest','One main quest step')} <b>+100</b></li><li>📅 ${L('Update misi 90 hari (sehari)','Update 90-day mission (per day)')} <b>+20</b></li><li>🏆 ${L('Misi 90 hari berjaya','90-day mission complete')} <b>+300</b></li>
+      <li>🪨 ${L('Langkah besar minggu','Weekly big move')} <b>+50</b></li><li>💰 ${L('Rekod duit / duit side masuk','Log money / side income in')} <b>+2 / +12</b></li><li>🏦 ${L('Bulan tutup dengan baki positif','Month closed with a positive balance')} <b>+100</b></li></ul></details>`)}
+  <div>
+    ${card('👑 Main quest',mq?`<div class="mqt sm">${esc(mq.t)}</div><div class="xpbar sm" style="margin:10px 0 6px"><div style="width:${mqTot?mqDone/mqTot*100:0}%"></div></div><p class="note">${L(`${mqDone} / ${mqTot} langkah siap`,`${mqDone} / ${mqTot} steps done`)}${mq.by?` · ${L('tinggal','')} ${fmtN(Math.max(0,Math.ceil((pd(mq.by)-new Date())/864e5)))} ${L('hari','days left')}`:''}</p>`:`<p class="note">${L('Belum ada. Main quest = matlamat besar 1–3 tahun yang semua benda lain kena sokong.','Not set yet. The main quest is the big 1–3 year goal everything else should serve.')}</p><div class="row" style="margin-top:10px"><button data-mt="quest" class="on">${L('Tetapkan main quest','Set your main quest')}</button></div>`)}
+    ${card('🎯 '+L('Misi 90 hari','90-day mission'),m?`<div class="mqt sm">${esc(m.t)}</div><div class="mtrack" style="margin-top:12px"><div style="width:${st.p*100}%"></div><i style="left:${st.pace*100}%"></i></div><p class="note">${fmtN(st.cur)} / ${fmtN(m.target)} ${esc(m.unit||'')} · ${L('Hari','Day')} ${st.day}/90 · ${st.diff>=0?L('ikut jadual ✅','on pace ✅'):L('belakang jadual ⚠️','behind pace ⚠️')}</p>`:`<p class="note">${L('Belum ada misi 90 hari.','No 90-day mission yet.')}</p><div class="row" style="margin-top:10px"><button data-mt="quest">${L('Mula misi','Start a mission')}</button></div>`)}
+    ${card('💰 '+L('Duit bulan ni','Money this month'),ms.tx.length?`<div class="mini3"><div><b>${RM(ms.in)}</b><span>${L('Masuk','In')}</span></div><div><b>${RM(ms.out)}</b><span>${L('Keluar','Out')}</span></div><div><b class="${ms.net<0?'neg':''}">${RM(ms.net)}</b><span>${L('Baki','Left')}</span></div></div><p class="note" style="margin-top:8px">${L('Duit side bersih','Net side money')}: ${RM(ms.sideNet)}</p>`:`<p class="note">${L('Belum rekod duit bulan ni.','No money logged this month.')}</p><div class="row" style="margin-top:10px"><button data-mt="duit">${L('Rekod duit','Log money')}</button></div>`)}
+  </div></div>
+  ${SAMPLE?card('🧠 '+L('Analisis hidup (AI)','Life analysis (AI)'),`<p class="note" style="margin-top:-6px">${L('AI baca semua: stat, quest, duit, checklist 30 hari dan dua jalan kau. Dia bagi pandangan jujur untuk setiap bahagian, apa yang paling halang kau, dan 3 side quest yang kau boleh ambil terus. Buat sebulan sekali.','The AI reads everything: stats, quests, money, 30 days of checklist and your two roads. It gives an honest view of every area, what holds you back most, and 3 side quests you can take on the spot. Do it once a month.')}</p>
+    <div class="row" style="margin:12px 0"><button id="an-go" class="on btn-lg">${L('Analisis hidup aku','Analyse my life')}</button></div><div id="an-out">${an?renderAna(an):''}</div>`,'coach'):''}`}
+function renderAna(an){const r=an.r||{},M=MS();return `<div class="aitext">${esc(r.summary||'')}</div>
+  ${r.bottleneck?`<div class="weak" style="margin-top:14px"><b>🚧 ${L('Penghalang utama','Main bottleneck')}</b><span>${esc(r.bottleneck)}</span></div>`:''}
+  ${r.areas?`<div class="anl">${AREAS.filter(a=>r.areas[a]).map(a=>`<div style="--c:${aCol(a)}"><span>${AICON[a]} ${esc(aName(a))}</span><p>${esc(r.areas[a])}</p></div>`).join('')}</div>`:''}
+  ${r.main&&!M.main?`<div class="weak"><b>👑 ${L('Cadangan main quest','Suggested main quest')}</b><span>${esc(r.main.t)}${r.main.why?` · ${esc(r.main.why)}`:''}</span><button data-amq="1">${L('Jadikan main quest','Make it my main quest')}</button></div>`:''}
+  ${(r.quests||[]).length?`<p class="note" style="margin:16px 0 8px">${L('Side quest cadangan AI:','AI-suggested side quests:')}</p>${r.quests.map((q,i)=>{const have=(M.sq||[]).some(x=>x.t===q.t);return `<div class="sq" style="--c:${aCol(q.a)}"><span>${esc(q.t)}<small>${AICON[q.a]} ${esc(aName(q.a))}</small></span><em>+${q.xp} XP</em><button data-aq="${i}"${have?' disabled':''}>${have?'✓ '+L('Diambil','Taken'):L('+ Ambil','+ Take')}</button></div>`}).join('')}`:''}
+  <p class="note" style="margin-top:10px">${fmtDT(an.ts)}</p>`}
+function mQuest(){const M=MS(),mq=M.main,ws=wkStart(today()),B=M.big||{},b=B[ws]||{},m=M.m,u=m?esc(m.unit||''):'',last=(M.coach||[])[0];
+  const MQI=[L('Ada bisnes sendiri sebelum umur 35','Own a business before 35'),L('Duit side sama besar dengan gaji','Side income as big as my salary'),L('Bebas hutang','Debt-free'),L('Beli rumah sendiri','Buy my own home')];
+  const mqForm=`<label for="mq-t">${L('Apa matlamat besar kau untuk 1–3 tahun ni?','What is your big goal for the next 1–3 years?')}</label><input id="mq-t" type="text" value="${esc(mainEdit&&mq?mq.t:'')}" placeholder="${L('contoh: Ada bisnes sofa sendiri sebelum umur 35','e.g. Own a sofa business before 35')}">
+    ${mainEdit?'':`<div class="chips" style="margin-top:10px">${MQI.map((x,i)=>`<button class="chip" data-mqi="${i}">${esc(x)}</button>`).join('')}</div>`}
+    <label for="mq-w">${L('Kenapa? (ini yang buat kau bangun bila penat)','Why? (this is what gets you up when you are tired)')}</label><textarea id="mq-w" placeholder="${L('contoh: Aku nak mak ayah aku senang, aku tak nak hidup gaji ke gaji','e.g. I want my parents to be comfortable, I do not want to live paycheck to paycheck')}">${esc(mainEdit&&mq?mq.why||'':'')}</textarea>
+    <div class="mform"><div><label for="mq-by">${L('Sasaran tarikh','Target date')}</label><input id="mq-by" type="date" value="${esc(mainEdit&&mq?mq.by||'':addD(today(),365*2))}"></div><div><label for="mq-a">${L('Bahagian','Area')}</label><select id="mq-a">${aOpts(mainEdit&&mq?mq.a:'Money')}</select></div></div>
+    <div class="row" style="margin-top:14px"><button id="mq-go" class="on btn-lg">${mainEdit?L('Simpan','Save'):L('Mula main quest','Start main quest')}</button>${mainEdit?`<button id="mq-cancel" class="btn-lg">${L('Batal','Cancel')}</button>`:''}</div>`;
+  let mqHTML=mqForm;
+  if(mq&&!mainEdit){const ms=mq.ms||[],dn=ms.filter(s=>s.done).length,left=mq.by?Math.ceil((pd(mq.by)-new Date())/864e5):null;
+    mqHTML=`<div class="mqt">${esc(mq.t)}</div>${mq.why?`<p class="why">“${esc(mq.why)}”</p>`:''}
+    <p class="note">${AICON[mq.a||'Money']} ${esc(aName(mq.a||'Money'))}${mq.by?` · ${L('sasaran','target')} ${fmtD(mq.by)} · ${left>=0?L(`tinggal ${fmtN(left)} hari`,`${fmtN(left)} days left`):L('dah lepas tarikh','past the date')}`:''}</p>
+    <div class="xpbar" style="margin:14px 0 6px"><div style="width:${ms.length?dn/ms.length*100:0}%"></div></div><p class="note">${L(`${dn} / ${ms.length} langkah siap`,`${dn} / ${ms.length} steps done`)}</p>
+    <div style="margin-top:12px">${ms.map((s,i)=>`<div class="msr${s.done?' ok':''}"><button class="qchk${s.done?' on':''}" data-msd="${s.id}" aria-label="${L('Tanda siap','Mark done')}">✓</button><span><small>${L('Langkah','Step')} ${i+1}</small>${esc(s.t)}</span><em>+100 XP</em><button class="danger" data-msx="${s.id}" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')}</div>
+    <div class="actrow" style="margin-top:10px"><input id="ms-new" type="text" placeholder="${L('Tambah langkah, contoh: Siapkan 10 sofa refurbish pertama','Add a step, e.g. Finish the first 10 refurbished sofas')}"><button id="ms-add">${L('Tambah','Add')}</button></div>
+    <p class="note" style="margin-top:8px">${L('Pecahkan main quest kepada 5 hingga 10 langkah besar. Setiap langkah biasanya satu misi 90 hari.','Break the main quest into 5 to 10 big steps. Each step is usually one 90-day mission.')}</p>
+    <details class="other" style="margin-top:12px"><summary>${L('Edit main quest','Edit main quest')}</summary><div class="row" style="margin-top:8px"><button id="mq-edit">${L('Edit','Edit')}</button><button id="mq-del" class="danger">${L('Padam main quest','Delete main quest')}</button></div></details>`}
   const IDEAS=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Dapat 100 customer sofa','Get 100 sofa customers'),100,L('customer','customers')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']];
-  const form=()=>`<label for="m-t">${L('Apa satu hasil besar yang kau nak dalam 90 hari?','What one big result do you want in 90 days?')}</label>
+  const form=`<label for="m-t">${L('Apa satu hasil yang kau nak dalam 90 hari? (langkah seterusnya dalam main quest)','What one result do you want in 90 days? (the next step of your main quest)')}</label>
     <input id="m-t" type="text" value="${esc(medit&&m?m.t:'')}" placeholder="${L('contoh: Withdraw USD 900 dari trading','e.g. Withdraw USD 900 from trading')}">
     <div class="mform"><div><label for="m-tg">${L('Sasaran (nombor)','Target (number)')}</label><input id="m-tg" type="number" inputmode="decimal" min="0" value="${medit&&m?m.target:''}" placeholder="900"></div>
     <div><label for="m-u">Unit</label><input id="m-u" type="text" value="${esc(medit&&m?m.unit||'':'')}" placeholder="USD"></div></div>
+    <label for="m-a">${L('Bahagian','Area')}</label><select id="m-a">${aOpts(medit&&m?m.a||'Money':'Money')}</select>
     ${medit?'':`<p class="note" style="margin:14px 0 8px">${L('Idea dari matlamat kau:','Ideas from your goals:')}</p><div class="chips">${IDEAS.map((x,i)=>`<button class="chip" data-mi="${i}">${esc(x[0])}</button>`).join('')}</div>`}
-    <p class="note" style="margin-top:12px">${L('Pilih satu je. Hasil yang boleh dikira, bukan perasaan.','Pick just one. A result you can count, not a feeling.')}</p>
-    <div class="row" style="margin-top:12px"><button id="m-start" class="on btn-lg">${medit?L('Simpan','Save'):L('Mula misi 90 hari','Start 90-day mission')}</button>${medit?`<button id="m-cancel" class="btn-lg">${L('Batal','Cancel')}</button>`:''}</div>`;
-  let mHTML;
-  if(!m||medit)mHTML=form();
-  else{const st=mState(m);
-    mHTML=`<div class="mt">${esc(m.t)}</div><p class="note">${L('Hari','Day')} ${st.day} / 90 · ${L('tamat','ends')} ${fmtS(addD(m.start,89))}</p>
+    <div class="row" style="margin-top:14px"><button id="m-start" class="on btn-lg">${medit?L('Simpan','Save'):L('Mula misi 90 hari','Start 90-day mission')}</button>${medit?`<button id="m-cancel" class="btn-lg">${L('Batal','Cancel')}</button>`:''}</div>`;
+  let mHTML=form;
+  if(m&&!medit){const st=mState(m);
+    mHTML=`<div class="mqt sm">${esc(m.t)}</div><p class="note">${AICON[m.a||'Money']} ${esc(aName(m.a||'Money'))} · ${L('Hari','Day')} ${st.day} / 90 · ${L('tamat','ends')} ${fmtS(addD(m.start,89))}</p>
     <div class="mbig"><span>${fmtN(st.cur)}</span><small>/ ${fmtN(m.target)} ${u}</small></div>
     <div class="mtrack" title="${L('Garis putih = patut sampai mana hari ni','White line = where you should be today')}"><div style="width:${st.p*100}%"></div><i style="left:${st.pace*100}%"></i></div>
     <p class="note">${st.cur>=m.target?'🏆 '+L('Misi berjaya. Alhamdulillah.','Mission complete. Alhamdulillah.'):st.over?L('Misi dah tamat 90 hari.','The 90 days are over.'):st.diff>=0?'✅ '+L(`Depan jadual ${fmtN(st.diff)} ${u}.`,`Ahead of pace by ${fmtN(st.diff)} ${u}.`):'⚠️ '+L(`Belakang jadual ${fmtN(-st.diff)} ${u}. Kena buat ${fmtN(st.need)} ${u} sehari untuk kejar.`,`Behind pace by ${fmtN(-st.diff)} ${u}. You need ${fmtN(st.need)} ${u} a day to catch up.`)}</p>
@@ -1422,56 +1609,128 @@ function misi(){const M=MS(),ln=lifeNow(),i40=Math.max(0,40*52-ln.idx),i63=Math.
       ${(m.log||[]).slice(-10).reverse().map(x=>`<div class="actl" style="grid-template-columns:auto minmax(0,1fr) auto"><time>${fmtDT(x.ts)}</time><span>${x.v>0?'+':''}${fmtN(x.v)} ${u}</span><button class="danger" data-ml="${x.ts}" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')||`<p class="note">${L('Belum ada rekod.','No entries yet.')}</p>`}
       <div class="row" style="margin-top:10px"><button id="m-edit">${L('Edit misi','Edit mission')}</button><button id="m-del" class="danger">${L('Padam misi','Delete mission')}</button></div></details>`}
   const past=(M.past||[]).slice(-4).reverse();
+  const act=(M.sq||[]).filter(q=>!q.done).sort((p,q)=>(p.due||'9999').localeCompare(q.due||'9999')),done=(M.sq||[]).filter(q=>q.done).sort((p,q)=>q.done-p.done).slice(0,15);
+  const SQI=[['Money',L('Jual 1 barang yang tak guna','Sell 1 thing you do not use'),50],['Physical',L('Jalan 8,000 langkah 3 hari berturut','Walk 8,000 steps 3 days in a row'),50],['Spiritual',L('Subuh berjemaah kat masjid 3 kali minggu ni','Pray Fajr at the mosque 3 times this week'),100],['Social',L('Belanja mak ayah makan','Treat your parents to a meal'),50],['Mental',L('Habiskan 1 buku','Finish 1 book'),100],['Action & Quitting',L('3 hari tanpa overtrade (max 3 trade sehari)','3 days without overtrading (max 3 trades a day)'),100]];
+  misi.sqi=SQI;
   const dots=[];for(let i=7;i>=0;i--){const k=addD(ws,-7*i),o=B[k];dots.push(`<i class="${o?.done?'y':o?.t&&i?'n':''}${i?'':' now'}" title="${fmtS(k)}"></i>`)}
-  const doneN=Object.values(B).filter(x=>x.done).length,last=(M.coach||[])[0];
-  $('misiw').innerHTML=`<h2>${L('Misi hidup','Life mission')}</h2>
-  <p class="lead">${L(`Umur ${ln.y} bukan lambat. Nabi SAW terima wahyu pada umur 40. Yang tentukan hidup kau bukan umur, tapi apa kau isi dalam minggu-minggu yang tinggal.`,`${ln.y} is not late. The Prophet (peace be upon him) received revelation at 40. What decides your life is not your age but what you put into the weeks you have left.`)}</p>
+  const doneN=Object.values(B).filter(x=>x.done).length;
+  return `<p class="lead">${L('Main quest = matlamat besar 1–3 tahun. Misi 90 hari = bab sekarang dalam main quest. Side quest = misi kecil yang bagi XP dan naikkan level setiap bahagian hidup kau.','Main quest = the big 1–3 year goal. 90-day mission = the current chapter of the main quest. Side quests = small missions that give XP and level up every area of your life.')}</p>
   <div class="mgrid">
-    <div class="card life"><h3>⏳ ${L('Hidup kau dalam minggu','Your life in weeks')}</h3>
-      <div class="lstat"><div><b>${fmtN(ln.idx)}</b><span>${L('minggu dah lalu','weeks lived')}</span></div><div><b>${fmtN(i40)}</b><span>${L('minggu sebelum umur 40','weeks until 40')}</span></div><div><b>${fmtN(i63)}</b><span>${L('minggu sampai umur 63','weeks until 63')}</span></div></div>
-      <canvas id="life" role="img" aria-label="${L(`${fmtN(ln.idx)} minggu dah lalu daripada ${fmtN(LIFE*52)}`,`${fmtN(ln.idx)} of ${fmtN(LIFE*52)} weeks lived`)}"></canvas>
-      <p class="note" style="margin-top:12px">${L('Satu titik = satu minggu, satu baris = satu tahun. Titik putih = minggu ni. Baris emas = umur 40. Sampai 63, umur Nabi SAW wafat.','One dot = one week, one row = one year. White dot = this week. Gold row = age 40. Up to 63, the age the Prophet (peace be upon him) passed away.')}</p>
-      <div class="row" style="align-items:center;margin-top:10px"><label for="m-dob" style="margin:0;flex:none">${L('Tarikh lahir','Date of birth')}</label><input id="m-dob" type="date" value="${esc(M.dob||'')}" style="flex:1;max-width:220px"></div>
-      ${M.dob?'':`<p class="note">${L('Sekarang guna anggaran umur 32. Masukkan tarikh lahir supaya tepat.','Using an estimate of age 32 for now. Enter your date of birth to make it exact.')}</p>`}
-    </div>
-    <div class="card"><h3>🔀 ${L(`Dua jalan: kau umur ${ln.y+5}`,`Two roads: you at ${ln.y+5}`)}</h3>
-      <p class="note" style="margin-top:-6px">${L('Tulis jujur. Baca balik bila malas datang.','Write it honestly. Read it again when laziness shows up.')}</p>
-      <div class="two"><div><label for="mf-bad">${L('Kalau aku kekal macam ni 5 tahun lagi…','If I stay exactly like this for 5 more years…')}</label><textarea id="mf-bad" class="bad" data-mf="bad" placeholder="${L('Duit aku masih… Badan aku… Hubungan dengan Allah… Aku rasa…','My money is still… My body… My connection with Allah… I feel…')}">${esc(M.bad||'')}</textarea></div>
-      <div><label for="mf-good">${L('Kalau aku berubah mulai minggu ni…','If I change starting this week…')}</label><textarea id="mf-good" class="good" data-mf="good" placeholder="${L('Aku seorang yang… Setiap hari aku… Aku dah capai…','I am someone who… Every day I… I have achieved…')}">${esc(M.good||'')}</textarea></div></div>
-    </div>
-    <div class="card"><h3>🎯 ${L('Misi 90 hari','90-day mission')}</h3>${mHTML}
-      ${past.length?`<details class="other" style="margin-top:14px"><summary>${L('Misi lepas','Past missions')}</summary>${past.map(x=>`<div class="actl" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.t)}</span><em style="font-style:normal">${fmtN(x.cur)} / ${fmtN(x.target)} ${esc(x.unit||'')}</em></div>`).join('')}</details>`:''}
-    </div>
-    <div class="card"><h3>🪨 ${L('Satu langkah besar minggu ni','One big move this week')}</h3>
-      <p class="note" style="margin-top:-6px">${L('Satu benda yang kalau siap minggu ni, misi kau bergerak paling jauh. Bukan kerja rutin. Biasanya benda yang kau asyik tangguh.','One thing that, if done this week, moves your mission the furthest. Not routine work. Usually the thing you keep putting off.')}</p>
-      <input id="bm-t" type="text" value="${esc(b.t||'')}" placeholder="${L('contoh: Siapkan sistem follow-up customer dalam Google Sheet','e.g. Build a customer follow-up system in Google Sheets')}">
-      <div class="row" style="margin-top:10px"><button id="bm-done" class="${b.done?'on':''} btn-lg"${b.t?'':' disabled'}>${b.done?'✓ '+L('Siap minggu ni','Done this week'):L('Tanda siap','Mark done')}</button></div>
-      <div class="bwd"><span class="note">${L('8 minggu terakhir','Last 8 weeks')}</span>${dots.join('')}<span class="note" style="margin-left:auto">${L(`${doneN} siap`,`${doneN} done`)}</span></div>
-    </div>
+  ${card('👑 Main quest · '+L('jangka panjang','long term'),mqHTML)}
+  ${card('🎯 '+L('Misi 90 hari · jangka pendek','90-day mission · short term'),mHTML+(past.length?`<details class="other" style="margin-top:14px"><summary>${L('Misi lepas','Past missions')}</summary>${past.map(x=>`<div class="actl" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(x.t)}</span><em style="font-style:normal">${fmtN(x.cur)} / ${fmtN(x.target)} ${esc(x.unit||'')}</em></div>`).join('')}</details>`:''))}
+  ${card('🗡️ Side quest',`<p class="note" style="margin-top:-6px">${L('Misi kecil, 1 hari hingga 2 minggu. Siap = dapat XP untuk bahagian tu.','Small missions, 1 day to 2 weeks. Done = XP for that area.')}</p>
+    <div id="sq-list">${act.map(q=>{const od=q.due&&q.due<today();return `<div class="sq" style="--c:${aCol(q.a)}"><button class="qchk" data-sqd="${q.id}" aria-label="${L('Tanda siap','Mark done')}">✓</button><span>${esc(q.t)}<small>${AICON[q.a]||''} ${esc(aName(q.a))}${q.due?` · <i class="${od?'od':''}">${od?L('lewat · ','overdue · '):L('sebelum ','by ')}${fmtS(q.due)}</i>`:''}</small></span><em>+${q.xp} XP</em><button class="danger" data-sqx="${q.id}" aria-label="${L('Padam','Delete')}">✕</button></div>`}).join('')||`<p class="note">${L('Belum ada side quest aktif. Ambil satu.','No active side quests. Take one.')}</p>`}</div>
+    <div class="sqf"><input id="sq-t" type="text" placeholder="${L('Side quest baru…','New side quest…')}"><select id="sq-a" aria-label="${L('Bahagian','Area')}">${aOpts(sqA||'Money')}</select><select id="sq-x" aria-label="XP"><option value="25">${L('Kecil','Small')} · 25 XP</option><option value="50" selected>${L('Sederhana','Medium')} · 50 XP</option><option value="100">${L('Besar','Big')} · 100 XP</option></select><label class="sqd"><span>${L('Sebelum (pilihan)','Due (optional)')}</span><input id="sq-d" type="date"></label><button id="sq-add" class="on">${L('Tambah','Add')}</button></div>
+    <p class="note" style="margin:12px 0 8px">${L('Idea:','Ideas:')}</p><div class="chips">${SQI.map(([a,t],i)=>`<button class="chip" data-sqi="${i}"><i class="dot" style="background:${aCol(a)}"></i>${esc(t)}</button>`).join('')}</div>
+    ${done.length?`<details class="other" style="margin-top:14px"><summary>${L(`Dah siap (${(M.sq||[]).filter(q=>q.done).length})`,`Completed (${(M.sq||[]).filter(q=>q.done).length})`)}</summary>${done.map(q=>`<div class="sq ok" style="--c:${aCol(q.a)}"><button class="qchk on" data-squ="${q.id}" aria-label="${L('Batal siap','Undo')}">✓</button><span>${esc(q.t)}<small>${fmtDT(q.done)}</small></span><em>+${q.xp} XP</em></div>`).join('')}</details>`:''}`)}
+  ${card('🪨 '+L('Satu langkah besar minggu ni','One big move this week'),`<p class="note" style="margin-top:-6px">${L('Satu benda yang kalau siap minggu ni, quest kau bergerak paling jauh. Bukan kerja rutin. Biasanya benda yang kau asyik tangguh.','One thing that, if done this week, moves your quest the furthest. Not routine work. Usually the thing you keep putting off.')}</p>
+    <input id="bm-t" type="text" value="${esc(b.t||'')}" placeholder="${L('contoh: Siapkan sistem follow-up customer dalam Google Sheet','e.g. Build a customer follow-up system in Google Sheets')}">
+    <div class="row" style="margin-top:10px"><button id="bm-done" class="${b.done?'on':''} btn-lg"${b.t?'':' disabled'}>${b.done?'✓ '+L('Siap minggu ni','Done this week'):L('Tanda siap · +50 XP','Mark done · +50 XP')}</button></div>
+    <div class="bwd"><span class="note">${L('8 minggu terakhir','Last 8 weeks')}</span>${dots.join('')}<span class="note" style="margin-left:auto">${L(`${doneN} siap`,`${doneN} done`)}</span></div>`)}
   </div>
-  ${SAMPLE?`<div class="card coach"><h3>🤖 ${L('Coach jujur','Honest coach')}</h3>
-    <p class="note" style="margin-top:-6px">${L('AI baca checklist, aktiviti, misi dan dua jalan kau untuk 7 hari lepas, lepas tu cakap terus terang apa yang jalan dan apa yang bocor. Buat setiap hari Ahad.','The AI reads your checklist, activities, mission and two roads for the last 7 days, then tells you straight what is working and what is leaking. Do it every Sunday.')}</p>
+  ${SAMPLE?card('🤖 '+L('Coach mingguan','Weekly coach'),`<p class="note" style="margin-top:-6px">${L('AI baca 7 hari lepas, lepas tu cakap terus terang apa yang jalan dan apa yang bocor. Buat setiap hari Ahad.','The AI reads the last 7 days and tells you straight what is working and what is leaking. Do it every Sunday.')}</p>
     <div class="row" style="margin:12px 0"><button id="c-go" class="on btn-lg">${L('Minta review minggu ni','Get this week\'s review')}</button></div>
     <div id="c-out">${last?`<div class="aitext">${esc(last.text)}</div><p class="note" style="margin-top:8px">${fmtDT(last.ts)}</p>`:''}</div>
-    ${(M.coach||[]).length>1?`<details class="other"><summary>${L('Review lepas','Past reviews')}</summary>${M.coach.slice(1).map(x=>`<p class="note" style="margin:12px 0 4px">${fmtDT(x.ts)}</p><div class="aitext" style="font-size:14px;color:var(--mute)">${esc(x.text)}</div>`).join('')}</details>`:''}
-  </div>`:''}`;
-  drawLife()}
-function coachPrompt(){const M=MS(),t=today(),ln=lifeNow(),lines=[],miss={},acts=[];
+    ${(M.coach||[]).length>1?`<details class="other"><summary>${L('Review lepas','Past reviews')}</summary>${M.coach.slice(1).map(x=>`<p class="note" style="margin:12px 0 4px">${fmtDT(x.ts)}</p><div class="aitext" style="font-size:14px;color:var(--mute)">${esc(x.text)}</div>`).join('')}</details>`:''}`,'coach'):''}`}
+function moneyChart(ym){const ms=[];for(let i=5;i>=0;i--){const k=addM(ym,-i);ms.push([k,monSum(k)])}const mx=Math.max(1,...ms.flatMap(([,s])=>[s.in,s.out])),H=150;
+  return `<div class="legend"><span><i style="background:${C_MAIN}"></i>${L('Gaji','Salary')}</span><span><i style="background:${C_SIDE}"></i>${L('Side & lain','Side & other')}</span><span><i style="background:${C_OUT}"></i>${L('Keluar','Out')}</span></div>
+  <div class="mch" role="img" aria-label="${L('Duit masuk dan keluar, 6 bulan terakhir','Money in and out, last 6 months')}"><span class="mmax">${RM(mx)}</span>
+  ${ms.map(([k,s])=>{const lab=L(MONB,MONE)[+k.slice(5)-1].slice(0,3),hm=s.main/mx*H,hs=(s.in-s.main)/mx*H,ho=s.out/mx*H;
+    return `<div class="mcol${k===ym?' now':''}"><div class="mbars"><div class="mb" data-tip="${esc(`${fmtM(k)}\n${L('Gaji','Salary')}: ${RM(s.main)}\n${L('Side & lain','Side & other')}: ${RM(s.in-s.main)}\n${L('Jumlah masuk','Total in')}: ${RM(s.in)}`)}">${hs>0?`<i style="height:${hs}px;background:${C_SIDE}"></i>`:''}${hm>0?`<i style="height:${hm}px;background:${C_MAIN}"></i>`:''}</div><div class="mb" data-tip="${esc(`${fmtM(k)}\n${L('Keluar','Out')}: ${RM(s.out)}\n${L('Baki','Left')}: ${RM(s.net)}`)}">${ho>0?`<i style="height:${ho}px;background:${C_OUT}"></i>`:''}</div></div><span>${lab}</span></div>`}).join('')}</div>
+  <details class="other" style="margin-top:10px"><summary>${L('Lihat jadual','View table')}</summary><table class="mtab"><tr><th>${L('Bulan','Month')}</th><th>${L('Gaji','Salary')}</th><th>${L('Side & lain','Side & other')}</th><th>${L('Keluar','Out')}</th><th>${L('Baki','Left')}</th></tr>${ms.map(([k,s])=>`<tr><td>${fmtM(k)}</td><td>${RM(s.main)}</td><td>${RM(s.in-s.main)}</td><td>${RM(s.out)}</td><td>${RM(s.net)}</td></tr>`).join('')}</table></details>`}
+function mDuit(){const M=MS(),ym=mM||ymOf(today()),isCur=ym===ymOf(today()),s=monSum(ym),goal=+(M.money?.goal||0);
+  const cats=COUT().map(([c,i,n])=>[c,i,n,s.byC[c]||0]).filter(x=>x[3]>0).sort((a,b)=>b[3]-a[3]),cmx=cats[0]?.[3]||1;
+  const ins=[];
+  if(s.in){ins.push(s.net>=0?'✅ '+L(`Baki ${RM(s.net)}. Kalau sama setiap bulan, setahun ${RM(s.net*12)}.`,`${RM(s.net)} left. If every month is like this, that is ${RM(s.net*12)} a year.`):'⚠️ '+L(`Keluar lebih ${RM(-s.net)} daripada masuk.`,`You spent ${RM(-s.net)} more than came in.`));
+    {const sr=Math.round(s.save/s.in*100);ins.push(sr>=20?'🏦 '+L(`Kadar simpanan ${sr}%. Bagus, atas sasaran 20%.`,`Savings rate ${sr}%. Good, above the 20% target.`):'🏦 '+L(`Kadar simpanan ${sr}%. Cuba capai 20%.`,`Savings rate ${sr}%. Aim for 20%.`))}
+    ins.push('🤲 '+L(`Sedekah & zakat ${RM(s.byC.sedekah||0)}, ${((s.byC.sedekah||0)/s.in*100).toFixed(1)}% daripada duit masuk.`,`Charity & zakat ${RM(s.byC.sedekah||0)}, ${((s.byC.sedekah||0)/s.in*100).toFixed(1)}% of money in.`))}
+  if(s.tr||s.tdep)ins.push((s.trNet>=0?'📈 ':'📉 ')+L(`Trading bersih ${s.trNet>=0?'+':''}${RM(s.trNet)} (withdraw ${RM(s.tr)} tolak deposit ${RM(s.tdep)}).`,`Net trading ${s.trNet>=0?'+':''}${RM(s.trNet)} (withdrawn ${RM(s.tr)} minus deposited ${RM(s.tdep)}).`));
+  if(s.out&&(s.byC.nak||0)/s.out>.3)ins.push('🛍️ '+L(`Kehendak ${Math.round(s.byC.nak/s.out*100)}% daripada belanja. Cuba bawah 30%.`,`Wants are ${Math.round(s.byC.nak/s.out*100)}% of spending. Try to keep it under 30%.`));
+  if(s.main&&s.side)ins.push('🛠️ '+L(`Duit side ${Math.round(s.side/s.main*100)}% daripada gaji. Sasaran jangka panjang: 100%.`,`Side income is ${Math.round(s.side/s.main*100)}% of salary. Long-term target: 100%.`));
+  const tx=[...s.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.ts-a.ts),cs=mk==='in'?CIN():COUT();
+  return `<div class="dnav"><button data-mm="-1" aria-label="${L('Bulan sebelum','Previous month')}">‹</button><b>${fmtM(ym)}</b><button data-mm="1" aria-label="${L('Bulan depan','Next month')}"${isCur?' disabled':''}>›</button>${isCur?'':`<button data-mm="0">${L('Bulan ni','This month')}</button>`}</div>
+  <div class="stat">${statBox(RM(s.in),L('Duit masuk','Money in'))}${statBox(RM(s.out),L('Duit keluar','Money out'))}${statBox(`<span class="${s.net<0?'neg':''}">${RM(s.net)}</span>`,L('Baki','Left over'))}${statBox(RM(s.sideNet),L('Duit side bersih','Net side money'))}</div>
+  <div class="mgrid">
+  ${card('✍️ '+L('Rekod duit','Log money'),`<div class="seg"><button data-mk="in" class="${mk==='in'?'on':''}">＋ ${L('Duit masuk','Money in')}</button><button data-mk="out" class="${mk==='out'?'on':''}">－ ${L('Duit keluar','Money out')}</button></div>
+    <div class="mtx"><div class="rmin"><span>RM</span><input id="tx-a" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="${L('Jumlah','Amount')}"></div>
+    <select id="tx-c" aria-label="${L('Kategori','Category')}">${cs.map(([c,i,n])=>`<option value="${c}">${i} ${esc(n)}</option>`).join('')}</select>
+    <input id="tx-n" type="text" placeholder="${L('nota (pilihan)','note (optional)')}"><input id="tx-d" type="date" value="${isCur?today():ym+'-01'}" aria-label="${L('Tarikh','Date')}"><button id="tx-go" class="on btn-lg">${L('Simpan','Save')}</button></div>
+    <p class="note" style="margin-top:10px">${L('Trading: tulis dalam RM. Withdraw = duit masuk (Trading). Deposit ke broker = duit keluar (Deposit trading). Barulah nampak untung rugi sebenar.','Trading: enter it in RM. A withdrawal = money in (Trading). A deposit to the broker = money out (Trading deposit). That shows your real profit or loss.')}</p>`)}
+  ${card('⚖️ '+L('Gaji vs duit side','Salary vs side money'),`${s.in?`<div class="share">${s.main?`<i style="flex:${s.main};background:${C_MAIN}"></i>`:''}${s.in-s.main?`<i style="flex:${s.in-s.main};background:${C_SIDE}"></i>`:''}</div>
+    <div class="legend" style="margin-top:8px"><span><i style="background:${C_MAIN}"></i>${L('Gaji','Salary')} ${RM(s.main)}</span><span><i style="background:${C_SIDE}"></i>${L('Side & lain','Side & other')} ${RM(s.in-s.main)}</span></div>`:`<p class="note">${L('Belum ada duit masuk bulan ni.','No money in this month yet.')}</p>`}
+    <label for="tx-goal">${L('Sasaran duit side bersih sebulan (RM)','Monthly net side-money target (RM)')}</label><input id="tx-goal" type="number" inputmode="decimal" min="0" value="${goal||''}" placeholder="1000">
+    ${goal?`<div class="xpbar" style="margin-top:12px"><div style="width:${Math.max(0,Math.min(1,s.sideNet/goal))*100}%"></div></div><p class="note">${RM(s.sideNet)} / ${RM(goal)} · ${Math.round(Math.max(0,s.sideNet)/goal*100)}%</p>`:''}
+    <p class="note" style="margin-top:10px">${L('Main = gaji bayar hidup. Side = jalan keluar. Bila duit side sama besar dengan gaji, kau ada pilihan.','Main = the salary pays for life. Side = the way out. When side money matches your salary, you have options.')}</p>`)}
+  ${card('📊 '+L('6 bulan terakhir','Last 6 months'),moneyChart(ym))}
+  ${card('🧾 '+L('Keluar ikut kategori','Spending by category'),cats.length?cats.map(([c,i,n,v])=>`<div class="cbar"><b>${i} ${esc(n)}</b><div class="track"><div style="width:${v/cmx*100}%;background:${C_OUT};box-shadow:none"></div></div><em>${RM(v)} · ${Math.round(v/s.out*100)}%</em></div>`).join(''):`<p class="note">${L('Belum ada duit keluar bulan ni.','No spending logged this month.')}</p>`)}
+  </div>
+  ${card('💡 '+L('Apa nombor ni cakap','What the numbers say'),ins.length?`<ul class="ins">${ins.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p class="note">${L('Rekod setiap duit masuk dan keluar selama seminggu. Itu dah cukup untuk nampak ke mana duit kau pergi.','Log every ringgit in and out for one week. That is enough to see where your money goes.')}</p>`)}
+  ${card('📒 '+L(`Rekod ${fmtM(ym)}`,`${fmtM(ym)} entries`),tx.length?tx.map(t=>{const [c,i,n]=catOf(t.k,t.c);return `<div class="txr"><time>${fmtS(t.d)}</time><span>${i} ${esc(n)}${t.note?`<small>${esc(t.note)}</small>`:''}</span><b class="${t.k}">${t.k==='in'?'+':'−'}${RM(t.amt)}</b><button class="danger" data-txx="${t.id}" aria-label="${L('Padam','Delete')}">✕</button></div>`}).join(''):`<p class="note">${L('Kosong.','Empty.')}</p>`)}`}
+function mHidup(){const M=MS(),ln=lifeNow(),i40=Math.max(0,40*52-ln.idx),i63=Math.max(0,LIFE*52-ln.idx);
+  return `<p class="lead">${L(`Umur ${ln.y} bukan lambat. Nabi SAW terima wahyu pada umur 40. Yang tentukan hidup kau bukan umur, tapi apa kau isi dalam minggu-minggu yang tinggal.`,`${ln.y} is not late. The Prophet (peace be upon him) received revelation at 40. What decides your life is not your age but what you put into the weeks you have left.`)}</p>
+  <div class="mgrid">
+  ${card('⏳ '+L('Hidup kau dalam minggu','Your life in weeks'),`<div class="lstat"><div><b>${fmtN(ln.idx)}</b><span>${L('minggu dah lalu','weeks lived')}</span></div><div><b>${fmtN(i40)}</b><span>${L('minggu sebelum umur 40','weeks until 40')}</span></div><div><b>${fmtN(i63)}</b><span>${L('minggu sampai umur 63','weeks until 63')}</span></div></div>
+    <canvas id="life" role="img" aria-label="${L(`${fmtN(ln.idx)} minggu dah lalu daripada ${fmtN(LIFE*52)}`,`${fmtN(ln.idx)} of ${fmtN(LIFE*52)} weeks lived`)}"></canvas>
+    <p class="note" style="margin-top:12px">${L('Satu titik = satu minggu, satu baris = satu tahun. Titik putih = minggu ni. Baris emas = umur 40. Sampai 63, umur Nabi SAW wafat.','One dot = one week, one row = one year. White dot = this week. Gold row = age 40. Up to 63, the age the Prophet (peace be upon him) passed away.')}</p>
+    <div class="row" style="align-items:center;margin-top:10px"><label for="m-dob" style="margin:0;flex:none">${L('Tarikh lahir','Date of birth')}</label><input id="m-dob" type="date" value="${esc(M.dob||'')}" style="flex:1;max-width:220px"></div>
+    ${M.dob?'':`<p class="note">${L('Sekarang guna anggaran umur 32. Masukkan tarikh lahir supaya tepat.','Using an estimate of age 32 for now. Enter your date of birth to make it exact.')}</p>`}`,'life')}
+  ${card('🔀 '+L(`Dua jalan: kau umur ${ln.y+5}`,`Two roads: you at ${ln.y+5}`),`<p class="note" style="margin-top:-6px">${L('Tulis jujur. Baca balik bila malas datang.','Write it honestly. Read it again when laziness shows up.')}</p>
+    <div class="two"><div><label for="mf-bad">${L('Kalau aku kekal macam ni 5 tahun lagi…','If I stay exactly like this for 5 more years…')}</label><textarea id="mf-bad" class="bad" data-mf="bad" placeholder="${L('Duit aku masih… Badan aku… Hubungan dengan Allah… Aku rasa…','My money is still… My body… My connection with Allah… I feel…')}">${esc(M.bad||'')}</textarea></div>
+    <div><label for="mf-good">${L('Kalau aku berubah mulai minggu ni…','If I change starting this week…')}</label><textarea id="mf-good" class="good" data-mf="good" placeholder="${L('Aku seorang yang… Setiap hari aku… Aku dah capai…','I am someone who… Every day I… I have achieved…')}">${esc(M.good||'')}</textarea></div></div>`)}
+  </div>`}
+// ---- AI
+const AIX=()=>{const ln=lifeNow();return `a ${ln.y}-year-old Muslim man in Malaysia. He works 8am-5pm running sofa production and making TikTok content for his company, and trades gold (XAUUSD) after Maghrib. Known weaknesses: overtrading and overleverage, lust and late-night phone use, scrolling. He feels stuck: "I'm ${ln.y} and still at the same level." He wants to level up in every area of life.`};
+const LANGX=()=>lang==='en'?'Write in English.':'Write in casual Malaysian Malay mixed with English (Manglish), using "kau" and "aku".';
+function lifeData(){const M=MS(),X=xpCalc(),t=today(),miss={};let nd=0;
+  for(let i=1;i<=30;i++){const k=addD(t,-i);if(!S.log[k])continue;nd++;const c=S.log[k].chk||{};for(const h of S.habits)if(!c[h.id])miss[h.en||h.t]=(miss[h.en||h.t]||0)+1}
+  const mm=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`${k} (missed ${v}/${nd} days)`).join('; ')||'none';
+  const ms=monSum(ymOf(t)),pm=monSum(addM(ymOf(t),-1)),mq=M.main,m=M.m,st=m&&mState(m);
+  const mon=s=>s.tx.length?`in RM${Math.round(s.in)} (salary RM${Math.round(s.main)}, side RM${Math.round(s.side)}), out RM${Math.round(s.out)}, left RM${Math.round(s.net)}, net trading RM${Math.round(s.trNet)}, top spending: ${Object.entries(s.byC).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,v])=>`${c} RM${Math.round(v)}`).join(', ')||'none'}`:'not logged';
+  const mo=S.months[ymOf(t)]?.sc||{};
+  return `Area stats (level from XP, 30-day checklist completion, self-score 0-10 this month):
+${AREAS.map(a=>{const r=a==='Money'?null:rate30(a);return `- ${a}: Lv ${lvOf(X[a],50).l}${r==null?'':`, checklist ${Math.round(r*100)}%`}${mo[a]!=null?`, self-score ${mo[a]}`:''}`}).join('\n')}
+Most-missed checklist items (last 30 days): ${mm}
+Main quest: ${mq?`"${mq.t}" (why: "${String(mq.why||'').slice(0,200)}"), ${(mq.ms||[]).filter(s=>s.done).length}/${(mq.ms||[]).length} steps done, target ${mq.by||'none'}. Steps: ${(mq.ms||[]).map(s=>`${s.t}${s.done?' [done]':''}`).join('; ')||'none'}`:'not set'}
+90-day mission: ${m?`"${m.t}", ${st.cur}/${m.target} ${m.unit||''}, day ${st.day}/90, ${st.diff>=0?'ahead of':'behind'} pace`:'not set'}
+Active side quests: ${(M.sq||[]).filter(q=>!q.done).map(q=>q.t).join('; ')||'none'}. Completed in last 30 days: ${(M.sq||[]).filter(q=>q.done&&q.done>Date.now()-30*864e5).length}
+Money this month: ${mon(ms)}. Last month: ${mon(pm)}. Monthly side-money target: ${M.money?.goal?'RM'+M.money.goal:'none'}
+Two roads in 5 years. If nothing changes: "${String(M.bad||'').slice(0,400)||'not written'}". If he changes: "${String(M.good||'').slice(0,400)||'not written'}"`}
+function anaPrompt(){return `You are an honest, caring life strategist for ${AIX()}
+
+${lifeData()}
+
+Analyse his whole life from this data. Be specific to the numbers; no generic advice. Never shame him. If an area has no data, say what to start tracking.
+Reply with ONLY this JSON, no other text:
+{"summary":"3-4 short sentences: where he honestly stands and the one shift that would change the most",
+"areas":{"Spiritual":"one short line","Mental":"...","Physical":"...","Social":"...","Action & Quitting":"...","Money":"..."},
+"bottleneck":"the single thing holding him back most, and why, in 1-2 sentences",
+"main":${MS().main?'null':'{"t":"a concrete 1-3 year main quest that fits his situation","why":"one line"}'},
+"quests":[{"t":"specific side quest doable in 1-14 days","a":"one of Spiritual|Mental|Physical|Social|Action & Quitting|Money","xp":25 or 50 or 100}, 3 items, aimed at his weakest areas and his bottleneck]}
+${LANGX()}`}
+async function analyse(){const b=$('an-go');if(!SAMPLE||analyse.busy)return;analyse.busy=1;if(b)b.disabled=true;$('an-out').innerHTML=`<p class="think">🧠 ${L('AI tengah analisis hidup kau…','The AI is analysing your life…')}</p>`;let err=null;
+  try{const res=await SAMPLE(anaPrompt(),{modelTier:'default'}),r=parseJSON(res?.text);
+    const out={summary:String(r.summary||'').slice(0,1200),bottleneck:String(r.bottleneck||'').slice(0,600),areas:{},main:null,quests:[]};
+    for(const a of AREAS)if(r.areas&&typeof r.areas[a]==='string')out.areas[a]=r.areas[a].slice(0,300);
+    if(r.main&&r.main.t)out.main={t:String(r.main.t).slice(0,160),why:String(r.main.why||'').slice(0,300)};
+    for(const q of Array.isArray(r.quests)?r.quests.slice(0,3):[])if(q&&q.t)out.quests.push({t:String(q.t).slice(0,140),a:AREAS.includes(q.a)?q.a:'Action & Quitting',xp:[25,50,100].includes(+q.xp)?+q.xp:50});
+    if(!out.summary&&!out.quests.length)throw new Error('empty');push();MS().ana={ts:Date.now(),r:out};save()}
+  catch(e){console.warn('analyse',e);err=e&&e.code==='rate_limited'?L('Terlalu banyak permintaan. Cuba lagi sekejap lagi.','Too many requests. Try again in a moment.'):L('AI tak dapat analisis sekarang. Cuba lagi nanti.','The AI could not analyse right now. Try again later.')}
+  analyse.busy=0;if($('misi').classList.contains('show')&&mtab==='ring'){misi();if(err)$('an-out')?.insertAdjacentHTML('afterbegin',`<p class="warn">${err}</p>`)}}
+function coachPrompt(){const M=MS(),t=today(),lines=[],acts=[];
   for(let i=6;i>=0;i--){const k=addD(t,-i),d=S.log[k]||{},p=pct(k),fn=d.focus&&find(d.focus)[0];
     lines.push(`${k}${i?'':' (today, still in progress)'}: checklist ${p==null?'-':Math.round(p*100)+'%'}${fn?`, focus box: ${fn.en||fn.e||fn.t}`:''}${d.act?`, planned action: ${d.act}`:''}${d.fd?`, did it: ${({y:'yes',h:'half',n:'no'})[d.fd]}`:''}${d.mood?`, mood ${d.mood}/5`:''}${d.win?`, beat laziness ${d.win}x`:''}${d.note?`, note: ${String(d.note).slice(0,160)}`:''}`);
-    const c=d.chk||{};if(i)for(const h of S.habits)if(!c[h.id])miss[h.en||h.t]=(miss[h.en||h.t]||0)+1;for(const a of d.acts||[])acts.push(`${k}: ${String(a.x).slice(0,140)}`)}
-  const mm=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`${k} (missed ${v}/6)`).join('; ')||'none';
-  const m=M.m,st=m&&mState(m),B=M.big||{},ws=wkStart(t),b=B[ws]||{};
-  const bigs=[];for(let i=1;i<=4;i++){const o=B[addD(ws,-7*i)];if(o?.t)bigs.push(`"${o.t}" ${o.done?'done':'NOT done'}`)}
-  return `You are a direct, caring life coach for a ${ln.y}-year-old Muslim man in Malaysia. He works 8am-5pm running sofa production and making TikTok content for his company, and trades gold (XAUUSD) after Maghrib. His known weaknesses: overtrading and overleverage, lust and late-night phone use, scrolling. He feels stuck: "I'm ${ln.y} and still at the same level." He wants to succeed in life.
+    for(const a of d.acts||[])acts.push(`${k}: ${String(a.x).slice(0,140)}`)}
+  const B=M.big||{},ws=wkStart(t),b=B[ws]||{},bigs=[];for(let i=1;i<=4;i++){const o=B[addD(ws,-7*i)];if(o?.t)bigs.push(`"${o.t}" ${o.done?'done':'NOT done'}`)}
+  return `You are a direct, caring life coach for ${AIX()}
 
 His last 7 days:
 ${lines.join('\n')}
-Most-missed checklist items (last 6 full days): ${mm}
 Activities he logged: ${acts.slice(-20).join(' | ')||'none'}
-90-day mission: ${m?`"${m.t}", ${st.cur}/${m.target} ${m.unit||''}, day ${st.day}/90, ${st.diff>=0?'ahead of':'behind'} pace by ${Math.abs(Math.round(st.diff*100)/100)}`:'not set yet'}
 This week's one big move: ${b.t?`"${b.t}" (${b.done?'done':'not done yet'})`:'not set'}. Previous weeks: ${bigs.join('; ')||'none'}
-His two roads in 5 years. If nothing changes: "${String(M.bad||'').slice(0,400)||'not written'}". If he changes: "${String(M.good||'').slice(0,400)||'not written'}"
+Side quests completed this week: ${(M.sq||[]).filter(q=>q.done&&q.done>Date.now()-7*864e5).map(q=>q.t).join('; ')||'none'}
+
+Wider picture:
+${lifeData()}
 
 Write his weekly review. Be honest and specific to this data: name real patterns, no generic advice. Never shame him; where it fits naturally, remind him the door of change is always open. If the data is thin, say so plainly and tell him exactly what to log this week.
 Plain text only, no markdown, no ** or #. Use exactly these four parts with these headers, each followed by 1-3 short lines:
@@ -1479,34 +1738,74 @@ Plain text only, no markdown, no ** or #. Use exactly these four parts with thes
 ⚠️ ${L('Apa yang bocor','What is leaking')}
 🎯 ${L('Satu langkah minggu depan','One move for next week')}
 💬 ${L('Ingat','Remember')}
-Maximum 170 words. ${lang==='en'?'Write in English.':'Write in casual Malaysian Malay mixed with English (Manglish), using "kau" and "aku".'}`}
+Maximum 170 words. ${LANGX()}`}
 async function coach(){const b=$('c-go');if(!SAMPLE||coach.busy)return;coach.busy=1;if(b)b.disabled=true;$('c-out').innerHTML=`<p class="think">🤖 ${L('Coach tengah baca minggu kau…','The coach is reading your week…')}</p>`;let err=null;
   try{const r=await SAMPLE(coachPrompt(),{modelTier:'default'});const text=String(r?.text||'').trim().slice(0,3000);if(!text)throw new Error('empty');push();const M=MS();(M.coach=M.coach||[]).unshift({ts:Date.now(),text});M.coach=M.coach.slice(0,12);save()}
   catch(e){console.warn('coach',e);err=e&&e.code==='rate_limited'?L('Terlalu banyak permintaan. Cuba lagi sekejap lagi.','Too many requests. Try again in a moment.'):L('Coach tak dapat jawab sekarang. Cuba lagi nanti.','The coach could not answer right now. Try again later.')}
-  coach.busy=0;if($('misi').classList.contains('show')){misi();if(err)$('c-out')?.insertAdjacentHTML('afterbegin',`<p class="warn">${err}</p>`)}}
+  coach.busy=0;if($('misi').classList.contains('show')&&mtab==='quest'){misi();if(err)$('c-out')?.insertAdjacentHTML('afterbegin',`<p class="warn">${err}</p>`)}}
+// ---- events
 const mw=$('misiw');
 mw.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea')&&!typing){push();typing=ev.target}});
 mw.addEventListener('focusout',()=>{typing=null});
-mw.addEventListener('keydown',ev=>{if(ev.target.id==='m-add'&&ev.key==='Enter'){ev.preventDefault();$('m-go').click()}});
+const ENTER={'m-add':'m-go','sq-t':'sq-add','ms-new':'ms-add','tx-a':'tx-go','tx-n':'tx-go','mq-t':'mq-go'};
+mw.addEventListener('keydown',ev=>{const g=ENTER[ev.target.id];if(g&&ev.key==='Enter'){ev.preventDefault();$(g)?.click()}});
 mw.addEventListener('toggle',ev=>{if(ev.target.id==='m-hist')misi.open=ev.target.open},true);
-mw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const M=MS(),D=b.dataset;
+mw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const M=MS(),D=b.dataset,ws=wkStart(today());
+  if(D.mt){mtab=D.mt;try{localStorage.setItem('amelio.mtab',mtab)}catch(e){}misi();$('misi').scrollTop=0;return}
+  if(D.sqa){mtab='quest';sqA=D.sqa;misi();const t=$('sq-t');if(t){t.scrollIntoView({block:'center'});t.focus()}return}
+  // main quest
+  if(D.mqi!=null){$('mq-t').value=b.textContent;$('mq-w').focus();return}
+  if(b.id==='mq-go'){const t=$('mq-t').value.trim();if(!t){$('mq-t').focus();return}push();const o={t,why:$('mq-w').value.trim(),by:$('mq-by').value||'',a:$('mq-a').value};
+    if(mainEdit&&M.main)Object.assign(M.main,o);else M.main={...o,ms:[],start:today()};mainEdit=false;save();misi();if(!(M.main.ms||[]).length)$('ms-new')?.focus();return}
+  if(b.id==='mq-cancel'){mainEdit=false;misi();return}
+  if(b.id==='mq-edit'){mainEdit=true;misi();$('mq-t')?.focus();return}
+  if(b.id==='mq-del'){if(!confirm(L('Padam main quest ni? Boleh undo balik.','Delete this main quest? You can undo.')))return;push();delete M.main;save();misi();return}
+  if(b.id==='ms-add'){const t=$('ms-new').value.trim();if(!t){$('ms-new').focus();return}push();(M.main.ms=M.main.ms||[]).push({id:mid(),t});save();misi();$('ms-new')?.focus();return}
+  if(D.msd){const s=(M.main?.ms||[]).find(x=>x.id===D.msd);if(!s)return;const bx=xpCalc();push();s.done=s.done?0:Date.now();save();if(s.done)xpToast(bx,M.main.a||'Money',100);misi();return}
+  if(D.msx){push();M.main.ms=(M.main.ms||[]).filter(x=>x.id!==D.msx);save();misi();return}
+  if(D.amq){const r=M.ana?.r?.main;if(!r||M.main)return;push();M.main={t:r.t,why:r.why||'',by:addD(today(),730),a:'Money',ms:[],start:today()};save();mtab='quest';try{localStorage.setItem('amelio.mtab',mtab)}catch(e){}misi();$('ms-new')?.focus();return}
+  // 90-day mission
   if(D.mi!=null){const x=[[L('Withdraw USD 900 dari trading','Withdraw USD 900 from trading'),900,'USD'],[L('Dapat 100 customer sofa','Get 100 sofa customers'),100,L('customer','customers')],[L('Post 90 video TikTok sofa','Post 90 sofa TikTok videos'),90,'video']][+D.mi];$('m-t').value=x[0];$('m-tg').value=x[1];$('m-u').value=x[2];return}
-  if(b.id==='m-start'){const t=$('m-t').value.trim(),tg=+$('m-tg').value,u=$('m-u').value.trim();
+  if(b.id==='m-start'){const t=$('m-t').value.trim(),tg=+$('m-tg').value,u=$('m-u').value.trim(),a=$('m-a').value;
     if(!t||!(tg>0)){(!t?$('m-t'):$('m-tg')).focus();return}push();
-    if(medit&&M.m){Object.assign(M.m,{t,target:tg,unit:u})}else M.m={t,target:tg,unit:u,cur:0,start:today(),log:[]};medit=false;save();misi();return}
+    if(medit&&M.m)Object.assign(M.m,{t,target:tg,unit:u,a});else M.m={t,target:tg,unit:u,a,cur:0,start:today(),log:[]};medit=false;save();misi();return}
   if(b.id==='m-cancel'){medit=false;misi();return}
   if(b.id==='m-edit'){medit=true;misi();$('m-t')?.focus();return}
   if(b.id==='m-del'){if(!confirm(L('Padam misi ni? Boleh undo balik.','Delete this mission? You can undo.')))return;push();delete M.m;medit=false;save();misi();return}
   if(b.id==='m-new'){push();(M.past=M.past||[]).push({...M.m,end:today()});delete M.m;save();misi();return}
-  if(b.id==='m-go'){const v=+$('m-add').value;if(!v){$('m-add').focus();return}push();M.m.cur=Math.round(((+M.m.cur||0)+v)*100)/100;(M.m.log=M.m.log||[]).push({ts:Date.now(),v});save();misi();return}
+  if(b.id==='m-go'){const v=+$('m-add').value;if(!v){$('m-add').focus();return}const bx=xpCalc(),first=!(M.m.log||[]).some(x=>dk(new Date(x.ts))===today());push();
+    M.m.cur=Math.round(((+M.m.cur||0)+v)*100)/100;(M.m.log=M.m.log||[]).push({ts:Date.now(),v});save();if(first||M.m.cur>=M.m.target)xpToast(bx,M.m.a||'Money',(first?20:0)+(M.m.cur>=M.m.target&&(M.m.cur-v)<M.m.target?300:0)||20);misi();return}
   if(D.ml){misi.open=true;push();const x=(M.m.log||[]).find(x=>x.ts===+D.ml);if(x){M.m.cur=Math.round(((+M.m.cur||0)-x.v)*100)/100;M.m.log=M.m.log.filter(y=>y!==x)}save();misi();return}
-  if(b.id==='bm-done'){push();const ws=wkStart(today()),B=(M.big=M.big||{}),o=(B[ws]=B[ws]||{});o.done=!o.done;o.ts=Date.now();save();misi();return}
-  if(b.id==='c-go'){coach();return}});
+  // side quests
+  if(D.sqi!=null){const x=misi.sqi?.[+D.sqi];if(!x)return;$('sq-t').value=x[1];$('sq-a').value=x[0];$('sq-x').value=String(x[2]);$('sq-t').focus();return}
+  if(b.id==='sq-add'){const t=$('sq-t').value.trim();if(!t){$('sq-t').focus();return}push();(M.sq=M.sq||[]).push({id:mid(),t,a:$('sq-a').value,xp:+$('sq-x').value||50,due:$('sq-d').value||'',ts:Date.now()});sqA=$('sq-a').value;save();misi();$('sq-t')?.focus();return}
+  if(D.sqd){const q=(M.sq||[]).find(x=>x.id===D.sqd);if(!q)return;const bx=xpCalc();push();q.done=Date.now();save();xpToast(bx,q.a,+q.xp||50);misi();return}
+  if(D.squ){const q=(M.sq||[]).find(x=>x.id===D.squ);if(!q)return;push();delete q.done;save();misi();return}
+  if(D.sqx){push();M.sq=(M.sq||[]).filter(x=>x.id!==D.sqx);save();misi();return}
+  if(D.aq!=null){const q=M.ana?.r?.quests?.[+D.aq];if(!q||(M.sq||[]).some(x=>x.t===q.t))return;push();(M.sq=M.sq||[]).push({id:mid(),t:q.t,a:q.a,xp:q.xp,due:addD(today(),14),ts:Date.now()});save();toast(`🗡️ ${L('Side quest diambil','Side quest taken')}`);misi();return}
+  // weekly
+  if(b.id==='bm-done'){const B=(M.big=M.big||{}),o=(B[ws]=B[ws]||{}),bx=xpCalc();push();o.done=!o.done;o.ts=Date.now();save();if(o.done)xpToast(bx,'Action & Quitting',50);misi();return}
+  if(b.id==='c-go'){coach();return}
+  if(b.id==='an-go'){analyse();return}
+  // money
+  if(D.mm!=null){const cur=mM||ymOf(today());mM=+D.mm===0?null:addM(cur,+D.mm);if(mM&&mM>=ymOf(today()))mM=null;misi();return}
+  if(D.mk){const a=$('tx-a')?.value,n=$('tx-n')?.value;mk=D.mk;misi();if(a)$('tx-a').value=a;if(n)$('tx-n').value=n;$('tx-a')?.focus();return}
+  if(b.id==='tx-go'){const v=Math.round(+$('tx-a').value*100)/100;if(!(v>0)){$('tx-a').focus();return}const d=$('tx-d').value||today(),bx=xpCalc();push();
+    const mn=(M.money=M.money||{});(mn.tx=mn.tx||[]).push({id:mid(),ts:Date.now(),d,k:mk,c:$('tx-c').value,amt:v,note:$('tx-n').value.trim()});save();
+    const sx=mk==='in'&&($('tx-c').value==='trading'||$('tx-c').value==='side');xpToast(bx,'Money',sx?12:2);if(d.slice(0,7)!==(mM||ymOf(today())))mM=d.slice(0,7)>=ymOf(today())?null:d.slice(0,7);const c=$('tx-c').value;misi();$('tx-c').value=c;$('tx-a')?.focus();return}
+  if(D.txx){push();const mn=M.money||{};mn.tx=(mn.tx||[]).filter(t=>t.id!==D.txx);save();misi();return}});
 mw.addEventListener('input',ev=>{const t=ev.target,M=MS();
   if(t.dataset.mf){M[t.dataset.mf]=t.value;save()}
-  if(t.id==='bm-t'){const ws=wkStart(today()),B=(M.big=M.big||{}),o=(B[ws]=B[ws]||{});o.t=t.value;o.ts=Date.now();if(!o.t&&!o.done)delete B[ws];const d=$('bm-done');if(d)d.disabled=!t.value.trim();save()}});
-mw.addEventListener('change',ev=>{if(ev.target.id==='m-dob'){push();const v=ev.target.value;if(v)MS().dob=v;else delete MS().dob;save();misi()}});
-addEventListener('resize',()=>{clearTimeout(drawLife.t);drawLife.t=setTimeout(()=>{if($('misi').classList.contains('show'))drawLife()},150)});
+  if(t.id==='bm-t'){const ws=wkStart(today()),B=(M.big=M.big||{}),o=(B[ws]=B[ws]||{});o.t=t.value;o.ts=Date.now();if(!o.t&&!o.done)delete B[ws];const d=$('bm-done');if(d)d.disabled=!t.value.trim();save()}
+  if(t.id==='tx-goal'){const mn=(M.money=M.money||{});const v=+t.value;if(v>0)mn.goal=v;else delete mn.goal;save()}});
+mw.addEventListener('change',ev=>{const t=ev.target;if(t.id==='m-dob'){push();if(t.value)MS().dob=t.value;else delete MS().dob;save();misi()}if(t.id==='tx-goal')misi()});
+// tooltip for the money chart
+mw.addEventListener('pointerover',ev=>{const e=ev.target.closest('[data-tip]');let v=$('vtip');if(!e){if(v)v.hidden=true;return}
+  if(!v){v=document.createElement('div');v.id='vtip';v.setAttribute('role','tooltip');document.body.append(v)}v.textContent=e.dataset.tip;v.hidden=false;
+  const r=e.getBoundingClientRect();v.style.left=Math.max(8,Math.min(innerWidth-v.offsetWidth-8,r.left+r.width/2-v.offsetWidth/2))+'px';v.style.top=Math.max(8,r.top-v.offsetHeight-8)+'px'});
+mw.addEventListener('pointerleave',()=>{const v=$('vtip');if(v)v.hidden=true});
+$('misi').addEventListener('scroll',()=>{const v=$('vtip');if(v)v.hidden=true},{passive:true});
+addEventListener('resize',()=>{clearTimeout(drawLife.t);drawLife.t=setTimeout(()=>{if($('misi').classList.contains('show')&&mtab==='hidup')drawLife()},150)});
 
 
 // ---- rules
@@ -1880,7 +2179,7 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(b.id==='d-hed'){hEdit=!hEdit;dash();return}
   if(b.id==='d-open'){const f=day(k).focus;if(f&&find(f)[0])goNode(f);return}
   push();
-  if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else{d.chk[D.h]=Date.now();if(d.miss)delete d.miss[D.h]}}
+  if(D.h){const d=day(k,true);if(d.chk[D.h])delete d.chk[D.h];else{const hb=S.habits.find(x=>x.id===D.h),bx=hb&&xpCalc();d.chk[D.h]=Date.now();if(d.miss)delete d.miss[D.h];if(hb)xpToast(bx,hb.a,10)}}
   if(D.hx){const d=day(k,true);d.miss=d.miss||{};if(d.miss[D.hx])delete d.miss[D.hx];else{d.miss[D.hx]=Date.now();delete d.chk[D.hx]}}
   if(D.hd)S.habits=S.habits.filter(x=>x.id!==D.hd);
   if(b.id==='d-hadd')S.habits.push({id:'h'+Date.now().toString(36),t:'Benda baru',en:'New item',a:'Spiritual',at:nowAt()});
