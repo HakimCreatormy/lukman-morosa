@@ -1,0 +1,44 @@
+{
+    "name": "PawHaus.Editor",
+    "rootNamespace": "PawHaus.EditorTools",
+    "references": [
+        "PawHaus.Runtime",
+        "Unity.InputSystem",
+        "Unity.XR.ARFoundation",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "PAWHAUS_ARFOUNDATION",
+        "PAWHAUS_ARCORE",
+        "PAWHAUS_INPUTSYSTEM"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.xr.arfoundation",
+            "expression": "6.0.0",
+            "define": "PAWHAUS_ARFOUNDATION"
+        },
+        {
+            "name": "com.unity.xr.arcore",
+            "expression": "6.0.0",
+            "define": "PAWHAUS_ARCORE"
+        },
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.7.0",
+            "define": "PAWHAUS_INPUTSYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}
