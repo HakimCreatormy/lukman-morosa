@@ -1533,6 +1533,10 @@ function prog(){const secs=S.tree.c;const all=stats(S.tree);
 $('progw').addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)goNode(g.dataset.go)});
 // ---- misi (life RPG: quests, money, levels)
 const MS=()=>{S.misi=S.misi||{};return S.misi};
+const RAYA='2027-03-10',isZikir=m=>!!m&&/^Zikir harian/.test(m.t||'');
+function startZikir(){const M=MS();push();if(M.m&&!isZikir(M.m))(M.past=M.past||[]).push({...M.m,end:today()});
+  const tg=Math.max(1,Math.min(90,Math.round((pd(RAYA)-pd(today()))/864e5)));
+  M.m={t:'Zikir harian sampai Raya',target:tg,days:tg,unit:'hari',a:'Spiritual',cur:0,start:today(),log:[]};save()}
 const LIFE=63;
 const fmtN=v=>(+v||0).toLocaleString(lang==='en'?'en-US':'ms-MY',{maximumFractionDigits:2});
 const RM=v=>(v<0?'−':'')+'RM'+Math.abs(+v||0).toLocaleString(lang==='en'?'en-US':'ms-MY',{maximumFractionDigits:2});
@@ -1590,8 +1594,8 @@ function monSum(ym){const tx=(MS().money?.tx||[]).filter(t=>t.d.slice(0,7)===ym)
 function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.innerHTML=h;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
 function xpToast(before,a,v){const after=xpCalc(),la=lvOf(after[a],50).l,ta=lvOf(sumX(after),150).l;
   toast(`<b>+${v} XP</b> · ${AICON[a]||''} ${esc(aName(a))}${la>lvOf(before[a],50).l?`<br>⬆️ LEVEL UP · ${esc(aName(a))} Lv ${la}`:''}${ta>lvOf(sumX(before),150).l?`<br>🏆 ${L('Level keseluruhan','Overall level')} ${ta}`:''}`)}
-function mState(m){const d0=pd(m.start),day=Math.max(1,Math.min(90,Math.floor((Date.now()-d0)/864e5)+1)),over=Date.now()-d0>=90*864e5,cur=+m.cur||0,
-  p=Math.min(1,cur/m.target),pace=day/90,diff=cur-m.target*pace,need=Math.max(0,m.target-cur)/Math.max(1,90-day+1);return {day,over,cur,p,pace,diff,need}}
+function mState(m){const D=m.days||90,d0=pd(m.start),day=Math.max(1,Math.min(D,Math.floor((Date.now()-d0)/864e5)+1)),over=Date.now()-d0>=D*864e5,cur=+m.cur||0,
+  p=Math.min(1,cur/m.target),pace=day/D,diff=cur-m.target*pace,need=Math.max(0,m.target-cur)/Math.max(1,D-day+1);return {D,day,over,cur,p,pace,diff,need}}
 const card=(h,body,cls='')=>`<div class="card ${cls}"><h3>${h}</h3>${body}</div>`;
 // ---- render
 function misi(){const tabs=[['ring','🧭',L('Ringkasan','Overview')],['quest','⚔️','Quest'],['duit','💰',L('Duit','Money')],['hidup','⏳',L('Hidup','Life')]];
@@ -1655,10 +1659,10 @@ function mQuest(){const M=MS(),mq=M.main,ws=wkStart(today()),B=M.big||{},b=B[ws]
     <div class="row" style="margin-top:14px"><button id="m-start" class="on btn-lg">${medit?L('Simpan','Save'):L('Mula misi 90 hari','Start 90-day mission')}</button>${medit?`<button id="m-cancel" class="btn-lg">${L('Batal','Cancel')}</button>`:''}</div>`;
   let mHTML=form;
   if(m&&!medit){const st=mState(m);
-    mHTML=`<div class="mqt sm">${esc(m.t)}</div><p class="note">${AICON[m.a||'Money']} ${esc(aName(m.a||'Money'))} · ${L('Hari','Day')} ${st.day} / 90 · ${L('tamat','ends')} ${fmtS(addD(m.start,89))}</p>
+    mHTML=`<div class="mqt sm">${esc(m.t)}</div><p class="note">${AICON[m.a||'Money']} ${esc(aName(m.a||'Money'))} · ${L('Hari','Day')} ${st.day} / ${st.D} · ${L('tamat','ends')} ${fmtS(addD(m.start,st.D-1))}</p>
     <div class="mbig"><span>${fmtN(st.cur)}</span><small>/ ${fmtN(m.target)} ${u}</small></div>
     <div class="mtrack" title="${L('Garis putih = patut sampai mana hari ni','White line = where you should be today')}"><div style="width:${st.p*100}%"></div><i style="left:${st.pace*100}%"></i></div>
-    <p class="note">${st.cur>=m.target?'🏆 '+L('Misi berjaya. Alhamdulillah.','Mission complete. Alhamdulillah.'):st.over?L('Misi dah tamat 90 hari.','The 90 days are over.'):st.diff>=0?'✅ '+L(`Depan jadual ${fmtN(st.diff)} ${u}.`,`Ahead of pace by ${fmtN(st.diff)} ${u}.`):'⚠️ '+L(`Belakang jadual ${fmtN(-st.diff)} ${u}. Kena buat ${fmtN(st.need)} ${u} sehari untuk kejar.`,`Behind pace by ${fmtN(-st.diff)} ${u}. You need ${fmtN(st.need)} ${u} a day to catch up.`)}</p>
+    <p class="note">${st.cur>=m.target?'🏆 '+L('Misi berjaya. Alhamdulillah.','Mission complete. Alhamdulillah.'):st.over?L('Misi dah tamat 90 hari.','The 90 days are over.'):st.diff>=0&&st.diff<0.5?'✅ '+L('Ikut jadual.','On schedule.'):st.diff>=0?'✅ '+L(`Depan jadual ${fmtN(st.diff)} ${u}.`,`Ahead of pace by ${fmtN(st.diff)} ${u}.`):'⚠️ '+L(`Belakang jadual ${fmtN(-st.diff)} ${u}. Kena buat ${fmtN(st.need)} ${u} sehari untuk kejar.`,`Behind pace by ${fmtN(-st.diff)} ${u}. You need ${fmtN(st.need)} ${u} a day to catch up.`)}</p>
     ${st.over||st.cur>=m.target?`<div class="row" style="margin-top:12px"><button id="m-new" class="on btn-lg">${L('Mula misi baru','Start a new mission')}</button></div>`:
     `<div class="actrow" style="margin-top:14px"><input id="m-add" type="number" inputmode="decimal" placeholder="${L(`+ berapa ${m.unit||''} hari ni?`,`+ how many ${m.unit||''} today?`)}"><button id="m-go" class="on">${L('Tambah','Add')}</button></div>`}
     <details class="other" id="m-hist" style="margin-top:14px"${misi.open?' open':''}><summary>${L('Sejarah & edit','History & edit')}</summary>
@@ -2077,6 +2081,7 @@ function dToday(){const k=curD(),T0=today(),isT=k===T0,d=day(k),f=d.focus&&find(
   if(isT&&pd(k).getDay()===0)h+=banner('📅 '+L('Hari Ahad: masa untuk review minggu ni (5 minit).','Sunday: time to review your week (5 minutes).'),'week',L('Review minggu','Review week'));
   if(isT&&addD(k,1).endsWith('-01'))h+=banner('🗓️ '+L('Hari terakhir bulan: masa untuk review bulan (15 minit).','Last day of the month: time for the monthly review (15 minutes).'),'month',L('Review bulan','Review month'));
   h+=`<div class="dnav"><button data-dd="-1" aria-label="${L('Hari sebelum','Previous day')}">‹</button><b>${isT?L('Hari ini','Today')+' · ':''}${fmtD(k)}</b><button data-dd="1" aria-label="${L('Hari lepas','Next day')}"${isT?' disabled':''}>›</button>${isT?'':`<button data-dd="0">${L('Balik hari ini','Back to today')}</button>`}</div>`;
+  if(isT&&!isZikir(MS().m)&&today()<RAYA)h+=`<div class="card ban"><span>🤲 <b>${L('Misi: Zikir harian sampai Raya','Mission: daily dhikr until Eid')}</b> ${L('Tekan sekali untuk mula. Setiap hari siap zikir, tekan +1 kat Misi.','Tap once to start. Each day you finish your dhikr, add +1 in Misi.')}</span><div class="row"><button id="d-zikir" class="on">${L('Mula misi','Start mission')}</button></div></div>`;
   const sh=sortedHab(),nA=nowAt(),nowSec=isT?secOf(nA):null,nxt=isT?sh.find(x=>!d.chk[x.id]&&!d.miss?.[x.id]&&tmin(x.at)>=tmin(nA)):null;
   const chk=hEdit?`<div class="work"><span>💼 ${L('Waktu kerja','Work hours')}</span><input type="time" id="d-ws" value="${S.work.s}" aria-label="${L('Mula kerja','Work starts')}"><span class="dash">–</span><input type="time" id="d-we" value="${S.work.e}" aria-label="${L('Habis kerja','Work ends')}"></div>`+
       sh.map(x=>`<div class="hrow"><input type="time" data-hat="${x.id}" value="${x.at||'12:00'}" aria-label="${L('Masa','Time')}"><input type="text" data-hn="${x.id}" value="${esc(hname(x))}" aria-label="${L('Nama','Name')}"><select data-ha="${x.id}" aria-label="${L('Aspek','Aspect')}">${ASP.map(e=>`<option value="${e}"${x.a===e?' selected':''}>${esc(aspName(e,1))}</option>`).join('')}</select><button data-hd="${x.id}" class="danger" aria-label="${L('Padam','Delete')}">✕</button></div>`).join('')+
@@ -2266,6 +2271,7 @@ dw.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.di
   if(D.gd){dtab='today';dD=D.gd>=today()?null:D.gd;dash();$('dash').scrollTop=0;return}
   if(b.id==='d-hed'){hEdit=!hEdit;dash();return}
   if(b.id==='d-hfull'){chkFull=!chkFull;localStorage.setItem('amelio.chkfull',chkFull?'1':'0');dash();return}
+  if(b.id==='d-zikir'){startZikir();mtab='quest';try{localStorage.setItem('amelio.mtab',mtab)}catch(e){}$('t-misi').click();setTimeout(()=>{const t=$('m-add');if(t){t.scrollIntoView({block:'center'})}},80);return}
   if(b.id==='d-money'){mtab='duit';try{localStorage.setItem('amelio.mtab',mtab)}catch(e){}$('t-misi').click();setTimeout(()=>{const t=$('tx-a');if(t){t.scrollIntoView({block:'center'});t.focus()}},80);return}
   if(b.id==='d-open'){const f=day(k).focus;if(f&&find(f)[0])goNode(f);return}
   push();
